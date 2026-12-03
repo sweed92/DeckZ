@@ -38,7 +38,8 @@ data class MatchupScript(
 )
 
 @Serializable
-data class CuratedMatchup(val avantage: Int, val note: String = "", val plan: MatchupScript? = null)
+/** [avantage] : -1 / 0 / +1 du point de vue du premier leader ; null = pas d'avis sur le verdict (plan seul). */
+data class CuratedMatchup(val avantage: Int? = null, val note: String = "", val plan: MatchupScript? = null)
 
 @Serializable
 data class ProfileBook(

@@ -97,7 +97,7 @@ object MatchupEngine {
         val role = role(a, b, mirror)
         val script = book.script(me.leader.number, opp.leader.number)
         val curated = book.curated(me.leader.number, opp.leader.number)?.note?.ifBlank { null }
-            ?: book.curatedReverse(me.leader.number, opp.leader.number)?.note?.let { "(Point de vue adverse) $it" }
+            ?: book.curatedReverse(me.leader.number, opp.leader.number)?.note?.ifBlank { null }?.let { "(Point de vue adverse) $it" }
 
         return MatchupPlan(
             verdict = verdict,
@@ -131,8 +131,8 @@ object MatchupEngine {
         var s = 0.0
         var sourced = false
 
-        book.curated(me, opp)?.let { s += it.avantage * 1.5; sourced = true; reasons += "Analyse DeckZ de ce matchup (méta ${book.meta})." }
-            ?: book.curatedReverse(me, opp)?.let { s -= it.avantage * 1.5; sourced = true; reasons += "Analyse DeckZ du matchup inverse." }
+        book.curated(me, opp)?.avantage?.let { s += it * 1.5; sourced = true; reasons += "Analyse DeckZ de ce matchup (méta ${book.meta})." }
+            ?: book.curatedReverse(me, opp)?.avantage?.let { s -= it * 1.5; sourced = true; reasons += "Analyse DeckZ du matchup inverse." }
 
         for (g in guides) {
             val good = g.good.split(',').filter { it.isNotBlank() }
