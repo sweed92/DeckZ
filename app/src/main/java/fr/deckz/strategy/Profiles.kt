@@ -27,8 +27,18 @@ data class LeaderProfile(
     val conseilsContre: List<String> = emptyList(),
 )
 
+/** Plan rédigé pour UN affrontement précis (mon leader contre le sien), prioritaire sur le plan général. */
 @Serializable
-data class CuratedMatchup(val avantage: Int, val note: String)
+data class MatchupScript(
+    val express: List<String> = emptyList(),
+    val early: List<String> = emptyList(),
+    val mid: List<String> = emptyList(),
+    val end: List<String> = emptyList(),
+    val mulligan: String? = null,
+)
+
+@Serializable
+data class CuratedMatchup(val avantage: Int, val note: String = "", val plan: MatchupScript? = null)
 
 @Serializable
 data class ProfileBook(
@@ -40,6 +50,8 @@ data class ProfileBook(
 ) {
     fun profile(number: String) = leaders[number]
     fun curated(me: String, opp: String) = matchups["$me|$opp"]
+    /** Plan rédigé de MON point de vue pour cet affrontement (null s'il n'existe pas). */
+    fun script(me: String, opp: String) = matchups["$me|$opp"]?.plan
     /** Note rédigée du point de vue de l'adversaire (avantage inversé). */
     fun curatedReverse(me: String, opp: String) = if (me == opp) null else matchups["$opp|$me"]
 

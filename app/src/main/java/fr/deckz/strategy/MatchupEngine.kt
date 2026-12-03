@@ -95,7 +95,8 @@ object MatchupEngine {
             else -> 1
         }
         val role = role(a, b, mirror)
-        val curated = book.curated(me.leader.number, opp.leader.number)?.note
+        val script = book.script(me.leader.number, opp.leader.number)
+        val curated = book.curated(me.leader.number, opp.leader.number)?.note?.ifBlank { null }
             ?: book.curatedReverse(me.leader.number, opp.leader.number)?.note?.let { "(Point de vue adverse) $it" }
 
         return MatchupPlan(
@@ -103,13 +104,13 @@ object MatchupEngine {
             sourced = sourced,
             reasons = reasons,
             role = role,
-            express = express(a, b, role, margin),
-            early = early(a, b),
-            mid = mid(a, b),
-            end = end(a, b, margin),
+            express = express(a, b, role, margin, script),
+            early = early(a, b, script),
+            mid = mid(a, b, script),
+            end = end(a, b, margin, script),
             pitfalls = pitfalls(a, b),
             watch = watch(b),
-            mulligan = mulligan(a, b),
+            mulligan = mulligan(a, b, script),
             myArch = a.archetype,
             oppArch = b.archetype,
             mySpike = a.spike,
@@ -183,8 +184,10 @@ object MatchupEngine {
         else -> "Rythmes similaires (${a.archetype.label} contre ${b.archetype.label}) : celui qui gère le mieux ses ressources (cartes en main, vies) gagne. Le premier joueur a l'initiative."
     }
 
-    private fun express(a: DeckAnalysis, b: DeckAnalysis, role: String, margin: Int): List<String> {
+    private fun express(a: DeckAnalysis, b: DeckAnalysis, role: String, margin: Int, script: MatchupScript?): List<String> {
         val out = mutableListOf(role.substringBefore(". ").trimEnd('.') + ".")
+        if (script != null && script.express.isNotEmpty()) return out + script.express
+        b.side.profile?.resume?.let { out += "Son deck : $it" }
         val myWin = a.side.profile?.plan?.end?.firstOrNull() ?: a.finishers.firstOrNull()?.let { "Gagne avec ${it.short()}." }
         myWin?.let { out += "Ton plan pour gagner : $it" }
         val danger = b.side.profile?.menaces?.firstOrNull()?.let { t -> "${cardLabel(b, t.carte)} — ${t.pourquoi}" }
@@ -196,14 +199,17 @@ object MatchupEngine {
         return out
     }
 
-    private fun early(a: DeckAnalysis, b: DeckAnalysis): List<String> {
+    private fun early(a: DeckAnalysis, b: DeckAnalysis, script: MatchupScript?): List<String> {
         val out = mutableListOf<String>()
-        out += a.side.profile?.plan?.early?.take(3) ?: genericEarly(a)
+        oppPhase(b, 0..2, "tours 1-2")?.let { out += it }
+        if (script != null && script.early.isNotEmpty()) return out + script.early
+        b.side.profile?.eveil?.let { out += "Son éveil : $it" }
+        out += a.side.profile?.plan?.early?.take(2) ?: genericEarly(a)
         when {
             b.speed - a.speed >= 1 -> out += "Il est plus rapide que toi : ne prends pas de dégâts inutiles et garde des cartes à 10000 de combo pour défendre ses premières attaques."
             a.speed - b.speed >= 1 -> out += "Tu es plus rapide : attaque dès le tour 2 pour l'obliger à défendre avec les cartes de sa main au lieu de préparer son jeu."
         }
-        b.awakenLife?.let { l ->
+        if (b.side.profile?.eveil == null) b.awakenLife?.let { l ->
             out += if (l >= 5) "Il s'éveille dès $l vies (ou moins) : chaque dégât que tu lui infliges tôt le rapproche de sa face éveillée. N'attaque son leader que si ça te rapporte quelque chose ou si tu peux enchaîner."
             else if (l <= 3) "Il ne s'éveille qu'à $l vies : tu peux frapper son leader librement en début de partie."
             else "Il s'éveille à $l vies : le faire descendre de 8 à 5 est sans risque, mais réfléchis avant de passer à $l."
@@ -218,9 +224,11 @@ object MatchupEngine {
         return out
     }
 
-    private fun mid(a: DeckAnalysis, b: DeckAnalysis): List<String> {
+    private fun mid(a: DeckAnalysis, b: DeckAnalysis, script: MatchupScript?): List<String> {
         val out = mutableListOf<String>()
-        out += a.side.profile?.plan?.mid?.take(3) ?: genericMid(a)
+        oppPhase(b, 3..4, "tours 3-4")?.let { out += it }
+        if (script != null && script.mid.isNotEmpty()) return out + script.mid
+        out += a.side.profile?.plan?.mid?.take(2) ?: genericMid(a)
         out += "Son tour fort est le tour ${b.spike} : le tour d'avant, garde de l'énergie et des combos pour défendre."
         val threats = threatCards(b).take(2)
         if (threats.isNotEmpty()) {
@@ -236,8 +244,10 @@ object MatchupEngine {
         return out
     }
 
-    private fun end(a: DeckAnalysis, b: DeckAnalysis, margin: Int): List<String> {
+    private fun end(a: DeckAnalysis, b: DeckAnalysis, margin: Int, script: MatchupScript?): List<String> {
         val out = mutableListOf<String>()
+        oppPhase(b, 5..20, "tour 5 et +")?.let { out += it }
+        if (script != null && script.end.isNotEmpty()) return out + script.end
         out += a.side.profile?.plan?.end?.take(2) ?: genericEnd(a)
         if (b.finishers.isNotEmpty())
             out += "Garde au moins $margin vies : ${b.finishers.names()} peu${if (b.finishers.size > 1) "vent" else "t"} retirer plusieurs vies d'un coup."
@@ -265,6 +275,42 @@ object MatchupEngine {
         return out.distinct()
     }
 
+    /**
+     * Ce que l'adversaire pose à ce stade de la partie : ses cartes les plus jouées dont le coût correspond aux tours
+     * (l'énergie disponible augmente d'environ 1 par tour), en priorité celles qui ont un rôle marquant.
+     */
+    private fun oppPhase(b: DeckAnalysis, costs: IntRange, turns: String): String? {
+        val picks = b.side.cards
+            .filter { !it.card.isLeader && it.inclusion >= 0.5 && (it.card.cost ?: -1) in costs }
+            .map { it to roleOf(it.card) }
+            .sortedWith(compareByDescending<Pair<WeightedCard, String?>> { it.second != null }.thenByDescending { it.first.weight })
+            .take(3)
+        if (picks.isEmpty()) return null
+        return "En face ($turns) : " + picks.joinToString(" ; ") { (w, r) ->
+            "${w.card.name} (coût ${w.card.cost}" + (r?.let { " · $it" } ?: "") + ")"
+        } + "."
+    }
+
+    private fun roleOf(c: Card): String? {
+        val t = CardTraits.of(c)
+        return when {
+            Trait.TRIPLE_STRIKE in t || Trait.DOUBLE_STRIKE in t || Trait.CRITICAL in t -> "retire plusieurs vies"
+            Trait.REMOVAL in t -> "retire une de tes cartes"
+            Trait.BOUNCE in t -> "renvoie une carte en main"
+            Trait.FREEZE in t || Trait.ATTACK_LOCK in t -> "bloque tes attaques"
+            Trait.PROTECTION in t || Trait.BARRIER in t -> "difficile à retirer"
+            Trait.REST in t -> "met tes cartes en repos"
+            Trait.POWER_DOWN in t -> "baisse ta puissance"
+            Trait.BLOCKER in t -> "Blocker"
+            Trait.BURN in t -> "dégâts directs"
+            Trait.DEFENSE in t -> CardTraits.powerBoost(c)?.let { "défense +$it" } ?: "défense"
+            Trait.EVOLVE in t -> "Evolve"
+            Trait.LIFE_TO_HAND in t -> "vie en main"
+            Trait.DRAW in t -> "pioche / recherche"
+            else -> null
+        }
+    }
+
     private fun threatCards(b: DeckAnalysis): List<WatchCard> {
         val out = LinkedHashMap<Int, WatchCard>()
         b.side.profile?.menaces?.forEach { t ->
@@ -279,8 +325,9 @@ object MatchupEngine {
 
     private fun watch(b: DeckAnalysis) = threatCards(b)
 
-    private fun mulligan(a: DeckAnalysis, b: DeckAnalysis): List<String> {
+    private fun mulligan(a: DeckAnalysis, b: DeckAnalysis, script: MatchupScript?): List<String> {
         val out = mutableListOf<String>()
+        script?.mulligan?.let { return listOf(it) }
         out += a.side.profile?.mulligan ?: "Garde au moins une carte de recherche ou de pioche coût 1 et une carte à jouer au tour 2. Tu n'as droit qu'à un seul mulligan."
         when {
             b.speed - a.speed >= 1 -> out += "Contre ce deck rapide, garde aussi des cartes à 10000 de combo pour tes premières défenses."
