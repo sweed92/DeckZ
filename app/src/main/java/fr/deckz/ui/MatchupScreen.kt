@@ -98,6 +98,13 @@ fun MatchupScreen(c: AppContainer, meUid: Int, oppUid: Int, onBack: () -> Unit, 
     val myDecks = allMyDecks.filter { it.leader == meNumber }
     var myDeckId by rememberSaveable { mutableStateOf<String?>(null) }
     val myDeck = myDecks.firstOrNull { it.id == myDeckId }
+    // Mode match : écran compact pendant une partie, l'écran reste allumé.
+    var matchMode by rememberSaveable { mutableStateOf(false) }
+    val view = androidx.compose.ui.platform.LocalView.current
+    androidx.compose.runtime.DisposableEffect(matchMode) {
+        view.keepScreenOn = matchMode
+        onDispose { view.keepScreenOn = false }
+    }
 
     LaunchedEffect(oppUid) { variants = c.strategy.variants(oppUid) }
     LaunchedEffect(meUid, oppUid, variantIdx, variants, myDeck) {
@@ -112,8 +119,13 @@ fun MatchupScreen(c: AppContainer, meUid: Int, oppUid: Int, onBack: () -> Unit, 
         containerColor = Night,
         topBar = {
             TopAppBar(
-                title = { Text("Plan de bataille") },
+                title = { Text(if (matchMode) "Mode match" else "Plan de bataille") },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour") } },
+                actions = {
+                    androidx.compose.material3.TextButton(onClick = { matchMode = !matchMode }) {
+                        Text(if (matchMode) "Plan complet" else "⚔ Mode match", color = Orange)
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Night),
             )
         },
@@ -123,6 +135,26 @@ fun MatchupScreen(c: AppContainer, meUid: Int, oppUid: Int, onBack: () -> Unit, 
         val p = plan
         if (m == null || o == null || p == null) {
             Box(Modifier.padding(pad).fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Orange) }
+            return@Scaffold
+        }
+        if (matchMode) {
+            LazyColumn(Modifier.padding(pad).fillMaxSize(), contentPadding = PaddingValues(bottom = 40.dp)) {
+                item {
+                    Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text("${m.leader.name} contre ${o.leader.name}", Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
+                        VerdictPill(p.verdict, mirror = p.mirror)
+                    }
+                }
+                item { Section("⚡", "Plan express", Orange, p.express, expanded = true) }
+                item { Section("🃏", "Mulligan", Color(0xFF3DDC84), p.mulligan, expanded = true) }
+                if (p.watch.isNotEmpty()) item {
+                    Section("👁", "Menaces à surveiller", Color(0xFFFF5A5A),
+                        p.watch.map { "${it.card.name} (${it.card.number}) : ${it.reason}" }, expanded = true)
+                }
+                item { Section("⚠", "Pièges à éviter", Gold, p.pitfalls, expanded = true) }
+                item(key = "player_notes") { PlayerNotesCard(c, m.leader.number, o.leader.number) }
+                item(key = "games") { GamesCard(c, m.leader.number, o.leader.number, myDeck?.id, p.verdict, p.mirror) }
+            }
             return@Scaffold
         }
         LazyColumn(Modifier.padding(pad).fillMaxSize(), contentPadding = PaddingValues(bottom = 40.dp)) {

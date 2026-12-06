@@ -42,6 +42,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -78,6 +79,16 @@ fun LeaderListScreen(c: AppContainer, onLeader: (Int) -> Unit, onSettings: () ->
     var color by rememberSaveable { mutableStateOf<String?>(null) }
     var metaOnly by rememberSaveable { mutableStateOf(true) }
     val favs by c.user.favorites.collectAsStateWithLifecycle()
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val version = remember {
+        runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "?"
+    }
+    // Nouvelle version sur GitHub ? (vérifié une fois à l'ouverture)
+    var newVersion by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) {
+        fr.deckz.data.AppUpdate.latest()?.takeIf { fr.deckz.data.AppUpdate.isNewer(it, version) }?.let { newVersion = it }
+    }
+    val uri = androidx.compose.ui.platform.LocalUriHandler.current
 
     // Mes leaders de la méta puis mes favoris en haut (toujours affichés, même hors méta), puis l'ordre habituel.
     val shown = remember(leaders, query, color, metaOnly, favs) {
@@ -97,10 +108,6 @@ fun LeaderListScreen(c: AppContainer, onLeader: (Int) -> Unit, onSettings: () ->
         topBar = {
             TopAppBar(
                 title = {
-                    val ctx = androidx.compose.ui.platform.LocalContext.current
-                    val version = remember {
-                        runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "?"
-                    }
                     Column {
                         Text("DeckZ", color = Orange, style = MaterialTheme.typography.headlineMedium)
                         Text("version $version", color = Muted, style = MaterialTheme.typography.labelSmall)
@@ -119,6 +126,15 @@ fun LeaderListScreen(c: AppContainer, onLeader: (Int) -> Unit, onSettings: () ->
     ) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
             StaleBanner(sync.lastSuccess, sync.lastFailed && !sync.running)
+            newVersion?.let { v ->
+                Text(
+                    "⬇ Nouvelle version $v disponible : appuie ici pour la télécharger",
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).clip(RoundedCornerShape(12.dp))
+                        .background(Color(0xFF1E6B3A)).clickable { uri.openUri(fr.deckz.data.AppUpdate.DOWNLOAD_URL) }
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    color = Color.White, style = MaterialTheme.typography.labelLarge,
+                )
+            }
             CardMarketButton(onCardMarket)
             OutlinedTextField(
                 value = query, onValueChange = { query = it }, singleLine = true,

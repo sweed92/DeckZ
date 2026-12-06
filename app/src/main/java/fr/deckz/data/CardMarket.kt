@@ -131,6 +131,10 @@ class CardMarket(context: Context) {
         /** Numéro sans suffixe de version : FB09-001_PR -> FB09-001. */
         fun baseNumber(c: Card) = c.number.substringBefore('_')
 
+        /** Prix le plus bas parmi les versions Cardmarket d'une carte (ce qu'il faut payer pour la jouer). */
+        fun cheapest(prices: List<CmPrice>, base: String): Double? =
+            prices.filter { it.number == base }.mapNotNull { it.value }.minOrNull()
+
         /** Vraie version alternative (illustration différente) : rareté marquée ★ (L★, SR★, SPR, SCR★…). */
         fun isAlternate(c: Card, marked: Set<String> = emptySet()) =
             c.variantOf != null && (c.rarity?.contains('★') == true || c.number in ALT_EXTRA || c.number in marked)

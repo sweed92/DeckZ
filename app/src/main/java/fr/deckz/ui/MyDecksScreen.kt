@@ -65,6 +65,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import fr.deckz.AppContainer
+import fr.deckz.data.CardMarket
 import fr.deckz.data.MyDeck
 import fr.deckz.data.db.Card
 import fr.deckz.ui.theme.GameColors
@@ -232,6 +233,14 @@ fun MyDeckEditorScreen(c: AppContainer, id: String, onBack: () -> Unit, onCard: 
         val q = qty.coerceIn(0, MAX_COPIES)
         c.user.saveDeck(deck.copy(cards = if (q == 0) deck.cards - number else deck.cards + (number to q)))
     }
+    // Ce qu'il me manque : cartes du deck moins ma collection Card Market (toutes versions confondues).
+    val owned by c.user.collection.collectAsStateWithLifecycle()
+    val cm by c.cardmarket.data.collectAsStateWithLifecycle()
+    val ownedByBase = owned.entries.groupBy({ it.key.substringBefore('_') }, { it.value }).mapValues { it.value.sum() }
+    val missing = deck.cards.mapNotNull { (n, q) ->
+        val need = q - (ownedByBase[n.substringBefore('_')] ?: 0)
+        if (need > 0) Triple(n, need, cm?.let { CardMarket.cheapest(it.prices, n.substringBefore('_')) }) else null
+    }.sortedByDescending { (it.third ?: 0.0) * it.second }
     val rows = deck.cards.entries.map { (n, q) -> Triple(n, q, info[n]) }
         .sortedWith(compareBy({ it.third?.cost ?: 99 }, { it.first }))
     val size = deck.size
@@ -277,6 +286,7 @@ fun MyDeckEditorScreen(c: AppContainer, id: String, onBack: () -> Unit, onCard: 
                 OutlinedButton(onClick = { onCompare(deck.id) }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                     Text("Comparer à la méta")
                 }
+                if (rows.isNotEmpty()) MissingCard(missing, info, cm != null, onCard)
                 if (rows.isNotEmpty()) {
                     val b = DoubleArray(8).also { arr -> rows.forEach { (_, q, card) -> arr[costBucket(card?.cost)] += q.toDouble() } }
                     CostCurve(b.toList(), height = 90.dp)
@@ -399,3 +409,37 @@ private fun myDeckText(d: MyDeck, leader: Card?, info: Map<String, Card>) = buil
     d.cards.entries.sortedWith(compareBy({ info[it.key]?.cost ?: 99 }, { it.key }))
         .forEach { (n, q) -> appendLine("$q $n ${info[n]?.name.orEmpty()}".trimEnd()) }
 }.trimEnd()
+
+/** « Ce qu'il me manque » : cartes à acheter pour monter le deck, avec leur cote Cardmarket et le total. */
+@Composable
+private fun MissingCard(missing: List<Triple<String, Int, Double?>>, info: Map<String, Card>, hasPrices: Boolean, onCard: (Int) -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().padding(top = 10.dp).clip(RoundedCornerShape(14.dp)).background(Panel).padding(12.dp),
+    ) {
+        Text("Ce qu'il me manque", style = MaterialTheme.typography.titleSmall, color = Gold)
+        if (missing.isEmpty()) {
+            Text("Tu as toutes les cartes de ce deck dans ta collection ✓", color = WinGreen, style = MaterialTheme.typography.bodySmall)
+            return@Column
+        }
+        val total = missing.sumOf { (it.third ?: 0.0) * it.second }
+        Text(
+            "${missing.sumOf { it.second }} carte(s) à trouver" + if (hasPrices) " · environ ${euros(total)}" else "",
+            fontWeight = FontWeight.SemiBold,
+        )
+        if (!hasPrices) Text("Ouvre l'onglet Card Market une fois pour charger les cotes.", color = Muted, style = MaterialTheme.typography.labelSmall)
+        missing.forEach { (n, q, price) ->
+            val card = info[n]
+            Row(
+                Modifier.fillMaxWidth().clickable(enabled = card != null) { card?.let { onCard(it.uid) } }.padding(vertical = 3.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("$q×", color = Orange, fontWeight = FontWeight.Bold, modifier = Modifier.width(30.dp))
+                Text("${card?.name ?: n} ($n)", Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.bodySmall)
+                if (hasPrices) Text(price?.let { "${euros(it)} pièce" } ?: "—", color = Muted, style = MaterialTheme.typography.labelSmall)
+            }
+        }
+        Text("Ta collection se remplit dans l'onglet Card Market (« J'en ai »).", color = Muted,
+            style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 4.dp))
+    }
+}
