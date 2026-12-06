@@ -32,7 +32,11 @@ data class CmPrice(
     val avg30: Double? = null,
     val avg7: Double? = null,
     val low: Double? = null,
+    /** Cote ([value]) lors de la mise à jour précédente (autre jour), pour voir si elle monte ou baisse. */
+    val prev: Double? = null,
 ) {
+    /** Variation en % depuis la mise à jour précédente (null si inconnue). */
+    val change: Double? get() = value?.let { v -> prev?.takeIf { it > 0 }?.let { (v - it) / it * 100 } }
     /** Cote affichée : moyenne des ventes sur 30 jours (stable), sinon 7 jours, sinon tendance. */
     val value: Double? get() = avg30 ?: avg7 ?: trend
 }
@@ -94,8 +98,14 @@ class CardMarket(context: Context) {
             val id = o["idProduct"]?.jsonPrimitive?.intOrNull ?: return@forEach
             if (id in numbers) byId[id] = o
         }
+        // Cotes précédentes : celles du fichier d'un autre jour (sinon on garde la comparaison déjà faite).
+        val old = _data.value
+        val date = guide["createdAt"]?.jsonPrimitive?.contentOrNull.orEmpty()
+        val oldById = old?.prices?.associateBy { it.id }.orEmpty()
+        val sameDay = old != null && old.priceDate.take(10) == date.take(10)
         val prices = numbers.map { (id, n) ->
             val p = byId[id]
+            val before = oldById[id]
             // Les versions alternatives (cartes brillantes) sont vendues en « foil » sur Cardmarket :
             // leur prix est dans les champs *-foil, ceux de la version non-foil restent vides ou à 0.
             CmPrice(
@@ -104,9 +114,10 @@ class CardMarket(context: Context) {
                 p.d("avg30") ?: p.d("avg30-foil"),
                 p.d("avg7") ?: p.d("avg7-foil"),
                 p.d("low") ?: p.d("low-foil"),
+                prev = if (sameDay) before?.prev else before?.value,
             )
         }.sortedWith(compareBy({ it.number }, { it.id }))
-        return CmData(System.currentTimeMillis(), guide["createdAt"]?.jsonPrimitive?.contentOrNull.orEmpty(), prices)
+        return CmData(System.currentTimeMillis(), date, prices)
     }
 
     private fun JsonObject?.d(key: String): Double? = this?.get(key)?.jsonPrimitive?.doubleOrNull?.takeIf { it > 0 }

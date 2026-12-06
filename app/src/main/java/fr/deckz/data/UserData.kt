@@ -56,6 +56,10 @@ data class UserBackup(
     val collection: Map<String, Int> = emptyMap(),
     /** Versions sans ★ que j'ai marquées moi-même comme vraies alternatives (autre dessin). */
     val altCards: Set<String> = emptySet(),
+    /** Liste de souhaits Card Market (numéros de version). */
+    val wish: Set<String> = emptySet(),
+    /** Valeur estimée de ma collection, par jour (« 2026-12-06 » -> euros). */
+    val valueHistory: Map<String, Double> = emptyMap(),
 )
 
 /**
@@ -81,6 +85,12 @@ class UserData(context: Context) {
     private val _altCards = MutableStateFlow(prefs.getStringSet(K_ALT, emptySet())!!.toSet())
     /** Versions marquées « alternative » à la main (numéro de version, ex. FB09-008_PR). */
     val altCards: StateFlow<Set<String>> = _altCards.asStateFlow()
+    private val _wish = MutableStateFlow(prefs.getStringSet(K_WISH, emptySet())!!.toSet())
+    /** Liste de souhaits (numéros de version). */
+    val wish: StateFlow<Set<String>> = _wish.asStateFlow()
+    private val _valueHistory = MutableStateFlow(read(K_VALUE, MapSerializer(String.serializer(), Double.serializer())).orEmpty())
+    /** Valeur de ma collection jour après jour. */
+    val valueHistory: StateFlow<Map<String, Double>> = _valueHistory.asStateFlow()
 
     /** Notes par affrontement, clé « monLeader|sonLeader ». */
     val notes: StateFlow<Map<String, String>> = _notes.asStateFlow()
@@ -157,6 +167,26 @@ class UserData(context: Context) {
         write(K_COLLECTION, MapSerializer(String.serializer(), Int.serializer()), map)
     }
 
+    fun toggleWish(number: String) = saveWish(if (number in _wish.value) _wish.value - number else _wish.value + number)
+
+    private fun saveWish(set: Set<String>) {
+        if (set == _wish.value) return
+        _wish.value = set
+        prefs.edit().putStringSet(K_WISH, set).apply()
+    }
+
+    /** Note la valeur de la collection pour ce jour (garde les 365 derniers jours). */
+    fun recordValue(day: String, value: Double) {
+        val cur = _valueHistory.value
+        if (cur[day]?.let { kotlin.math.abs(it - value) < 0.005 } == true) return
+        saveValues((cur + (day to value)).toSortedMap().entries.toList().takeLast(365).associate { it.key to it.value })
+    }
+
+    private fun saveValues(map: Map<String, Double>) {
+        _valueHistory.value = map
+        write(K_VALUE, MapSerializer(String.serializer(), Double.serializer()), map)
+    }
+
     fun setAlternate(number: String, alt: Boolean) = saveAlt(if (alt) _altCards.value + number else _altCards.value - number)
 
     private fun saveAlt(set: Set<String>) {
@@ -169,7 +199,8 @@ class UserData(context: Context) {
     fun exportJson(): String = json.encodeToString(
         UserBackup.serializer(),
         UserBackup(notes = _notes.value, games = _games.value, decks = _decks.value, favorites = _favorites.value, art = _art.value,
-            collection = _collection.value, altCards = _altCards.value),
+            collection = _collection.value, altCards = _altCards.value,
+            wish = _wish.value, valueHistory = _valueHistory.value),
     )
 
     /** Lit une sauvegarde (lève une exception si le fichier n'en est pas une) sans rien modifier. */
@@ -188,6 +219,8 @@ class UserData(context: Context) {
         saveArt(b.art)
         saveCollection(b.collection)
         saveAlt(b.altCards)
+        saveWish(b.wish)
+        saveValues(b.valueHistory)
     }
 
     private fun readNotes(): Map<String, String> =
@@ -207,6 +240,8 @@ class UserData(context: Context) {
         private const val K_ART = "art"
         private const val K_COLLECTION = "collection"
         private const val K_ALT = "alt_cards"
+        private const val K_WISH = "wish"
+        private const val K_VALUE = "value_history"
 
         fun key(me: String, opp: String) = "$me|$opp"
         fun splitKey(k: String): Pair<String, String>? = k.split('|').takeIf { it.size == 2 }?.let { it[0] to it[1] }

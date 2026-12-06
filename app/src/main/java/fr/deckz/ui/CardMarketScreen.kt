@@ -92,7 +92,7 @@ fun CardMarketButton(onClick: () -> Unit) {
     }
 }
 
-private enum class Show(val label: String) { ALL("Toutes"), MINE("Ma collection"), MISSING("Manquantes") }
+private enum class Show(val label: String) { ALL("Toutes"), MINE("Ma collection"), MISSING("Manquantes"), WISH("Souhaits ♥") }
 private enum class Sort(val label: String) { NUMBER("Numéro"), PRICE("Prix ↓") }
 
 /** Extension d'une carte : FB09, FS01, ST01, SB01, FP… */
@@ -120,6 +120,10 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
     val owned by c.user.collection.collectAsStateWithLifecycle()
     val marked by c.user.altCards.collectAsStateWithLifecycle()
     val sameArt by c.artCheck.same.collectAsStateWithLifecycle()
+    val wish by c.user.wish.collectAsStateWithLifecycle()
+    val history by c.user.valueHistory.collectAsStateWithLifecycle()
+    var quick by rememberSaveable { mutableStateOf("") }
+    var quickMsg by remember { mutableStateOf<String?>(null) }
     val cards by produceState<List<Card>?>(null) { value = c.db.dao().allCardsNow() }
     LaunchedEffect(Unit) { if (cm.isStale) cm.refresh() }
 
@@ -164,17 +168,18 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
         c.artCheck.check(todo.sortedWith(compareBy({ setRank(cardSet(it)) }, { it.number })), normalCards)
     }
     val sets = remember(cards) { cards.orEmpty().map(::cardSet).distinct().sortedWith(compareBy({ setRank(it) }, { it })) }
-    val shown = remember(cards, priceOf, owned, alts, sameArt, query, set, show, sort, allVersions) {
+    val shown = remember(cards, priceOf, owned, alts, sameArt, wish, query, set, show, sort, allVersions) {
         cards.orEmpty().filter { k ->
             // Rééditions au même dessin (promo, autre set) : en double avec la carte normale, on les cache,
             // sauf si j'en ai déjà noté dans ma collection.
-            (allVersions || k.variantOf == null || isAlt(k) || (owned[k.number] ?: 0) > 0) &&
+            (allVersions || k.variantOf == null || isAlt(k) || (owned[k.number] ?: 0) > 0 || k.number in wish) &&
             (set == null || cardSet(k) == set) &&
                 (query.isBlank() || k.name.contains(query, true) || k.number.contains(query, true)) &&
                 when (show) {
                     Show.ALL -> true
                     Show.MINE -> (owned[k.number] ?: 0) > 0
                     Show.MISSING -> (owned[k.number] ?: 0) == 0
+                    Show.WISH -> k.number in wish
                 }
         }.let { l ->
             if (sort == Sort.PRICE) l.sortedByDescending { priceOf[it.uid]?.value ?: -1.0 }
@@ -185,6 +190,19 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
     val byNumber = remember(cards) { cards.orEmpty().associateBy { it.number } }
     val total = owned.values.sum()
     val value = owned.entries.sumOf { (n, q) -> (byNumber[n]?.let { priceOf[it.uid]?.value } ?: 0.0) * q }
+    val wishTotal = wish.sumOf { n -> byNumber[n]?.let { priceOf[it.uid]?.value } ?: 0.0 }
+    // Valeur de la collection notée une fois par jour de cotes (pour la courbe).
+    LaunchedEffect(value, data?.priceDate) {
+        val day = data?.priceDate?.take(10)?.takeIf { it.length == 10 } ?: return@LaunchedEffect
+        if (owned.isNotEmpty() && priceOf.isNotEmpty()) c.user.recordValue(day, value)
+    }
+    // Alertes : souhaits qui baissent d'au moins 10 %, cartes de ma collection qui montent d'au moins 20 %.
+    val alerts = remember(priceOf, owned, wish, byNumber) {
+        val out = mutableListOf<Pair<Card, Double>>()
+        wish.forEach { n -> byNumber[n]?.let { k -> priceOf[k.uid]?.change?.takeIf { it <= -10 }?.let { out += k to it } } }
+        owned.keys.forEach { n -> byNumber[n]?.let { k -> priceOf[k.uid]?.change?.takeIf { it >= 20 }?.let { out += k to it } } }
+        out.distinctBy { it.first.uid }.sortedByDescending { kotlin.math.abs(it.second) }.take(6)
+    }
 
     Scaffold(
         containerColor = Night,
@@ -209,6 +227,8 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
                 Text("Ma collection : $total carte${if (total > 1) "s" else ""} (${owned.size} différente${if (owned.size > 1) "s" else ""})",
                     fontWeight = FontWeight.SemiBold)
                 Text("Valeur estimée : ${euros(value)}", color = Gold, fontWeight = FontWeight.SemiBold)
+                if (history.size >= 2) ValueChart(history)
+                if (wish.isNotEmpty()) Text("Souhaits : ${wish.size} carte(s) · ${euros(wishTotal)}", style = MaterialTheme.typography.bodySmall)
                 Text(
                     when {
                         data != null -> "Cotes Cardmarket (moyenne des ventes sur 30 jours) du ${fmtIsoDate(data!!.priceDate)}"
@@ -219,6 +239,39 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
                 )
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelSmall) }
             }
+            if (alerts.isNotEmpty()) Column(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).clip(RoundedCornerShape(14.dp))
+                    .background(Panel).padding(12.dp),
+            ) {
+                Text("🔔 Alertes de prix (depuis la dernière mise à jour)", color = Orange, style = MaterialTheme.typography.labelLarge)
+                alerts.forEach { (k, ch) ->
+                    Text(
+                        (if (ch < 0) "▼ " else "▲ ") + "${k.name} (${CardMarket.baseNumber(k)})" +
+                            (if (k.number in wish) " · souhait" else " · ma collection") +
+                            " : ${String.format(Locale.FRANCE, "%+.0f", ch)} % → ${euros(priceOf[k.uid]?.value)}",
+                        color = if (ch < 0) WinGreen else Gold, style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
+            // Ajout rapide par numéro : +1 sur la version normale.
+            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                OutlinedTextField(
+                    value = quick, onValueChange = { quick = it.uppercase(); quickMsg = null }, singleLine = true,
+                    placeholder = { Text("Ajouter par numéro (ex. FB09-001)") }, modifier = Modifier.weight(1f),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Orange, unfocusedContainerColor = Panel, focusedContainerColor = Panel),
+                )
+                Spacer(Modifier.width(8.dp))
+                androidx.compose.material3.Button(onClick = {
+                    val n = quick.trim()
+                    val k = byNumber[n] ?: cards.orEmpty().firstOrNull { it.variantOf == null && CardMarket.baseNumber(it) == n }
+                    quickMsg = if (k == null) "Numéro inconnu : $n" else {
+                        c.user.setOwned(k.number, (owned[k.number] ?: 0) + 1)
+                        "+1 ${k.name} (${k.number}) → ${(owned[k.number] ?: 0) + 1}"
+                    }
+                }, enabled = quick.isNotBlank()) { Text("+1") }
+            }
+            quickMsg?.let { Text(it, color = Gold, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = 20.dp)) }
             OutlinedTextField(
                 value = query, onValueChange = { query = it }, singleLine = true,
                 placeholder = { Text("Rechercher une carte (nom ou numéro)") },
@@ -252,6 +305,7 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
                         items(shown, key = { it.uid }) { k ->
                             CardRow(
                                 k, priceOf[k.uid], owned[k.number] ?: 0, isAlt(k), k.number in marked, ghost(k),
+                                wished = k.number in wish, onWish = { c.user.toggleWish(k.number) },
                                 onMove = normalOf[CardMarket.baseNumber(k)]?.takeIf { it != k.number }?.let { n ->
                                     { c.user.setOwned(n, (owned[n] ?: 0) + (owned[k.number] ?: 0)); c.user.setOwned(k.number, 0) }
                                 },
@@ -278,7 +332,8 @@ private fun Chip(label: String, selected: Boolean, onClick: () -> Unit) {
 
 @Composable
 private fun CardRow(
-    k: Card, price: CmPrice?, qty: Int, alt: Boolean, markedByMe: Boolean, ghost: Boolean, onMove: (() -> Unit)?,
+    k: Card, price: CmPrice?, qty: Int, alt: Boolean, markedByMe: Boolean, ghost: Boolean,
+    wished: Boolean, onWish: () -> Unit, onMove: (() -> Unit)?,
     onMark: (Boolean) -> Unit,
     onOpen: () -> Unit, onMarket: () -> Unit, onQty: (Int) -> Unit,
 ) {
@@ -307,6 +362,10 @@ private fun CardRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(euros(price?.value), color = Gold, fontWeight = FontWeight.Bold)
                 price?.trend?.let { Text("  tendance : ${euros(it)}", color = Muted, style = MaterialTheme.typography.labelSmall) }
+                price?.change?.takeIf { kotlin.math.abs(it) >= 1 }?.let { ch ->
+                    Text("  " + (if (ch > 0) "▲" else "▼") + String.format(Locale.FRANCE, "%.0f", kotlin.math.abs(ch)) + " %",
+                        color = if (ch > 0) WinGreen else LossRed, style = MaterialTheme.typography.labelSmall)
+                }
             }
             Text(
                 "Voir sur Cardmarket ›", color = Orange, style = MaterialTheme.typography.labelMedium,
@@ -330,6 +389,10 @@ private fun CardRow(
         }
         // Exemplaires possédés.
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                if (wished) "♥ souhait" else "♡ souhait", color = if (wished) LossRed else Muted,
+                style = MaterialTheme.typography.labelSmall, modifier = Modifier.clickable(onClick = onWish).padding(2.dp),
+            )
             Text(if (qty > 0) "J'en ai" else "Je ne l'ai pas", color = if (qty > 0) Gold else Muted, style = MaterialTheme.typography.labelSmall)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 QtyButton("−", enabled = qty > 0) { onQty(qty - 1) }
@@ -347,4 +410,29 @@ private fun QtyButton(text: String, enabled: Boolean, onClick: () -> Unit) {
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Text(text, color = if (enabled) Orange else Muted, fontSize = 18.sp, fontWeight = FontWeight.Bold) }
+}
+
+/** Petite courbe de la valeur de ma collection jour après jour. */
+@Composable
+private fun ValueChart(history: Map<String, Double>) {
+    val points = history.toSortedMap().entries.toList().takeLast(60)
+    val min = points.minOf { it.value }
+    val max = points.maxOf { it.value }
+    Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+        androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(48.dp)) {
+            val span = (max - min).takeIf { it > 0 } ?: 1.0
+            val step = size.width / (points.size - 1).coerceAtLeast(1)
+            val path = androidx.compose.ui.graphics.Path()
+            points.forEachIndexed { i, e ->
+                val x = i * step
+                val y = size.height - ((e.value - min) / span * size.height).toFloat()
+                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+            }
+            drawPath(path, Gold, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3f))
+        }
+        Text(
+            "Évolution : ${fmtIsoDate(points.first().key)} ${euros(points.first().value)} → ${fmtIsoDate(points.last().key)} ${euros(points.last().value)}",
+            color = Muted, style = MaterialTheme.typography.labelSmall,
+        )
+    }
 }
