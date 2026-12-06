@@ -340,7 +340,7 @@
       "vitesse": 5,
       "pic": 4,
       "resume": "L'ancien roi de la méta FB10. Il pioche et prend une vie en main à chaque fin de tour, puis tue souvent au tour 4 avec deux Son Goku Evolve ou Son Goku + Kamehameha (Double Strike +25000).",
-      "eveil": "Vie à 4 ou moins : il pioche et récupère une vie en s'éveillant. À ne jamais faire avant le tour 3.",
+      "eveil": "Vie à 4 ou moins : il pioche et récupère une vie en s'éveillant. Il évite de s'éveiller avant le tour 3.",
       "plan": {
         "early": [
           "Tour 1 : Son Goku coût 1 (FB09-079) pour chercher.",
