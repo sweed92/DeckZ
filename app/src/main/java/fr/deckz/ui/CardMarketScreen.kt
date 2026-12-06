@@ -129,12 +129,22 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
     var allVersions by rememberSaveable { mutableStateOf(false) }
 
     val priceOf: Map<Int, CmPrice> = remember(cards, data, marked) { if (cards == null || data == null) emptyMap() else CardMarket.match(cards!!, data!!.prices, marked) }
+    // Alternatives promo sans ★ (fond blanc, tampon…) : leur cote est bien plus haute que la version normale
+    // (au moins 1 € et 5 fois la normale). Les vraies rééditions ont la même cote, ou pas de cote du tout.
+    val autoAlt: Set<String> = remember(cards, priceOf) {
+        val normal = cards.orEmpty().filter { it.variantOf == null }.associate { CardMarket.baseNumber(it) to priceOf[it.uid]?.value }
+        cards.orEmpty().filter { k ->
+            k.variantOf != null && k.rarity?.contains('★') != true &&
+                (priceOf[k.uid]?.value ?: 0.0).let { v -> v >= 1.0 && v >= 5 * (normal[CardMarket.baseNumber(k)] ?: 0.0) }
+        }.map { it.number }.toSet()
+    }
+    val alts = marked + autoAlt
     val sets = remember(cards) { cards.orEmpty().map(::cardSet).distinct().sortedWith(compareBy({ setRank(it) }, { it })) }
-    val shown = remember(cards, priceOf, owned, marked, query, set, show, sort, allVersions) {
+    val shown = remember(cards, priceOf, owned, alts, query, set, show, sort, allVersions) {
         cards.orEmpty().filter { k ->
             // Rééditions au même dessin (promo, autre set) : en double avec la carte normale, on les cache,
             // sauf si j'en ai déjà noté dans ma collection.
-            (allVersions || k.variantOf == null || CardMarket.isAlternate(k, marked) || (owned[k.number] ?: 0) > 0) &&
+            (allVersions || k.variantOf == null || CardMarket.isAlternate(k, alts) || (owned[k.number] ?: 0) > 0) &&
             (set == null || cardSet(k) == set) &&
                 (query.isBlank() || k.name.contains(query, true) || k.number.contains(query, true)) &&
                 when (show) {
@@ -217,7 +227,7 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
                     LazyColumn(contentPadding = PaddingValues(12.dp, 6.dp, 12.dp, 32.dp)) {
                         items(shown, key = { it.uid }) { k ->
                             CardRow(
-                                k, priceOf[k.uid], owned[k.number] ?: 0, CardMarket.isAlternate(k, marked), k.number in marked,
+                                k, priceOf[k.uid], owned[k.number] ?: 0, CardMarket.isAlternate(k, alts), k.number in marked,
                                 onMark = { c.user.setAlternate(k.number, it) },
                                 onOpen = { onCard(k.uid) },
                                 onMarket = { uri.openUri(CardMarket.searchUrl(CardMarket.baseNumber(k))) },
@@ -274,7 +284,7 @@ private fun CardRow(
                 modifier = Modifier.clickable(onClick = onMarket).padding(vertical = 2.dp),
             )
             // Version sans ★ : je peux dire moi-même si c'est une vraie alternative (autre dessin).
-            if (k.variantOf != null && k.rarity?.contains('★') != true && k.number !in CardMarket.ALT_EXTRA) {
+            if (k.variantOf != null && k.rarity?.contains('★') != true && k.number !in CardMarket.ALT_EXTRA && (!alt || markedByMe)) {
                 Text(
                     if (markedByMe) "✓ Marquée alternative (annuler)" else "C'est une alternative ? Marquer",
                     color = if (markedByMe) Gold else Muted, style = MaterialTheme.typography.labelSmall,
