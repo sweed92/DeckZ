@@ -143,7 +143,7 @@ fun MatchupScreen(c: AppContainer, meUid: Int, oppUid: Int, onBack: () -> Unit, 
             item(key = "games") { GamesCard(c, m.leader.number, o.leader.number, myDeck?.id, p.verdict, p.mirror) }
             p.curatedNote?.let { note -> item { Section("📝", "Note d'analyse", Orange, listOf(note), expanded = true) } }
             if (p.community.isNotEmpty()) item { CommunityCard(p) }
-            item { GlossaryCard() }
+            item { GlossaryCard(m.leader.number) }
         }
     }
 }
@@ -243,7 +243,19 @@ private fun Section(icon: String, title: String, accent: Color, lines: List<Stri
             Column(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 14.dp)) {
                 Box(Modifier.fillMaxWidth().height(1.dp).background(accent.copy(alpha = 0.25f)))
                 Spacer(Modifier.height(8.dp))
-                lines.forEach { Bullet(it, accent) }
+                lines.forEach { line ->
+                    when {
+                        line.startsWith("§ ") -> Text(
+                            line.removePrefix("§ "), style = MaterialTheme.typography.labelLarge, color = accent,
+                            fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp, bottom = 2.dp),
+                        )
+                        line.startsWith("↳ ") -> Row(Modifier.padding(start = 14.dp, top = 2.dp, bottom = 2.dp)) {
+                            Text("–", color = accent, modifier = Modifier.width(14.dp))
+                            Text(line.removePrefix("↳ "), style = MaterialTheme.typography.bodyMedium, lineHeight = 20.sp)
+                        }
+                        else -> Bullet(line, accent)
+                    }
+                }
             }
         }
     }
@@ -355,8 +367,18 @@ private fun CommunityCard(p: MatchupPlan) {
     }
 }
 
+/** Mots utilisés dans les plans Gogeta: BR. */
+private val GOGETA_TERMS = listOf(
+    "Moitiés : tes Son Goku: BR et Vegeta: BR (par exemple FB09-011). Tu poses une Gogeta par-dessus avec Fusion Evolve.",
+    "Fusion Evolve : se pose sur une moitié Son Goku: BR et une moitié Vegeta: BR en mode actif. Si l'adversaire les met en repos, tu ne peux pas fusionner.",
+    "Gogeta 25000 / 35000 / SCR 40000 : FB09-006 (−5000 à tout son terrain), FB09-007 (attaque deux fois), FB09-121 (−25000 à tout son terrain, victoire alternative).",
+    "KO du leader éveillé : une fois par tour, après une fusion, ton leader éveillé KO ses cartes jusqu'à 15000 de puissance au total.",
+    "Victoire alternative du SCR : à la fin de ton tour, s'il est à 1 vie exactement sans carte de combat et que ton SCR est en jeu, tu gagnes.",
+)
+
 @Composable
-private fun GlossaryCard() {
+private fun GlossaryCard(myLeader: String? = null) {
+    val extra = if (myLeader == "FB09-001") GOGETA_TERMS else emptyList()
     Section(
         "📖", "Lexique débutant", Muted,
         listOf(
@@ -368,6 +390,6 @@ private fun GlossaryCard() {
             "Double Strike / Critical : l'attaque retire 2 vies, ou envoie la vie touchée dans la défausse (l'adversaire ne la récupère pas en main).",
             "Blocker : peut se mettre en repos pour devenir la cible d'une attaque à la place.",
             "Tour fort : le tour où un deck fait son jeu le plus puissant ; prépare ta défense le tour d'avant.",
-        ),
+        ) + extra,
     )
 }

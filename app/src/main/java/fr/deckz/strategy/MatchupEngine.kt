@@ -184,81 +184,104 @@ object MatchupEngine {
         else -> "Rythmes similaires (${a.archetype.label} contre ${b.archetype.label}) : celui qui gère le mieux ses ressources (cartes en main, vies) gagne. Le premier joueur a l'initiative."
     }
 
+    /**
+     * Mise en forme des blocs : « § » = sous-titre, « ↳ » = sous-point, sinon une puce normale.
+     * Chaque phase sépare ce que fait l'adversaire de ce que tu dois faire.
+     */
+    private fun phase(opp: List<String>, mine: List<String>): List<String> = buildList {
+        if (opp.isNotEmpty()) { add("§ Ce que fait l'adversaire"); addAll(opp) }
+        if (mine.isNotEmpty()) { add("§ Ce que tu fais"); addAll(mine) }
+    }
+
     private fun express(a: DeckAnalysis, b: DeckAnalysis, role: String, margin: Int, script: MatchupScript?): List<String> {
-        val out = mutableListOf(role.substringBefore(". ").trimEnd('.') + ".")
-        if (script != null && script.express.isNotEmpty()) return out + script.express
-        b.side.profile?.resume?.let { out += "Son deck : $it" }
-        val myWin = a.side.profile?.plan?.end?.firstOrNull() ?: a.finishers.firstOrNull()?.let { "Gagne avec ${it.short()}." }
-        myWin?.let { out += "Ton plan pour gagner : $it" }
-        val danger = b.side.profile?.menaces?.firstOrNull()?.let { t -> "${cardLabel(b, t.carte)} — ${t.pourquoi}" }
-            ?: b.finishers.firstOrNull()?.let { "${it.short()} (${finisherWord(b, it)})" }
-            ?: b.removal.firstOrNull()?.let { "${it.short()} (retrait)" }
-        danger?.let { out += "Son danger n°1 : $it" }
-        out += if (margin > 1) "Garde au moins $margin vies de marge à partir du tour ${b.spike} : il peut en retirer plusieurs d'un coup."
-        else "Garde de l'énergie et des combos pour son tour fort (tour ${b.spike})."
-        return out
+        val mine = mutableListOf<String>()
+        val opp = mutableListOf<String>()
+        b.side.profile?.resume?.let { opp += it }
+        if (script != null && script.express.isNotEmpty()) {
+            // Plan rédigé : il décrit déjà l'affrontement, pas de phrase automatique qui pourrait le contredire.
+            mine += script.express
+        } else {
+            mine += role.substringBefore(". ").trimEnd('.') + "."
+            val myWin = a.side.profile?.plan?.end?.firstOrNull() ?: a.finishers.firstOrNull()?.let { "Gagne avec ${it.short()}." }
+            myWin?.let { mine += "Pour gagner : $it" }
+            mine += if (margin > 1) "Garde au moins $margin vies de marge à partir du tour ${b.spike} : il peut en retirer plusieurs d'un coup."
+            else "Garde de l'énergie et des combos pour son tour fort (tour ${b.spike})."
+            val danger = b.side.profile?.menaces?.firstOrNull()?.let { t -> "${cardLabel(b, t.carte)} : ${t.pourquoi}" }
+                ?: b.finishers.firstOrNull()?.let { "${it.short()} (${finisherWord(b, it)})" }
+                ?: b.removal.firstOrNull()?.let { "${it.short()} (retire tes cartes)" }
+            danger?.let { opp += "Sa carte la plus dangereuse : $it" }
+        }
+        return buildList {
+            add("§ Ton plan"); addAll(mine)
+            if (opp.isNotEmpty()) { add("§ Son deck"); addAll(opp) }
+        }
     }
 
     private fun early(a: DeckAnalysis, b: DeckAnalysis, script: MatchupScript?): List<String> {
-        val out = mutableListOf<String>()
-        oppPhase(b, 0..2, "tours 1-2")?.let { out += it }
-        if (script != null && script.early.isNotEmpty()) return out + script.early
-        b.side.profile?.eveil?.let { out += "Son éveil : $it" }
-        out += a.side.profile?.plan?.early?.take(2) ?: genericEarly(a)
-        when {
-            b.speed - a.speed >= 1 -> out += "Il est plus rapide que toi : ne prends pas de dégâts inutiles et garde des cartes à 10000 de combo pour défendre ses premières attaques."
-            a.speed - b.speed >= 1 -> out += "Tu es plus rapide : attaque dès le tour 2 pour l'obliger à défendre avec les cartes de sa main au lieu de préparer son jeu."
+        val opp = mutableListOf<String>()
+        val mine = mutableListOf<String>()
+        opp += oppPhase(b, 0..2)
+        b.side.profile?.eveil?.let { opp += "Son éveil : $it" } ?: b.awakenLife?.let { l ->
+            opp += if (l >= 5) "Il s'éveille dès $l vies : chaque dégât que tu lui infliges tôt le rapproche de sa face éveillée."
+            else if (l <= 3) "Il ne s'éveille qu'à $l vies : tu peux frapper son leader librement au début."
+            else "Il s'éveille à $l vies : le faire descendre de 8 à 5 est sans risque, réfléchis avant de passer à $l."
         }
-        if (b.side.profile?.eveil == null) b.awakenLife?.let { l ->
-            out += if (l >= 5) "Il s'éveille dès $l vies (ou moins) : chaque dégât que tu lui infliges tôt le rapproche de sa face éveillée. N'attaque son leader que si ça te rapporte quelque chose ou si tu peux enchaîner."
-            else if (l <= 3) "Il ne s'éveille qu'à $l vies : tu peux frapper son leader librement en début de partie."
-            else "Il s'éveille à $l vies : le faire descendre de 8 à 5 est sans risque, mais réfléchis avant de passer à $l."
-        }
-        b.awakenKi?.let { k ->
+        if (b.side.profile?.eveil == null) b.awakenKi?.let { k ->
             val kiCards = b.cardsWith(Trait.KI).filter { !it.isLeader }
-            out += "Son éveil demande $k Ki : retire en priorité les cartes qui portent du Ki" + (if (kiCards.isNotEmpty()) " (${kiCards.names()})." else ".")
+            opp += "Son éveil demande $k Ki : ses cartes qui portent du Ki sont prioritaires" + (if (kiCards.isNotEmpty()) " (${kiCards.names()})." else ".")
+        }
+        if (script != null && script.early.isNotEmpty()) return phase(opp, script.early)
+        mine += a.side.profile?.plan?.early?.take(2) ?: genericEarly(a)
+        when {
+            b.speed - a.speed >= 1 -> mine += "Il est plus rapide que toi : ne prends pas de dégâts inutiles et garde des cartes à 10000 de combo pour défendre."
+            a.speed - b.speed >= 1 -> mine += "Tu es plus rapide : attaque dès le tour 2 pour qu'il défende avec sa main au lieu de préparer son jeu."
         }
         a.awakenLife?.let { l ->
-            if (a.awakenKi == null) out += "Tu t'éveilles à $l vies : laisse passer quelques petites attaques pour y arriver, mais arrive au tour ${b.spike} avec assez de vies."
+            if (a.awakenKi == null) mine += "Tu t'éveilles à $l vies : laisse passer quelques petites attaques pour y arriver, mais garde assez de vies pour son tour ${b.spike}."
         }
-        return out
+        return phase(opp, mine)
     }
 
     private fun mid(a: DeckAnalysis, b: DeckAnalysis, script: MatchupScript?): List<String> {
-        val out = mutableListOf<String>()
-        oppPhase(b, 3..4, "tours 3-4")?.let { out += it }
-        if (script != null && script.mid.isNotEmpty()) return out + script.mid
-        out += a.side.profile?.plan?.mid?.take(2) ?: genericMid(a)
-        out += "Son tour fort est le tour ${b.spike} : le tour d'avant, garde de l'énergie et des combos pour défendre."
+        val opp = mutableListOf<String>()
+        opp += oppPhase(b, 3..4)
+        if (script != null && script.mid.isNotEmpty()) return phase(opp, script.mid)
+        opp += "Son tour fort est le tour ${b.spike}."
+        if (b.protectors.isNotEmpty())
+            opp += "${b.protectors.names()} ne peu${if (b.protectors.size > 1) "vent" else "t"} pas être KO ou ciblé${if (b.protectors.size > 1) "s" else ""} par tes effets."
+        val mine = mutableListOf<String>()
+        mine += a.side.profile?.plan?.mid?.take(2) ?: genericMid(a)
+        mine += "Le tour avant son tour fort, garde de l'énergie et des combos pour défendre."
         val threats = threatCards(b).take(2)
         if (threats.isNotEmpty()) {
-            if (a.removal.isNotEmpty())
-                out += "Garde tes réponses (${a.removal.names()}) pour ses menaces : ${threats.joinToString(", ") { it.card.short() }}."
+            mine += if (a.removal.isNotEmpty())
+                "Garde tes réponses (${a.removal.names()}) pour ${threats.joinToString(" et ") { it.card.short() }}."
             else
-                out += "Tu as peu de retrait : contre ${threats.first().card.short()}, réponds en l'attaquant, en le mettant en repos ou en défendant avec tes combos."
+                "Tu as peu de retrait : contre ${threats.first().card.short()}, attaque-le, mets-le en repos ou défends avec tes combos."
         }
-        if (b.protectors.isNotEmpty())
-            out += "${b.protectors.names()} ne peu${if (b.protectors.size > 1) "vent" else "t"} pas être KO ou ciblé${if (b.protectors.size > 1) "s" else ""} par tes effets : prévois de les battre en combat ou de les ignorer."
+        if (b.protectors.isNotEmpty()) mine += "Ses cartes protégées se battent en combat, ou s'ignorent."
         if (a.resters.isNotEmpty() && b.weight(Trait.EVOLVE) >= 4)
-            out += "Utilise ${a.resters.names(1)} pour mettre ses cartes en repos : ses Evolve et fusions demandent souvent des cartes en mode actif."
-        return out
+            mine += "Mets ses cartes en repos avec ${a.resters.names(1)} : ses Evolve et fusions demandent souvent des cartes en mode actif."
+        return phase(opp, mine)
     }
 
     private fun end(a: DeckAnalysis, b: DeckAnalysis, margin: Int, script: MatchupScript?): List<String> {
-        val out = mutableListOf<String>()
-        oppPhase(b, 5..20, "tour 5 et +")?.let { out += it }
-        if (script != null && script.end.isNotEmpty()) return out + script.end
-        out += a.side.profile?.plan?.end?.take(2) ?: genericEnd(a)
+        val opp = mutableListOf<String>()
+        opp += oppPhase(b, 5..20)
+        if (script != null && script.end.isNotEmpty()) return phase(opp, script.end)
         if (b.finishers.isNotEmpty())
-            out += "Garde au moins $margin vies : ${b.finishers.names()} peu${if (b.finishers.size > 1) "vent" else "t"} retirer plusieurs vies d'un coup."
+            opp += "${b.finishers.names()} peu${if (b.finishers.size > 1) "vent" else "t"} retirer plusieurs vies d'un coup."
+        val mine = mutableListOf<String>()
+        mine += a.side.profile?.plan?.end?.take(2) ?: genericEnd(a)
+        if (b.finishers.isNotEmpty()) mine += "Garde au moins $margin vies de marge."
         if (b.defenses.isNotEmpty()) {
             val boost = b.defenses.mapNotNull { CardTraits.powerBoost(it) }.maxOrNull()
-            out += "Avant ton attaque finale, compte ses défenses (${b.defenses.names()})" +
-                (boost?.let { " : jusqu'à +$it en combat. Attaque d'abord avec des cartes secondaires pour les faire sortir." } ?: ".")
+            mine += "Avant ton attaque finale, compte ses défenses (${b.defenses.names()})" +
+                (boost?.let { " : jusqu'à +$it en combat. Attaque d'abord avec une carte secondaire pour les faire sortir." } ?: ".")
         }
         if (a.finishers.isNotEmpty() && a.side.profile == null)
-            out += "Termine avec ${a.finishers.names()} quand il n'a plus beaucoup de cartes en main."
-        return out
+            mine += "Termine avec ${a.finishers.names()} quand il n'a plus beaucoup de cartes en main."
+        return phase(opp, mine)
     }
 
     private fun pitfalls(a: DeckAnalysis, b: DeckAnalysis): List<String> {
@@ -279,34 +302,34 @@ object MatchupEngine {
      * Ce que l'adversaire pose à ce stade de la partie : ses cartes les plus jouées dont le coût correspond aux tours
      * (l'énergie disponible augmente d'environ 1 par tour), en priorité celles qui ont un rôle marquant.
      */
-    private fun oppPhase(b: DeckAnalysis, costs: IntRange, turns: String): String? {
+    private fun oppPhase(b: DeckAnalysis, costs: IntRange): List<String> {
         val picks = b.side.cards
             .filter { !it.card.isLeader && it.inclusion >= 0.5 && (it.card.cost ?: -1) in costs }
             .map { it to roleOf(it.card) }
             .sortedWith(compareByDescending<Pair<WeightedCard, String?>> { it.second != null }.thenByDescending { it.first.weight })
             .take(3)
-        if (picks.isEmpty()) return null
-        return "En face ($turns) : " + picks.joinToString(" ; ") { (w, r) ->
-            "${w.card.name} (coût ${w.card.cost}" + (r?.let { " · $it" } ?: "") + ")"
-        } + "."
+        if (picks.isEmpty()) return emptyList()
+        return listOf("Ses cartes les plus jouées à ce moment-là :") + picks.map { (w, r) ->
+            "↳ ${w.card.name} (coût ${w.card.cost})" + (r?.let { " : $it" } ?: "")
+        }
     }
 
     private fun roleOf(c: Card): String? {
         val t = CardTraits.of(c)
         return when {
-            Trait.TRIPLE_STRIKE in t || Trait.DOUBLE_STRIKE in t || Trait.CRITICAL in t -> "retire plusieurs vies"
-            Trait.REMOVAL in t -> "retire une de tes cartes"
-            Trait.BOUNCE in t -> "renvoie une carte en main"
-            Trait.FREEZE in t || Trait.ATTACK_LOCK in t -> "bloque tes attaques"
-            Trait.PROTECTION in t || Trait.BARRIER in t -> "difficile à retirer"
-            Trait.REST in t -> "met tes cartes en repos"
-            Trait.POWER_DOWN in t -> "baisse ta puissance"
-            Trait.BLOCKER in t -> "Blocker"
-            Trait.BURN in t -> "dégâts directs"
-            Trait.DEFENSE in t -> CardTraits.powerBoost(c)?.let { "défense +$it" } ?: "défense"
-            Trait.EVOLVE in t -> "Evolve"
-            Trait.LIFE_TO_HAND in t -> "vie en main"
-            Trait.DRAW in t -> "pioche / recherche"
+            Trait.TRIPLE_STRIKE in t || Trait.DOUBLE_STRIKE in t || Trait.CRITICAL in t -> "retire plusieurs de tes vies d'un coup"
+            Trait.REMOVAL in t -> "retire une de tes cartes du terrain"
+            Trait.BOUNCE in t -> "renvoie une de tes cartes dans ta main"
+            Trait.FREEZE in t || Trait.ATTACK_LOCK in t -> "empêche tes cartes d'attaquer"
+            Trait.PROTECTION in t || Trait.BARRIER in t -> "protégée de tes effets, difficile à retirer"
+            Trait.REST in t -> "met tes cartes en repos (elles ne peuvent plus attaquer ce tour)"
+            Trait.POWER_DOWN in t -> "baisse la puissance de tes cartes"
+            Trait.BLOCKER in t -> "peut bloquer tes attaques (Blocker)"
+            Trait.BURN in t -> "t'inflige des dégâts sans attaquer"
+            Trait.DEFENSE in t -> CardTraits.powerBoost(c)?.let { "le défend avec +$it de puissance" } ?: "carte de défense"
+            Trait.EVOLVE in t -> "évolue sur une de ses cartes (Evolve)"
+            Trait.LIFE_TO_HAND in t -> "prend une de ses vies en main"
+            Trait.DRAW in t -> "lui fait piocher ou chercher une carte"
             else -> null
         }
     }
