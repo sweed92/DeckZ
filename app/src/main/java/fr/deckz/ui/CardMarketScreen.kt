@@ -241,12 +241,18 @@ private fun CardRow(k: Card, price: CmPrice?, qty: Int, onOpen: () -> Unit, onMa
             .clickable(onClick = onOpen).padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        CardImage(k.imageUrl, Modifier.width(52.dp).height(72.dp), corner = 6.dp, contentDescription = k.name)
+        // Leaders : face éveillée (Awaken), comme partout dans l'appli.
+        CardImage(if (k.isLeader) k.backImageUrl ?: k.imageUrl else k.imageUrl,
+            Modifier.width(52.dp).height(72.dp), corner = 6.dp, contentDescription = k.name)
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(k.name, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
-                CardMarket.baseNumber(k) + (k.rarity?.let { " · $it" } ?: "") + (if (k.variantOf != null) " · version alternative" else ""),
+                CardMarket.baseNumber(k) + (k.rarity?.let { " · $it" } ?: "") + when {
+                    CardMarket.isAlternate(k) -> " · version alternative"
+                    k.variantOf != null -> " · réédition (même dessin)"
+                    else -> ""
+                },
                 color = Muted, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             Row(verticalAlignment = Alignment.CenterVertically) {

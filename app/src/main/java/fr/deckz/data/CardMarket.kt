@@ -131,6 +131,9 @@ class CardMarket(context: Context) {
         /** Numéro sans suffixe de version : FB09-001_PR -> FB09-001. */
         fun baseNumber(c: Card) = c.number.substringBefore('_')
 
+        /** Vraie version alternative (illustration différente) : rareté marquée ★ (L★, SR★, SPR, SCR★…). */
+        fun isAlternate(c: Card) = c.variantOf != null && c.rarity?.contains('★') == true
+
         /** Page de recherche Cardmarket qui liste toutes les versions de la carte. */
         fun searchUrl(base: String) = "https://www.cardmarket.com/fr/DragonBallSuper/Products/Search?searchString=$base"
 
@@ -144,7 +147,8 @@ class CardMarket(context: Context) {
             val out = HashMap<Int, CmPrice>()
             cards.groupBy { baseNumber(it) }.forEach { (base, versions) ->
                 val list = cm[base] ?: return@forEach
-                versions.sortedWith(compareBy({ it.variantOf != null }, { it.uid }))
+                // Ordre Cardmarket : version normale, puis alternatives (★, vendues en foil), puis rééditions.
+                versions.sortedWith(compareBy({ it.variantOf != null }, { !isAlternate(it) }, { it.uid }))
                     .forEachIndexed { i, c -> list.getOrNull(i)?.let { out[c.uid] = it } }
             }
             return out
