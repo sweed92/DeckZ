@@ -19,6 +19,9 @@ class StrategyRepo(context: Context, db: AppDb) {
 
     private fun weighted(rows: List<UsageRow>) = rows.map { WeightedCard(it.card, it.usage.inclusion * it.usage.avgCopies, it.usage.inclusion) }
 
+    /** Adversaires affichés en premier dans les plans de bataille, dans cet ordre. */
+    private val PINNED = listOf("FS11-01", "FB11-001", "FB09-049", "FB09-001")
+
     /** Adversaires possibles : leaders de la méta (ou tous), avec verdict rapide. */
     suspend fun opponents(meUid: Int, all: Boolean): List<OpponentRow> = withContext(Dispatchers.Default) {
         val leaders = dao.leadersNow()
@@ -27,7 +30,9 @@ class StrategyRepo(context: Context, db: AppDb) {
         val meRow = leaders.firstOrNull { it.card.uid == meUid } ?: dao.cardNow(meUid)?.let { fr.deckz.data.db.LeaderRow(it, null) }
             ?: return@withContext emptyList()
         val me = Side(meRow.card, book.profile(meRow.card.number), meRow.stats, weighted(usage[meUid].orEmpty()))
-        leaders.filter { all || it.stats != null }.map { r ->
+        leaders.filter { all || it.stats != null || it.card.number in PINNED }
+            .sortedBy { r -> PINNED.indexOf(r.card.number).let { if (it < 0) Int.MAX_VALUE else it } }
+            .map { r ->
             val opp = Side(r.card, book.profile(r.card.number), r.stats, weighted(usage[r.card.uid].orEmpty()))
             OpponentRow(r.card, r.stats, MatchupEngine.verdictOnly(me, opp, book, guides), r.card.number == meRow.card.number, opp.profile != null)
         }
