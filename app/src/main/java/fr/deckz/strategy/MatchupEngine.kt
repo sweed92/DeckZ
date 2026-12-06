@@ -319,6 +319,7 @@ object MatchupEngine {
     /** Explication écrite à la main dans le profil adverse (menaces), plus précise que la détection automatique. */
     private fun written(b: DeckAnalysis, c: Card): String? =
         b.side.profile?.menaces?.firstOrNull { it.carte == c.number }?.pourquoi?.trimEnd('.')
+            ?.removePrefix("${c.name} : ")
 
     private fun roleOf(c: Card): String? {
         val t = CardTraits.of(c)
