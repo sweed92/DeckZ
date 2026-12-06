@@ -320,7 +320,13 @@ object MatchupEngine {
     private fun written(b: DeckAnalysis, c: Card): String? =
         (b.side.profile?.menaces?.firstOrNull { it.carte == c.number }?.pourquoi ?: b.side.profile?.cartes?.get(c.number))
             ?.trimEnd('.')
-            ?.removePrefix("${c.name} : ")
+            ?.let { t ->
+                // Ne répète pas le nom : « Caulifla, Critical : … » -> « Critical : … »
+                val base = c.name.substringBefore("(").substringBefore(":").trim()
+                if (base.isNotEmpty() && t.startsWith(base, ignoreCase = true))
+                    t.substring(base.length).trimStart(' ', ',', ':').ifBlank { t }
+                else t
+            }
 
     private fun roleOf(c: Card): String? {
         val t = CardTraits.of(c)
