@@ -82,7 +82,10 @@ fun QuizScreen(c: AppContainer, meUid: Int, onBack: () -> Unit) {
             c.strategy.book.profile(o.leader.number)?.menaces.orEmpty().map { t -> Triple(o.leader, t.carte, t.pourquoi) }
         }
         val cards = c.strategy.cardsByNumbers(items.map { it.second }.distinct())
-        deck = items.map { (opp, n, why) -> QuizItem(opp, cards[n], n, why) }.shuffled()
+        val all = items.map { (opp, n, why) -> QuizItem(opp, cards[n], n, cleanAnswer(why, cards[n]?.name)) }
+        // Les cartes des leaders méta d'abord (mélangées), puis celles des autres leaders.
+        val (meta, rest) = all.partition { it.opp.number in MyMeta.ORDER }
+        deck = meta.shuffled() + rest.shuffled()
     }
 
     Scaffold(
@@ -251,4 +254,15 @@ private fun Lines(lines: List<String>) {
             else -> Text("• $l", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 2.dp))
         }
     }
+}
+
+/** Retire le nom de la carte répété en début de réponse (« Cell's Kamehameha : retire… » -> « Retire… »). */
+private fun cleanAnswer(text: String, name: String?): String {
+    var t = text.trim()
+    val names = listOfNotNull(name, name?.substringBefore(':')?.trim()).filter { it.isNotBlank() }
+    for (n in names) if (t.startsWith(n, ignoreCase = true)) {
+        val rest = t.substring(n.length).trimStart()
+        if (rest.startsWith(":")) { t = rest.removePrefix(":").trim(); break }
+    }
+    return t.replaceFirstChar { it.uppercase() }
 }
