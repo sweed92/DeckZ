@@ -7,6 +7,14 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+/** Nombre de commits : augmente à chaque nouvelle version envoyée (null si git est introuvable). */
+val gitCount: String? = runCatching {
+    providers.exec {
+        commandLine("git", "rev-list", "--count", "HEAD")
+        isIgnoreExitValue = true
+    }.standardOutput.asText.get().trim().takeIf { it.isNotEmpty() && it.all(Char::isDigit) }
+}.getOrNull()
+
 android {
     namespace = "fr.deckz"
     compileSdk = 37
@@ -17,7 +25,8 @@ android {
         targetSdk = 36
         versionCode = 1
         // Sur GitHub, le numéro de build est ajouté automatiquement (ex. 1.0.12).
-        versionName = (findProperty("deckzVersionName") as String?) ?: "1.0"
+        // Même numéro partout (Android Studio et GitHub) : 1.0.<nombre de modifications enregistrées dans git>.
+        versionName = (findProperty("deckzVersionName") as String?) ?: gitCount?.let { "1.0.$it" } ?: "1.0"
     }
 
     // Clé de signature commune : un APK construit sur GitHub s'installe par-dessus le précédent

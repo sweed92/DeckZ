@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # tout l'historique : le numéro de version = nombre de commits
 
       - uses: actions/setup-java@v5
         with:
@@ -45,15 +47,21 @@ jobs:
           DECKZ_KEYSTORE_PASSWORD: ${{ secrets.DECKZ_KEYSTORE_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug -PdeckzVersionName=1.0.${{ github.run_number }}
+          ./gradlew assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk DeckZ.apk
+          echo "DECKZ_VERSION=1.0.$(git rev-list --count HEAD)" >> "$GITHUB_ENV"
 
       - name: Publier la release
         env:
           GH_TOKEN: ${{ github.token }}
           NOTES: ${{ github.event.head_commit.message || 'Construction manuelle' }}
         run: |
-          gh release create "v1.0.${{ github.run_number }}" DeckZ.apk \
-            --title "DeckZ 1.0.${{ github.run_number }}" \
-            --notes "$NOTES" \
-            --latest
+          # Même version que dans l'appli. Relance manuelle sur la même version : on remplace l'APK.
+          if gh release view "v$DECKZ_VERSION" >/dev/null 2>&1; then
+            gh release upload "v$DECKZ_VERSION" DeckZ.apk --clobber
+          else
+            gh release create "v$DECKZ_VERSION" DeckZ.apk \
+              --title "DeckZ $DECKZ_VERSION" \
+              --notes "$NOTES" \
+              --latest
+          fi
