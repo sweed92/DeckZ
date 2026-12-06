@@ -2083,12 +2083,12 @@
       }
     },
     "FB09-001|FB10-073": {
-      "avantage": -1,
-      "note": "Matchup difficile : la pression de Boujack t'empêche de garder tes Son Goku: BR et Vegeta: BR en vie pour fusionner.",
+      "avantage": 1,
+      "note": "Bon matchup grâce à Vegeta: BR (FB11-023) : il met ton leader éveillé à 25000 jusqu'à la fin du tour de Boujack, ses petites attaques passent mal.",
       "plan": {
         "express": [
-          "Défends tes moitiés plutôt que tes vies : sa pression t'empêche de les garder pour fusionner (affrontement difficile).",
-          "Garde un maximum de combos pour son tour 5 : Boujack et Slug se rejouent pour 6-7 attaques.",
+          "Joue Vegeta: BR (FB11-023) une fois éveillé : ton leader passe à 25000 jusqu'à la fin de son tour, ses cartes à 20000-25000 l'attaquent mal.",
+          "Garde des combos pour son tour 5 : Boujack et Slug se rejouent pour plusieurs attaques, mais face à un leader à 25000 il lui faut des combos à chaque fois.",
           "Survis à son tour 5 : s'il ne te tue pas là, il a perdu."
         ],
         "early": [
@@ -2096,6 +2096,7 @@
           "Retire Zangya (FP-089) si tu peux : c'est sa pioche du tour 2."
         ],
         "mid": [
+          "Rejoue Vegeta: BR (FB11-023) à chaque tour où tu peux : l'effet dure jusqu'à la fin de son prochain tour, ton leader reste à 25000 en défense.",
           "Fusionne même tard : une Gogeta à 35000-40000 bloque bien ses attaques.",
           "Joue Gogeta 25000 (FB09-006) puis l'effet KO de ton leader éveillé : retire ses Slug et ses petites cartes avant son tour 5."
         ],
@@ -2103,7 +2104,7 @@
           "Avant son tour 5, garde au moins 4-5 combos en main.",
           "Pose ton SCR au tour qui suit sa grosse séquence : −25000 vide son terrain, et il n'a plus de ressources."
         ],
-        "mulligan": "Garde des cartes à 10000 de combo et Son Goku: BR/Vegeta: BR (FB09-011) : survivre à son tour 5 est la priorité."
+        "mulligan": "Garde Vegeta: BR (FB11-023) si tu l'as, plus Son Goku: BR/Vegeta: BR (FB09-011) et des cartes à 10000 de combo."
       }
     },
     "FB09-049|FB10-097": {
