@@ -5,6 +5,8 @@ On choisit un Leader et on obtient les données de la méta pour construire son 
 
 Appli personnelle et non officielle, sans lien avec Bandai. Pas de compte, pas de backend, en français.
 
+**Toutes les modifications, expliquées simplement : [NOUVEAUTES.md](NOUVEAUTES.md)**
+
 ## Fonctionnalités
 
 - **Leaders** : grille avec tier, rang, nombre de decks, filtres par couleur et recherche.
