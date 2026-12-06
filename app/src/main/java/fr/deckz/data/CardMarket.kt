@@ -93,7 +93,15 @@ class CardMarket(context: Context) {
         }
         val prices = numbers.map { (id, n) ->
             val p = byId[id]
-            CmPrice(id, n, p.d("trend"), p.d("avg30"), p.d("avg7"), p.d("low"))
+            // Les versions alternatives (cartes brillantes) sont vendues en « foil » sur Cardmarket :
+            // leur prix est dans les champs *-foil, ceux de la version non-foil restent vides ou à 0.
+            CmPrice(
+                id, n,
+                p.d("trend") ?: p.d("trend-foil"),
+                p.d("avg30") ?: p.d("avg30-foil"),
+                p.d("avg7") ?: p.d("avg7-foil"),
+                p.d("low") ?: p.d("low-foil"),
+            )
         }.sortedWith(compareBy({ it.number }, { it.id }))
         return CmData(System.currentTimeMillis(), guide["createdAt"]?.jsonPrimitive?.contentOrNull.orEmpty(), prices)
     }
