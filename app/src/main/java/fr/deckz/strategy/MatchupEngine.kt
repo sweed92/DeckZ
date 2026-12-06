@@ -131,8 +131,8 @@ object MatchupEngine {
         var s = 0.0
         var sourced = false
 
-        book.curated(me, opp)?.avantage?.let { s += it * 1.5; sourced = true; reasons += "Analyse DeckZ de ce matchup (méta ${book.meta})." }
-            ?: book.curatedReverse(me, opp)?.avantage?.let { s -= it * 1.5; sourced = true; reasons += "Analyse DeckZ du matchup inverse." }
+        book.curated(me, opp)?.avantage?.let { s += it * 1.5; sourced = true; reasons += "Verdict tiré de l'analyse DeckZ de cet affrontement (méta ${book.meta})." }
+            ?: book.curatedReverse(me, opp)?.avantage?.let { s -= it * 1.5; sourced = true; reasons += "Verdict tiré de l'analyse DeckZ écrite du point de vue de ton adversaire." }
 
         for (g in guides) {
             val good = g.good.split(',').filter { it.isNotBlank() }
