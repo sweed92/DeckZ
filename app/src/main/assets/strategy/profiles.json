@@ -531,14 +531,29 @@
         },
         {
           "carte": "ST01-056",
-          "pourquoi": "Empêche une de tes cartes coût 4 ou moins d'attaquer au tour suivant."
+          "pourquoi": "Trunks: Youth : à 2 Ki, une de tes cartes coût 4 ou moins ne peut pas attaquer à ton prochain tour."
         }
       ],
       "conseilsContre": [
         "Surveille le nombre de Ki sur son leader : à 3, il débloque presque tout son deck.",
         "Le tour où il joue Vegeta (ST01-071), tu ne peux pas gagner : garde tes ressources pour le tour suivant.",
         "Ses cartes sont petites (coût 4 maximum) : de grosses cartes à 30000+ le gênent."
-      ]
+      ],
+      "cartes": {
+        "ST01-065": "Vegeta 30000 : retire 2 Ki pour se relever et attaquer encore (+5000)",
+        "ST01-064": "en attaquant, tu ne peux pas utiliser d'Extras coût 1 ou moins ce tour-là",
+        "ST01-068": "Prince of Destruction : remplace un Vegeta coût 2 par un Vegeta coût 4 et cherche une carte",
+        "ST01-063": "tes effets ne peuvent pas le retirer du terrain",
+        "ST01-061": "Pui Pui : KO une de tes cartes coût 1 ou moins (Cheelai)",
+        "ST01-055": "Dabura : KO une de tes cartes coût 1 ou moins ; +15000 à 3 Ki",
+        "ST01-069": "terrain : +1 Ki à son leader, pioche 2 et défausse 2",
+        "ST01-057": "Trunks: Youth : +10000 à son Vegeta à 3 Ki",
+        "ST01-066": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "ST01-058": "cherche une carte coût 4 ou moins ; +15000 en attaquant à 3 Ki",
+        "FB04-111": "utilisé en combo, le fait piocher et rend son prochain Extra gratuit",
+        "FB11-123": "Bardock 25000 : en repos, tu ne peux plus attaquer son leader ; donne 2 Ki",
+        "FB11-112": "Bardock 25000 : +1 Ki, puis retire 1 Ki pour se relever et attaquer encore"
+      }
     },
     "FB05-025": {
       "nom": "Vegito (bleu, défausse 20)",
@@ -576,7 +591,7 @@
       "menaces": [
         {
           "carte": "ST01-070",
-          "pourquoi": "Vegito 40000 en Evolve : sa grosse menace."
+          "pourquoi": "Vegito 40000 Evolve : en arrivant, place sous ton deck une de tes cartes de coût inférieur ou égal au nombre de cartes dans sa défausse (souvent n'importe laquelle)."
         },
         {
           "carte": "ST01-026",
@@ -591,7 +606,17 @@
         "Compte les cartes de sa défausse : à 20, son leader passe à 40000 pendant son tour.",
         "Ne le fais pas descendre à 4 vies trop tôt : son éveil défausse 10 cartes et l'accélère énormément.",
         "En partie longue, son deck s'épuise : une stratégie défensive peut le battre par manque de cartes."
-      ]
+      ],
+      "cartes": {
+        "ST01-021": "Gotenks : remplit la défausse et prend une vie ; quand il est KO, récupère une carte bleue",
+        "FB05-038": "Vegeta : récupère une carte bleue coût 3 ; à 20 cartes en défausse, +30000 à son Son Goku coût 3",
+        "ST01-024": "récupère une carte Potara de sa défausse",
+        "ST01-023": "remplit la défausse ; se sacrifie pour rejouer un Son Goku coût 3",
+        "FB05-046": "Savior of the World : +15000 en combat à 20 cartes en défausse, sans payer d'énergie",
+        "FB09-032": "remplit la défausse et récupère un Extra ; peut donner +10000 à son leader",
+        "FB05-041": "Vegito 15000 : récupère un Son Goku et un Vegeta coût 3",
+        "FB07-040": "Vegito 25000 : prend une vie, remplit la défausse ; se sacrifie pour poser un Vegito coût 4"
+      }
     },
     "FB09-025": {
       "nom": "Son Goku Ultra Instinct (bleu, Tournoi du Pouvoir)",
@@ -639,13 +664,32 @@
         {
           "carte": "FB08-034",
           "pourquoi": "Kefla : Double Strike pour finir."
+        },
+        {
+          "carte": "FB09-031",
+          "pourquoi": "Zen-Oh : quand il attaque une de tes cartes coût 6 ou moins, il peut la placer sous ton deck (ton SCR aussi)."
         }
       ],
       "conseilsContre": [
         "Frappe tôt et fort : il est vulnérable avant son éveil au tour 3.",
         "Évite de dépendre de cartes de coût 4 ou moins en milieu de partie : il les retire facilement.",
         "Garde 2 vies de marge en fin de partie à cause de Kefla (Double Strike)."
-      ]
+      ],
+      "cartes": {
+        "FB09-036": "Son Goku 30000 Evolve : en attaquant, défausse et pioche",
+        "FB09-029": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "FB09-037": "Son Goku 40000 Evolve : recycle 4 cartes pour prendre la place de la carte qui se bat",
+        "FB09-033": "défausse 1 et pioche 1",
+        "FB11-043": "en attaquant, défausse 1 et pioche 1",
+        "FB09-044": "prend une vie en main et cherche une carte du Tournoi du Pouvoir",
+        "FB11-029": "place sous ton deck une de tes cartes coût 2 ou moins (une moitié)",
+        "FB09-035": "Son Goku 25000 : défausse 1 carte pour +10000",
+        "FB09-038": "remplit sa défausse (3 cartes)",
+        "FB09-043": "baisse de 1 le coût d'une de tes cartes",
+        "FB11-039": "cherche une carte du Tournoi du Pouvoir",
+        "FB09-047": "Divine Domain : il défausse 1 carte pour +15000 en combat, sans payer d'énergie",
+        "FB01-032": "terrain : +5000 en combat une fois par tour"
+      }
     },
     "FB09-097": {
       "nom": "Gogeta: GT (noir, Ki)",
@@ -979,7 +1023,21 @@
         "Ses défenses viennent du Ki : force-le à le dépenser en attaquant souvent.",
         "Sa défausse est une ressource : chaque carte de Namek KO peut revenir en combo.",
         "Garde 2 vies de marge à partir de 4 Ki (Double Strike possible)."
-      ]
+      ],
+      "cartes": {
+        "FS12-15": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "FS12-08": "lui fait piocher 1 carte",
+        "FS12-11": "Nail 15000 coût 1, sans effet : réduit le coût de Piccolo",
+        "FB10-115": "+1 Ki ; à 3 Ki, se sacrifie pour empêcher une de tes cartes d'attaquer à ton prochain tour",
+        "FP-078": "Son Goku 30000 : remplit sa défausse et récupère une carte de Namek ; +1 Ki en attaquant",
+        "FS12-13": "Piccolo 25000 : +1 Ki à son leader et à lui, pioche 1",
+        "FS12-04": "Guru : donne 1 Ki (2 Ki à une carte terrienne)",
+        "FS12-06": "en attaquant, réutilise des combos de sa défausse (un par Ki)",
+        "FS12-09": "Son Gohan: Youth : +1 Ki en attaquant ; à 4 Ki, se sacrifie pour donner Double Strike à son Son Goku",
+        "FS12-14": "Bulma : cherche une carte de Namek dans les 4 du dessus",
+        "FS12-17": "Legendary Warrior : à 3 Ki il ne coûte que 1, et KO une de tes cartes coût 6 ou moins",
+        "FB11-123": "Bardock 25000 : en repos, tu ne peux plus attaquer son leader"
+      }
     },
     "FB02-105": {
       "nom": "Vegeta (jaune, contrôle repos)",
@@ -1083,7 +1141,21 @@
         "Garde des cartes en mode actif : ses effets punissent les cartes en repos.",
         "Une fois éveillé, chaque attaque te coûte une carte en repos : prévois assez de cartes.",
         "Il est lent à s'éveiller : presse-le avant qu'il ne pose Broly 40000."
-      ]
+      ],
+      "cartes": {
+        "ST01-047": "Paragus : quand il est KO, le fait piocher ; en repos, met une de tes cartes en repos qui ne se relève pas à ton prochain tour",
+        "ST01-050": "Broly 40000 Evolve : KO une de ses propres cartes pour se relever et attaquer encore",
+        "ST01-049": "prend une vie en main et met une de tes cartes en repos",
+        "ST01-048": "prend une vie en main et cherche Kakarot ou Broly",
+        "FB08-088": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "FB08-084": "Paragus : protège un Broly de tes effets jusqu'à la fin de ton tour",
+        "ST01-051": "Broly 30000 : prend une vie, met une de tes cartes en repos ; se sacrifie pour poser un Broly coût 6",
+        "FB08-076": "Kakarot : cherche Paragus ou un Broly dans les 3 du dessus de son deck",
+        "FS11-13": "met une de tes cartes en repos",
+        "FB08-091": "Blocker : prend une attaque à la place de son leader",
+        "FB09-096": "pioche 1 ; s'il a une carte Evolve en jeu, envoie en défausse une de tes cartes en repos coût 4 ou moins (coût 5 ou plus : elle ne se relève pas)",
+        "FS11-07": "Son Goku Evolve 30000 : pioche 1 et se relève pour attaquer une deuxième fois, puis part en défausse à la fin du tour"
+      }
     },
     "FB05-072": {
       "nom": "Janemba (jaune, énergie)",
@@ -1176,13 +1248,37 @@
         {
           "carte": "SB01-039",
           "pourquoi": "Majin Buu: Kid impossible à KO par tes effets."
+        },
+        {
+          "carte": "FB02-140",
+          "pourquoi": "Golden Frieza 40000 : tes cartes coût 5 ou plus arrivent en mode repos (ta Gogeta ne peut pas attaquer le tour où tu la poses) ; en arrivant, KO une de tes cartes en repos."
         }
       ],
       "conseilsContre": [
         "N'attaque pas avec toutes tes petites cartes : celles en repos se font geler ou KO.",
         "Garde moins de 6 cartes en main face à Majin Buu: Evil (FB04-093) sinon tu en défausses.",
         "Garde 2 vies de marge contre Double Strike."
-      ]
+      ],
+      "cartes": {
+        "FP-025": "Majin Buu: Kid 30000 : KO une de ses cartes pour qu'une de tes cartes en repos ne se relève pas",
+        "FB04-086": "Bibidi : cherche un Majin coût 4 ou moins",
+        "FB04-093": "KO une de ses cartes pour piocher ; si tu as 6 cartes ou plus en main, tu en défausses 1",
+        "FB04-085": "Babidi : pose un Majin coût 3 ; quand il est KO, tu défausses 1 si tu as 6 cartes ou plus",
+        "FB04-095": "Majin Buu: Kid 30000 : KO une de ses cartes pour se relever",
+        "FP-060": "met une de tes cartes en repos, puis KO une de tes cartes en repos coût 3 ou moins",
+        "FB03-085": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "SB01-038": "Majin Buu: Kid 25000, Critical : quand il est KO, revient depuis la défausse",
+        "SB01-040": "met une de tes cartes en repos",
+        "FB03-099": "met une de tes cartes en repos, elle ne se relève pas à ton prochain tour",
+        "SB01-042": "prend une vie ; en attaquant, une de tes cartes en repos coût 5 ou moins ne se relève pas",
+        "FB04-084": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "FB04-099": "+20000 en défense, ou met une de tes cartes en repos",
+        "FB03-089": "Vegeta : KO une de tes cartes en repos coût 3 ou moins et se relève",
+        "FB03-096": "lui fait piocher 1 carte",
+        "FB04-097": "lui fait piocher 1 carte",
+        "FB02-119": "une de tes cartes en repos ne se relève pas à ton prochain tour",
+        "FS04-11": "met une de tes cartes en repos"
+      }
     },
     "FB09-049": {
       "nom": "Son Gohan: SH (vert, Ki)",
@@ -1219,11 +1315,11 @@
       "menaces": [
         {
           "carte": "FB09-060",
-          "pourquoi": "Son Gohan: SH 50000 avec Double Strike : le finisher."
+          "pourquoi": "Son Gohan: SH 50000 coût 8, Double Strike : en arrivant, KO une de tes cartes et récupère un Extra."
         },
         {
           "carte": "FB09-072",
-          "pourquoi": "Special Beam Cannon : +10000 par Ki retiré du leader."
+          "pourquoi": "Special Beam Cannon : en combat, retire tout le Ki de son leader pour +10000 par Ki. À 4 Ki retirés, relève aussi son Son Gohan: SH."
         },
         {
           "carte": "FB10-070",
@@ -1234,7 +1330,19 @@
         "Garde au moins 3 vies au tour 5 : son combo peut retirer 3-4 vies en un tour.",
         "Si son leader a beaucoup de Ki, attends-toi à une attaque énorme avec Special Beam Cannon.",
         "Mets la pression tôt pour qu'il utilise ses cartes en défense au lieu de préparer son combo."
-      ]
+      ],
+      "cartes": {
+        "FB09-059": "se sacrifie pour poser Son Gohan: SH 50000 coût 8 quand son leader a 3 Ki",
+        "FP-072": "se sacrifie pour poser Son Gohan: SH 50000 coût 8 quand son leader a 3 Ki",
+        "FB09-056": "lui fait piocher 1 carte",
+        "FB09-068": "cherche une carte SH ou un Extra dans les 5 du dessus ; en attaquant, +1 Ki à son leader",
+        "FB09-055": "+1 Ki à son leader ; +5000 en attaquant à 3 Ki",
+        "FB07-063": "cherche une carte SH dans les 3 du dessus de son deck",
+        "FB10-057": "+1 Ki ; en attaquant, retire 1 Ki pour KO une de tes cartes coût 1 ou moins (Cheelai)",
+        "FB10-070": "Piccolo 25000 : met une énergie en défausse pour poser un Son Gohan coût 5 ou moins ; en attaquant, +1 Ki et +5000 à son leader",
+        "FB09-064": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "FB09-062": "KO une de tes cartes coût 1 ou moins (Cheelai)"
+      }
     },
     "ST01-001": {
       "nom": "Son Goten (rouge, Kamehameha)",
@@ -1391,7 +1499,49 @@
       "conseilsContre": [
         "N'aligne pas de petites cartes face à Beerus.",
         "Son Goku FB04-011 est très solide pendant ton tour : attaque autre chose."
-      ]
+      ],
+      "cartes": {
+        "FB04-002": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "FB07-009": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "FB04-018": "Frieza 25000 : +20000 et impossible à retirer jusqu'à la fin de ton tour ; en attaquant, −10000 à une de tes cartes",
+        "FB04-007": "Shin : cherche une carte de l'Univers 7",
+        "FB01-032": "terrain : +5000 en combat une fois par tour",
+        "FB02-007": "Caulifla, Critical : prend une vie en main",
+        "FS01-12": "Beerus 20000, Critical : en attaquant, +5000 à une autre de ses cartes",
+        "FB03-022": "Marcarita : +10000 à une de ses cartes (leader éveillé)",
+        "FB03-018": "Beerus : prend une vie ; se sacrifie pour poser Beerus 35000",
+        "FB01-004": "Whis : −5000 à une de tes cartes une fois par tour",
+        "FB02-022": "lui fait piocher 1 carte",
+        "FB09-008": "lui fait piocher 1 carte",
+        "FB02-018": "Son Gohan 20000 : en attaquant, prend une vie et retire 15000 à une de tes cartes",
+        "FB02-013": "Kefla : pioche 1 et pose une carte coût 3 du Tournoi du Pouvoir",
+        "FP-044": "Vegeta 20000 (30000 éveillé) : −5000 à une de tes cartes une fois par tour",
+        "FB04-012": "Son Goku 20000 (30000 éveillé) : prend une vie en main",
+        "FS06-09": "Chi-Chi : Blocker, pioche 1",
+        "FS01-14": "Vegeta coût 2, Critical : tes vies touchées partent en défausse",
+        "FB01-026": "Fuwa : −15000 à une de tes cartes pour le tour",
+        "FS01-09": "Son Gohan 25000, Critical : en attaquant, −10000 à une de tes cartes",
+        "FB08-012": "Son Gohan 25000 : prend une vie et pose une carte « Son » coût 2 ; pioche quand il touche",
+        "FB08-019": "Videl : prend une vie et cherche un Saiyan ou un Terrien",
+        "FB08-011": "Son Gohan 20000 : prend une vie ; quand il touche, cherche un Saiyan coût 4 ou moins",
+        "FB11-008": "pioche 2, puis défausse 2",
+        "FB08-008": "récupère une carte rouge « Son » coût 3 ou moins de sa défausse (leader éveillé)",
+        "FB11-009": "cherche un Son Goku ou un Terrien dans les 3 du dessus de son deck",
+        "FP-104": "Evolve 25000 : se sacrifie pour poser un Son Goku 35000 depuis sa main",
+        "FB11-020": "baisse de 5000 la puissance d'une de tes cartes ; plus tard, se sacrifie pour lui retirer 10000",
+        "FB11-007": "Son Goku 15000 coût 1 sans effet : la base de ses Evolve",
+        "FB11-015": "lui fait piocher 1 carte",
+        "FB08-010": "donne +10000 à une de ses cartes pour le tour (leader éveillé)",
+        "FB11-004": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "FS01-16": "God Kamehameha : KO une de tes cartes à 30000 ou moins (ta Gogeta 25000 aussi)",
+        "FB11-013": "baisse de 5000 la puissance d'une de tes cartes pour le tour",
+        "FB11-121": "Evolve 35000 qui retire 20000 de puissance à une de tes cartes en arrivant",
+        "FB11-011": "Evolve à 30000 qui arrive dès le tour 3 : quand il gagne un combat, il regarde 2 cartes et en garde 1. C'est la base de son Son Goku 35000 (FB11-121)",
+        "FB11-017": "Se sacrifie pour donner Double Strike et +5000 à son gros Son Goku : 2 dégâts d'un coup",
+        "FP-097": "Pendant TON tour, il gagne +20000 et coûte 3 de plus : très dur à battre ou à cibler",
+        "FB03-023": "It's Over! : s'il a une carte à 30000 ou plus, KO toutes tes cartes à 25000 ou moins (tes moitiés et ta Gogeta 25000)",
+        "FB04-129": "Son Goku 40000 : annule le prochain dégât qu'il subit et, en attaquant, retire 20000 à toutes tes cartes pour le tour"
+      }
     },
     "FB10-049": {
       "nom": "Son Gohan: Youth / Piccolo (vert, Ki)",
@@ -1545,12 +1695,36 @@
         {
           "carte": "FB04-094",
           "pourquoi": "Double Strike."
+        },
+        {
+          "carte": "FB02-140",
+          "pourquoi": "Golden Frieza 40000 : tes cartes coût 5 ou plus arrivent en mode repos (ta Gogeta ne peut pas attaquer le tour où tu la poses) ; en arrivant, KO une de tes cartes en repos."
         }
       ],
       "conseilsContre": [
         "Garde moins de 6 cartes en main.",
         "Garde 2 vies de marge."
-      ]
+      ],
+      "cartes": {
+        "FP-025": "Majin Buu: Kid 30000 : KO une de ses cartes pour qu'une de tes cartes en repos ne se relève pas",
+        "FB04-086": "Bibidi : cherche un Majin coût 4 ou moins",
+        "FB04-093": "KO une de ses cartes pour piocher ; si tu as 6 cartes ou plus en main, tu en défausses 1",
+        "FB04-085": "Babidi : pose un Majin coût 3 ; quand il est KO, tu défausses 1 si tu as 6 cartes ou plus",
+        "FB04-095": "Majin Buu: Kid 30000 : KO une de ses cartes pour se relever",
+        "FP-060": "met une de tes cartes en repos, puis KO une de tes cartes en repos coût 3 ou moins",
+        "FB03-085": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "SB01-038": "Majin Buu: Kid 25000, Critical : quand il est KO, revient depuis la défausse",
+        "SB01-040": "met une de tes cartes en repos",
+        "FB03-099": "met une de tes cartes en repos, elle ne se relève pas à ton prochain tour",
+        "SB01-042": "prend une vie ; en attaquant, une de tes cartes en repos coût 5 ou moins ne se relève pas",
+        "FB04-084": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "FB04-099": "+20000 en défense, ou met une de tes cartes en repos",
+        "FB03-089": "Vegeta : KO une de tes cartes en repos coût 3 ou moins et se relève",
+        "FB03-096": "lui fait piocher 1 carte",
+        "FB04-097": "lui fait piocher 1 carte",
+        "FB02-119": "une de tes cartes en repos ne se relève pas à ton prochain tour",
+        "FS04-11": "met une de tes cartes en repos"
+      }
     },
     "FB10-073": {
       "nom": "Boujack (jaune, aggro)",
@@ -1590,12 +1764,38 @@
         {
           "carte": "FB10-082",
           "pourquoi": "Slug : revient de la défausse."
+        },
+        {
+          "carte": "FB10-092",
+          "pourquoi": "Boujack 35000 : pendant ton tour, s'il devait être retiré, il sacrifie une autre de ses cartes à la place. Il pose une carte coût 2 en arrivant et en attaquant."
+        },
+        {
+          "carte": "FB10-095",
+          "pourquoi": "Loyal Shield : sacrifie une de ses cartes pour piocher, et une de tes cartes en repos ne se relève pas à ton prochain tour."
+        },
+        {
+          "carte": "FB11-092",
+          "pourquoi": "Bido : en attaquant, +1 Ki ; à 2 Ki, son leader gagne Critical (tes vies touchées partent en défausse)."
         }
       ],
       "conseilsContre": [
         "Garde un maximum de combos pour son tour 5 : s'il ne te tue pas là, il a perdu.",
         "Un leader à 25000 en défense le bloque presque complètement."
-      ]
+      ],
+      "cartes": {
+        "FB06-050": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "FB10-078": "Zangya : +1 Ki ; quand elle est KO pendant son tour, le fait piocher 2",
+        "FB10-091": "Boujack 30000 : +1 Ki, puis se sacrifie pour poser Boujack 35000",
+        "FB10-077": "Gokua : +1 Ki et pose une carte de la Brigade coût 2 depuis sa main",
+        "FP-089": "Zangya : cherche une carte de la Brigade ou une carte coût 2-3",
+        "FB11-076": "Gokua 25000 : n'attaque qu'avec 3 Ki ; récupère une carte coût 2 de sa défausse",
+        "FB10-082": "Slug 25000 : +1 Ki ; quand il est KO, revient depuis la défausse",
+        "FB10-079": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "FB10-081": "Slug : +1 Ki, puis se sacrifie pour poser Slug coût 3",
+        "FB10-087": "lui fait piocher 1 carte",
+        "FB10-076": "Gokua : +1 Ki en attaquant ; quand il est KO pendant son tour, +10000 à son leader",
+        "FB11-080": "Zangya : quand elle est KO pendant son tour, relève un Boujack pour attaquer encore"
+      }
     },
     "FB06-048": {
       "nom": "Broly: BR (vert, rampe)",
@@ -1638,7 +1838,18 @@
       "conseilsContre": [
         "Frappe vite avant qu'il n'atteigne 5 énergies.",
         "Garde 2 vies de marge."
-      ]
+      ],
+      "cartes": {
+        "FB07-060": "Cheelai: BR : avec 4 énergies, pose un Broly: BR coût 4",
+        "FB06-061": "Broly: BR 20000 : en attaquant, défausse 1 carte pour poser une carte coût 1",
+        "FB07-069": "Broly: BR 25000 : se relève en attaquant s'il est le seul Broly: BR en jeu",
+        "FB06-063": "Broly: BR 50000 coût 8 : ne peut pas être KO une fois par tour ; à 2 vies ou moins, ajoute une vie",
+        "FB05-064": "Muri : Blocker qui prend une vie en main",
+        "FB06-062": "Broly: BR 30000 : en attaquant, KO une de tes cartes coût 1 ou moins (Cheelai)",
+        "FB06-057": "Paragus: BR : cherche un Broly: BR ou une carte de Vampa dans les 5 du dessus",
+        "FB06-050": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "FB06-067": "Planet Vampa (terrain) : le fait piocher avec un Broly: BR coût 7 ou plus en jeu"
+      }
     },
     "FB12-049": {
       "nom": "Beerus (vert, Dieux de la Destruction)",
@@ -1699,6 +1910,78 @@
         "Ne laisse pas de petites cartes seules : beaucoup de ses cartes KO les coûts 1 à 4 en arrivant.",
         "Après Beerus 60000, il perd 12 énergies à la fin de ton tour : c'est le moment de finir."
       ]
+    },
+    "FB01-002": {
+      "nom": "Beerus (rouge, Critical)",
+      "archetype": "AGGRO",
+      "vitesse": 4,
+      "pic": 4,
+      "resume": "Aggro rouge des Univers 6 et 7 : son leader et beaucoup de ses cartes ont Critical, tes vies touchées partent en défausse au lieu de ta main. Beerus 35000 (FB01-023) KO toutes tes cartes à 25000 ou moins en arrivant.",
+      "eveil": "Vie à 4 ou moins : il pioche 1. Éveillé, il retire 10000 à une de tes cartes une fois par tour et pioche en attaquant.",
+      "plan": {
+        "early": [
+          "Tours 1-2 : cartes Critical (Vegeta FS01-14, Caulifla FB02-007) pour retirer des vies sans que l'adversaire les récupère."
+        ],
+        "mid": [
+          "Beerus coût 3 (FB03-018) se sacrifie pour poser Beerus 35000 (FB01-023), qui KO toutes les cartes adverses à 25000 ou moins."
+        ],
+        "end": [
+          "Leader éveillé : −10000 sur une carte adverse chaque tour, puis attaques Critical pour finir."
+        ]
+      },
+      "mulligan": "Garde des cartes Critical coût 1-2 et un Beerus coût 3.",
+      "forces": [
+        "aggro",
+        "burst",
+        "power-reduction"
+      ],
+      "faiblesses": [
+        "Peu de défenses : une course aux dégâts bien menée le met en difficulté.",
+        "Son leader n'est qu'à 15000 pendant ton tour."
+      ],
+      "menaces": [
+        {
+          "carte": "FB01-023",
+          "pourquoi": "Beerus 35000, Critical : en arrivant, il défausse 1 carte pour KO toutes tes cartes à 25000 ou moins (tes moitiés et ta Gogeta 25000)."
+        },
+        {
+          "carte": "FB01-026",
+          "pourquoi": "Fuwa : retire 15000 à une de tes cartes pour le tour."
+        },
+        {
+          "carte": "FS01-14",
+          "pourquoi": "Vegeta coût 2, Critical : tes vies touchées partent en défausse."
+        }
+      ],
+      "conseilsContre": [
+        "Garde 2 vies de marge : ses attaques Critical envoient tes vies en défausse.",
+        "Préfère tes grosses cartes : Beerus 35000 balaie tout ce qui est à 25000 ou moins."
+      ],
+      "cartes": {
+        "FB04-002": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "FB07-009": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "FB04-018": "Frieza 25000 : +20000 et impossible à retirer jusqu'à la fin de ton tour ; en attaquant, −10000 à une de tes cartes",
+        "FB04-007": "Shin : cherche une carte de l'Univers 7",
+        "FB01-032": "terrain : +5000 en combat une fois par tour",
+        "FB02-007": "Caulifla, Critical : prend une vie en main",
+        "FS01-12": "Beerus 20000, Critical : en attaquant, +5000 à une autre de ses cartes",
+        "FB03-022": "Marcarita : +10000 à une de ses cartes (leader éveillé)",
+        "FB03-018": "Beerus : prend une vie ; se sacrifie pour poser Beerus 35000",
+        "FB01-004": "Whis : −5000 à une de tes cartes une fois par tour",
+        "FB02-022": "lui fait piocher 1 carte",
+        "FB09-008": "lui fait piocher 1 carte",
+        "FB02-018": "Son Gohan 20000 : en attaquant, prend une vie et retire 15000 à une de tes cartes",
+        "FB02-013": "Kefla : pioche 1 et pose une carte coût 3 du Tournoi du Pouvoir",
+        "FP-044": "Vegeta 20000 (30000 éveillé) : −5000 à une de tes cartes une fois par tour",
+        "FB04-012": "Son Goku 20000 (30000 éveillé) : prend une vie en main",
+        "FS06-09": "Chi-Chi : Blocker, pioche 1",
+        "FS01-14": "Vegeta coût 2, Critical : tes vies touchées partent en défausse",
+        "FB01-026": "Fuwa : −15000 à une de tes cartes pour le tour",
+        "FS01-09": "Son Gohan 25000, Critical : en attaquant, −10000 à une de tes cartes",
+        "FB08-012": "Son Gohan 25000 : prend une vie et pose une carte « Son » coût 2 ; pioche quand il touche",
+        "FB08-019": "Videl : prend une vie et cherche un Saiyan ou un Terrien",
+        "FB08-011": "Son Gohan 20000 : prend une vie ; quand il touche, cherche un Saiyan coût 4 ou moins"
+      }
     }
   },
   "matchups": {
@@ -2068,7 +2351,7 @@
         ],
         "early": [
           "Tours 1-2 : attaque avant qu'il atteigne 3 Ki : son terrain Wicked Soul lui en donne 1 par tour.",
-          "Attaque avec tes Gogeta plutôt qu'avec tes moitiés : une de ses cartes (ST01-056) empêche une carte coût 4 ou moins d'attaquer au tour suivant."
+          "Attaque avec tes Gogeta plutôt qu'avec tes moitiés : Trunks: Youth (ST01-056) empêche une carte coût 4 ou moins d'attaquer au tour suivant."
         ],
         "mid": [
           "Pose une Gogeta à 35000-40000 : ses cartes sont petites, elle le gêne beaucoup.",
@@ -2116,7 +2399,8 @@
         ],
         "mid": [
           "Fusionne tôt (tour 3) : chaque tour gagné avant son éveil compte.",
-          "Attaque avec plusieurs cartes moyennes plutôt qu'une énorme : Divine Domain (+15000 pour 0 énergie) épuise tes combos."
+          "Attaque avec plusieurs cartes moyennes plutôt qu'une énorme : Divine Domain (+15000 pour 0 énergie) épuise tes combos.",
+          "Attention à Zen-Oh (FB09-031) : s'il attaque ta Gogeta, il peut la placer sous ton deck. Garde une deuxième fusion en main."
         ],
         "end": [
           "Garde 2 vies de marge contre Kefla (FB08-034, Double Strike).",
@@ -2292,7 +2576,8 @@
         ],
         "mid": [
           "Fusionne avec des moitiés restées en actif : une moitié qui attaque puis reste en repos se fait geler.",
-          "Garde tes cartes importantes en actif : Majin Buu: Pure Evil (SB01-040) met une carte en repos pour préparer ses gels."
+          "Garde tes cartes importantes en actif : Majin Buu: Pure Evil (SB01-040) met une carte en repos pour préparer ses gels.",
+          "Contre Golden Frieza (FB02-140) : tes Gogeta arrivent en repos, elles n'attaquent qu'au tour suivant. Retire-la avant de fusionner si tu peux."
         ],
         "end": [
           "Garde 2 vies de marge : Majin Buu: Kid 35000 (FB04-094) a Double Strike.",
@@ -2447,7 +2732,8 @@
         ],
         "mid": [
           "Attaque son leader plutôt que de KO ses Majin sans raison : chaque KO lui rapporte.",
-          "Garde l'effet KO de ton leader éveillé (15000 au total) pour ses petits Majin qui menacent."
+          "Garde l'effet KO de ton leader éveillé (15000 au total) pour ses petits Majin qui menacent.",
+          "Contre Golden Frieza (FB02-140) : tes Gogeta arrivent en repos, elles n'attaquent qu'au tour suivant. Retire-la avant de fusionner si tu peux."
         ],
         "end": [
           "Pose ton SCR contre Majin Buu: Kid 35000 (FB04-094) : il tombe à 10000, puis ton leader éveillé le KO.",
@@ -2521,6 +2807,27 @@
           "Finis au tour qui suit son Beerus 60000 : il vient de perdre 12 énergies."
         ],
         "mulligan": "Garde Son Goku: BR/Vegeta: BR (FB09-011) et une Gogeta coût 5 : il faut attaquer tôt, avant qu'il ait accéléré."
+      }
+    },
+    "FB09-001|FB01-002": {
+      "plan": {
+        "express": [
+          "Garde 2 vies de marge : son leader et beaucoup de ses cartes ont Critical, tes vies touchées partent en défausse au lieu de ta main.",
+          "Préfère ta Gogeta 35000 et ton SCR 40000 : Beerus 35000 (FB01-023) KO toutes tes cartes à 25000 ou moins en arrivant.",
+          "Compte son −10000 avant tes combats : une fois éveillé, son leader retire 10000 à une de tes cartes chaque tour."
+        ],
+        "early": [
+          "Tours 1-2 : défends ses attaques Critical avec tes combos : chaque vie perdue part en défausse et ne t'aide pas à t'éveiller.",
+          "Ne pose pas plusieurs petites cartes en même temps : Beerus 35000 les balaierait toutes."
+        ],
+        "mid": [
+          "Pose ton SCR (FB09-121) : −25000 met Beerus 35000 à 10000, puis l'effet KO de ton leader éveillé (15000 au total) le retire.",
+          "Attaque son leader avec Gogeta 35000 (FB09-007), qui attaque deux fois : il n'est qu'à 15000 pendant ton tour."
+        ],
+        "end": [
+          "Fais la course aux dégâts : c'est un aggro avec peu de défenses. Vise 1 vie et terrain vide pour la victoire du SCR."
+        ],
+        "mulligan": "Garde Son Goku: BR/Vegeta: BR (FB09-011) et une Gogeta coût 5 : c'est une course de vitesse."
       }
     }
   }
