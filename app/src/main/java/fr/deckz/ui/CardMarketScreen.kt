@@ -119,6 +119,7 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
     val error by cm.error.collectAsStateWithLifecycle()
     val owned by c.user.collection.collectAsStateWithLifecycle()
     val marked by c.user.altCards.collectAsStateWithLifecycle()
+    val sameArt by c.artCheck.same.collectAsStateWithLifecycle()
     val cards by produceState<List<Card>?>(null) { value = c.db.dao().allCardsNow() }
     LaunchedEffect(Unit) { if (cm.isStale) cm.refresh() }
 
@@ -145,12 +146,29 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
     }
     /** Version absente de Cardmarket : fiche en trop chez DeckPlanet, on la cache. */
     fun ghost(k: Card) = k.variantOf != null && priceOf.isNotEmpty() && priceOf[k.uid] == null
+    /**
+     * Vraie alternative ? Ce que j'ai marqué moi-même d'abord, puis la comparaison d'images faite par l'appli
+     * (même dessin que la normale = réédition), et en attendant la rareté ★ / la cote.
+     */
+    fun isAlt(k: Card): Boolean = k.variantOf != null && !ghost(k) && when {
+        k.number in marked -> true
+        sameArt[k.number] == true -> false
+        sameArt[k.number] == false -> true
+        else -> CardMarket.isAlternate(k, alts)
+    }
+    // Comparaison des images en arrière-plan : l'extension choisie, sinon les versions affichées comme alternatives.
+    val normalCards = remember(cards) { cards.orEmpty().filter { it.variantOf == null }.associateBy { CardMarket.baseNumber(it) } }
+    LaunchedEffect(cards, set, priceOf) {
+        val all = cards ?: return@LaunchedEffect
+        val todo = all.filter { k -> k.variantOf != null && (if (set != null) cardSet(k) == set else CardMarket.isAlternate(k, alts)) }
+        c.artCheck.check(todo.sortedWith(compareBy({ setRank(cardSet(it)) }, { it.number })), normalCards)
+    }
     val sets = remember(cards) { cards.orEmpty().map(::cardSet).distinct().sortedWith(compareBy({ setRank(it) }, { it })) }
-    val shown = remember(cards, priceOf, owned, alts, query, set, show, sort, allVersions) {
+    val shown = remember(cards, priceOf, owned, alts, sameArt, query, set, show, sort, allVersions) {
         cards.orEmpty().filter { k ->
             // Rééditions au même dessin (promo, autre set) : en double avec la carte normale, on les cache,
             // sauf si j'en ai déjà noté dans ma collection.
-            (allVersions || k.variantOf == null || (CardMarket.isAlternate(k, alts) && !ghost(k)) || (owned[k.number] ?: 0) > 0) &&
+            (allVersions || k.variantOf == null || isAlt(k) || (owned[k.number] ?: 0) > 0) &&
             (set == null || cardSet(k) == set) &&
                 (query.isBlank() || k.name.contains(query, true) || k.number.contains(query, true)) &&
                 when (show) {
@@ -233,7 +251,7 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
                     LazyColumn(contentPadding = PaddingValues(12.dp, 6.dp, 12.dp, 32.dp)) {
                         items(shown, key = { it.uid }) { k ->
                             CardRow(
-                                k, priceOf[k.uid], owned[k.number] ?: 0, CardMarket.isAlternate(k, alts) && !ghost(k), k.number in marked, ghost(k),
+                                k, priceOf[k.uid], owned[k.number] ?: 0, isAlt(k), k.number in marked, ghost(k),
                                 onMove = normalOf[CardMarket.baseNumber(k)]?.takeIf { it != k.number }?.let { n ->
                                     { c.user.setOwned(n, (owned[n] ?: 0) + (owned[k.number] ?: 0)); c.user.setOwned(k.number, 0) }
                                 },
@@ -302,7 +320,7 @@ private fun CardRow(
                 )
             }
             // Version sans ★ : je peux dire moi-même si c'est une vraie alternative (autre dessin).
-            if (!ghost && k.variantOf != null && k.rarity?.contains('★') != true && k.number !in CardMarket.ALT_EXTRA && (!alt || markedByMe)) {
+            if (!ghost && k.variantOf != null && (!alt || markedByMe)) {
                 Text(
                     if (markedByMe) "✓ Marquée alternative (annuler)" else "C'est une alternative ? Marquer",
                     color = if (markedByMe) Gold else Muted, style = MaterialTheme.typography.labelSmall,
