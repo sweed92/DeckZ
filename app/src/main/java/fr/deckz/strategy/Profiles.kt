@@ -25,6 +25,8 @@ data class LeaderProfile(
     val faiblesses: List<String> = emptyList(),
     val menaces: List<Threat> = emptyList(),
     val conseilsContre: List<String> = emptyList(),
+    /** Explication courte des cartes jouées par ce deck (numéro -> rôle), affichée dans « Ce que fait l'adversaire ». */
+    val cartes: Map<String, String> = emptyMap(),
 )
 
 /** Plan rédigé pour UN affrontement précis (mon leader contre le sien), prioritaire sur le plan général. */
