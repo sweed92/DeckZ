@@ -50,7 +50,7 @@
         },
         {
           "carte": "FB11-011",
-          "pourquoi": "Evolve à 30000 qui arrive dès le tour 3 : sa première grosse menace, et la base de son Son Goku 35000 (FB11-121)."
+          "pourquoi": "Evolve à 30000 qui arrive dès le tour 3 : quand il gagne un combat, il regarde 2 cartes et en garde 1. C'est la base de son Son Goku 35000 (FB11-121)."
         },
         {
           "carte": "FB11-017",
@@ -59,13 +59,34 @@
         {
           "carte": "FP-097",
           "pourquoi": "Pendant TON tour, il gagne +20000 et coûte 3 de plus : très dur à battre ou à cibler."
+        },
+        {
+          "carte": "FB03-023",
+          "pourquoi": "It's Over! : s'il a une carte à 30000 ou plus, KO toutes tes cartes à 25000 ou moins (tes moitiés et ta Gogeta 25000)."
+        },
+        {
+          "carte": "FB04-129",
+          "pourquoi": "Son Goku 40000 : annule le prochain dégât qu'il subit et, en attaquant, retire 20000 à toutes tes cartes pour le tour."
         }
       ],
       "conseilsContre": [
         "Retire ou neutralise ses cartes Evolve avant qu'elles n'évoluent : sans elles, son leader éveillé ne protège plus rien.",
         "Garde au moins 2 vies de marge à partir du tour 4 à cause de Double Strike (Trunks: Youth).",
         "Attaque ses cartes reposées quand c'est rentable : il investit beaucoup d'énergie dans chacune."
-      ]
+      ],
+      "cartes": {
+        "FB11-008": "pioche 2, puis défausse 2",
+        "FB08-008": "récupère une carte rouge « Son » coût 3 ou moins de sa défausse (leader éveillé)",
+        "FB11-009": "cherche un Son Goku ou un Terrien dans les 3 du dessus de son deck",
+        "FP-104": "Evolve 25000 : se sacrifie pour poser un Son Goku 35000 depuis sa main",
+        "FB11-020": "baisse de 5000 la puissance d'une de tes cartes ; plus tard, se sacrifie pour lui retirer 10000",
+        "FB11-007": "Son Goku 15000 coût 1 sans effet : la base de ses Evolve",
+        "FB11-015": "lui fait piocher 1 carte",
+        "FB08-010": "donne +10000 à une de ses cartes pour le tour (leader éveillé)",
+        "FB11-004": "super combo : elle ne sert pas à attaquer, elle lui donne +10000 de combo en plus quand il défend avec depuis sa main",
+        "FS01-16": "God Kamehameha : KO une de tes cartes à 30000 ou moins (ta Gogeta 25000 aussi)",
+        "FB11-013": "baisse de 5000 la puissance d'une de tes cartes pour le tour"
+      }
     },
     "FB11-025": {
       "nom": "Trunks: Future / Son Gohan: Future (bleu, Ki)",
@@ -263,7 +284,19 @@
         "Avant le tour 3, vise ses Goku Black et Zamasu : sans eux, pas d'éveil.",
         "Les effets « KO » ne marchent pas sur une carte protégée par Zamasu (FB11-063) : préfère la mise en repos, le retour en main ou l'attaque.",
         "Il pioche plus que toi en partie longue : joue plutôt la pression et la vitesse."
-      ]
+      ],
+      "cartes": {
+        "FB11-052": "lui fait piocher 1 carte",
+        "FB11-059": "récupère un Goku Black ou un Zamasu coût 3 ou moins de sa défausse (avec 2 Ki en jeu)",
+        "FB11-062": "cherche un Goku Black ou un Kaio Shin dans les 4 du dessus de son deck",
+        "FB11-054": "cherche un Goku Black ou un Zamasu ; en attaquant, ajoute 1 Ki",
+        "FB11-051": "+10000 en attaquant s'il a retiré du Ki ce tour",
+        "FB10-060": "gagne 1 Ki ; en attaquant, retire 2 Ki pour +10000",
+        "FB11-056": "+5000 en attaquant ; repart dans son énergie pour faire revenir un Goku Black 25000",
+        "FP-105": "gagne 1 Ki ; rejoué depuis l'énergie, il accélère son énergie en attaquant",
+        "FB11-055": "Goku Black 25000 : gagne 1 Ki en attaquant ; repart dans son énergie pour faire revenir un Goku Black 20000",
+        "FB11-061": "Blocker : avec 2 Ki en jeu, il ne peut pas être KO une fois par tour"
+      }
     },
     "FB09-001": {
       "nom": "Gogeta: BR (rouge, Fusion Evolve)",
@@ -1903,11 +1936,13 @@
         ],
         "mid": [
           "Pose tes moitiés et fusionne dans le même tour : le Son Goku 35000 adverse (FB11-121) retire 20000 à une de tes cartes en arrivant, ne lui laisse rien à cibler.",
-          "Attaque son leader avec Gogeta 35000 (FB09-007), qui attaque deux fois : il doit défendre avec ses grosses cartes."
+          "Attaque son leader avec Gogeta 35000 (FB09-007), qui attaque deux fois : il doit défendre avec ses grosses cartes.",
+          "Préfère ta Gogeta 35000 et ton SCR 40000 : It's Over! (FB03-023) KO toutes tes cartes à 25000 ou moins, God Kamehameha (FS01-16) une carte à 30000 ou moins."
         ],
         "end": [
           "Retire son Son Goku (FP-097) pendant TON tour : pendant le sien, il gagne +20000.",
-          "Nettoie son terrain, puis attaque : s'il finit ton tour à 1 vie sans carte de combat, ton SCR en jeu te fait gagner."
+          "Nettoie son terrain, puis attaque : s'il finit ton tour à 1 vie sans carte de combat, ton SCR en jeu te fait gagner.",
+          "Contre Son Goku 40000 (FB04-129) : il annule ton prochain dégât, prévois une attaque de plus pour finir."
         ],
         "mulligan": "Garde Son Goku: BR/Vegeta: BR (FB09-011) et une Gogeta : tu dois fusionner au tour 3-4, en même temps que ses gros Evolve."
       }
