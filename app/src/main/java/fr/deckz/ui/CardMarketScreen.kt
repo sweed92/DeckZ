@@ -104,7 +104,8 @@ private fun setRank(s: String) = when {
     s.startsWith("FS") -> 1
     s.startsWith("ST") -> 2
     s.startsWith("SB") -> 3
-    else -> 4
+    s.startsWith("FP") -> 4
+    else -> 5 // marqueurs d'énergie et autres
 }
 
 fun euros(v: Double?): String = v?.let { String.format(Locale.FRANCE, "%.2f €", it) } ?: "—"
@@ -136,7 +137,10 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
                     Show.MINE -> (owned[k.number] ?: 0) > 0
                     Show.MISSING -> (owned[k.number] ?: 0) == 0
                 }
-        }.let { l -> if (sort == Sort.PRICE) l.sortedByDescending { priceOf[it.uid]?.trend ?: -1.0 } else l }
+        }.let { l ->
+            if (sort == Sort.PRICE) l.sortedByDescending { priceOf[it.uid]?.trend ?: -1.0 }
+            else l.sortedWith(compareBy({ setRank(cardSet(it)) }, { it.number }, { it.variantOf != null }, { it.uid }))
+        }
     }
     // Valeur de la collection : cote tendance x exemplaires.
     val byNumber = remember(cards) { cards.orEmpty().associateBy { it.number } }
