@@ -79,14 +79,17 @@ fun LeaderListScreen(c: AppContainer, onLeader: (Int) -> Unit, onSettings: () ->
     var metaOnly by rememberSaveable { mutableStateOf(true) }
     val favs by c.user.favorites.collectAsStateWithLifecycle()
 
-    // Favoris épinglés en haut (toujours affichés, même hors méta), puis l'ordre habituel.
+    // Mes leaders de la méta puis mes favoris en haut (toujours affichés, même hors méta), puis l'ordre habituel.
     val shown = remember(leaders, query, color, metaOnly, favs) {
         leaders.filter { r ->
-            (!metaOnly || r.stats != null || r.card.number in favs) &&
+            (!metaOnly || r.stats != null || r.card.number in favs || r.card.number in fr.deckz.strategy.MyMeta.ORDER) &&
                 (color == null || r.card.color?.contains(color!!) == true) &&
                 (query.isBlank() || r.card.name.contains(query, true) || r.card.number.contains(query, true) ||
                     r.card.backName?.contains(query, true) == true)
-        }.sortedByDescending { it.card.number in favs }
+        }.sortedWith(
+            // Mes leaders de la méta d'abord (dans mon ordre), puis mes autres favoris, puis l'ordre habituel.
+            compareBy<LeaderRow>({ fr.deckz.strategy.MyMeta.rank(it.card.number) }, { it.card.number !in favs }),
+        )
     }
 
     Scaffold(

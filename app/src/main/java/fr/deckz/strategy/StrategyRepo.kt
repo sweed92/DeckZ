@@ -19,8 +19,7 @@ class StrategyRepo(context: Context, db: AppDb) {
 
     private fun weighted(rows: List<UsageRow>) = rows.map { WeightedCard(it.card, it.usage.inclusion * it.usage.avgCopies, it.usage.inclusion) }
 
-    /** Adversaires affichés en premier dans les plans de bataille, dans cet ordre. */
-    private val PINNED = listOf("FS11-01", "FB11-001", "FB09-049", "FB09-001", "FB11-025", "FB10-025", "ST01-053")
+    private val PINNED = MyMeta.ORDER
 
     /** Adversaires possibles : leaders de la méta (ou tous), avec verdict rapide. */
     suspend fun opponents(meUid: Int, all: Boolean): List<OpponentRow> = withContext(Dispatchers.Default) {
@@ -82,4 +81,10 @@ class StrategyRepo(context: Context, db: AppDb) {
     suspend fun plan(me: Side, opp: Side): MatchupPlan = withContext(Dispatchers.Default) {
         MatchupEngine.build(me, opp, book, dao.guidesNow())
     }
+}
+
+/** Mes leaders de la méta, affichés en premier (accueil et plans de bataille), dans cet ordre. */
+object MyMeta {
+    val ORDER = listOf("FS11-01", "FB11-001", "FB09-049", "FB09-001", "FB11-025", "FB10-025", "ST01-053")
+    fun rank(number: String) = ORDER.indexOf(number).let { if (it < 0) Int.MAX_VALUE else it }
 }
