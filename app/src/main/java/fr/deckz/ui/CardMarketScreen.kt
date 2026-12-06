@@ -1,0 +1,276 @@
+package fr.deckz.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import fr.deckz.AppContainer
+import fr.deckz.data.CardMarket
+import fr.deckz.data.CmPrice
+import fr.deckz.data.db.Card
+import fr.deckz.ui.theme.GameColors
+import fr.deckz.ui.theme.Gold
+import fr.deckz.ui.theme.Muted
+import fr.deckz.ui.theme.Night
+import fr.deckz.ui.theme.Orange
+import fr.deckz.ui.theme.Panel
+import kotlinx.coroutines.launch
+import java.util.Locale
+
+/** Grand bouton jaune de l'accueil, même style que « Plans de bataille ». */
+@Composable
+fun CardMarketButton(onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)
+            .shadow(10.dp, RoundedCornerShape(16.dp), ambientColor = Orange, spotColor = Orange)
+            .clip(RoundedCornerShape(16.dp))
+            .background(Brush.horizontalGradient(listOf(Orange, Gold)))
+            .clickable(onClick = onClick).padding(horizontal = 18.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("€", fontSize = 28.sp, color = Night, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text("CARD MARKET", style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp), color = Night)
+            Text("Cotes du marché et ma collection", color = Night.copy(alpha = 0.8f), style = MaterialTheme.typography.labelMedium)
+        }
+        Text("›", fontSize = 34.sp, color = Night)
+    }
+}
+
+private enum class Show(val label: String) { ALL("Toutes"), MINE("Ma collection"), MISSING("Manquantes") }
+private enum class Sort(val label: String) { NUMBER("Numéro"), PRICE("Prix ↓") }
+
+/** Extension d'une carte : FB09, FS01, ST01, SB01, FP… */
+private fun cardSet(c: Card) = c.number.substringBefore('-')
+
+/** Ordre des extensions : boosters FB, puis starters FS / ST, boosters spéciaux SB, promos FP. */
+private fun setRank(s: String) = when {
+    s.startsWith("FB") -> 0
+    s.startsWith("FS") -> 1
+    s.startsWith("ST") -> 2
+    s.startsWith("SB") -> 3
+    else -> 4
+}
+
+fun euros(v: Double?): String = v?.let { String.format(Locale.FRANCE, "%.2f €", it) } ?: "—"
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit) {
+    val cm = c.cardmarket
+    val data by cm.data.collectAsStateWithLifecycle()
+    val loading by cm.loading.collectAsStateWithLifecycle()
+    val error by cm.error.collectAsStateWithLifecycle()
+    val owned by c.user.collection.collectAsStateWithLifecycle()
+    val cards by produceState<List<Card>?>(null) { value = c.db.dao().allCardsNow() }
+    LaunchedEffect(Unit) { if (cm.isStale) cm.refresh() }
+
+    var query by rememberSaveable { mutableStateOf("") }
+    var set by rememberSaveable { mutableStateOf<String?>(null) }
+    var show by rememberSaveable { mutableStateOf(Show.ALL) }
+    var sort by rememberSaveable { mutableStateOf(Sort.NUMBER) }
+
+    val priceOf: Map<Int, CmPrice> = remember(cards, data) { if (cards == null || data == null) emptyMap() else CardMarket.match(cards!!, data!!.prices) }
+    val sets = remember(cards) { cards.orEmpty().map(::cardSet).distinct().sortedWith(compareBy({ setRank(it) }, { it })) }
+    val shown = remember(cards, priceOf, owned, query, set, show, sort) {
+        cards.orEmpty().filter { k ->
+            (set == null || cardSet(k) == set) &&
+                (query.isBlank() || k.name.contains(query, true) || k.number.contains(query, true)) &&
+                when (show) {
+                    Show.ALL -> true
+                    Show.MINE -> (owned[k.number] ?: 0) > 0
+                    Show.MISSING -> (owned[k.number] ?: 0) == 0
+                }
+        }.let { l -> if (sort == Sort.PRICE) l.sortedByDescending { priceOf[it.uid]?.trend ?: -1.0 } else l }
+    }
+    // Valeur de la collection : cote tendance x exemplaires.
+    val byNumber = remember(cards) { cards.orEmpty().associateBy { it.number } }
+    val total = owned.values.sum()
+    val value = owned.entries.sumOf { (n, q) -> (byNumber[n]?.let { priceOf[it.uid]?.trend } ?: 0.0) * q }
+
+    Scaffold(
+        containerColor = Night,
+        topBar = {
+            TopAppBar(
+                title = { Text("Card Market") },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour") } },
+                actions = {
+                    if (loading) CircularProgressIndicator(Modifier.size(22.dp).padding(2.dp), color = Gold, strokeWidth = 2.dp)
+                    else IconButton(onClick = { c.scope.launch { cm.refresh() } }) { Icon(Icons.Default.Refresh, "Mettre à jour les cotes") }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Night),
+            )
+        },
+    ) { pad ->
+        Column(Modifier.padding(pad).fillMaxSize()) {
+            // Résumé : ma collection et date des cotes.
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).clip(RoundedCornerShape(14.dp))
+                    .background(Panel).padding(12.dp),
+            ) {
+                Text("Ma collection : $total carte${if (total > 1) "s" else ""} (${owned.size} différente${if (owned.size > 1) "s" else ""})",
+                    fontWeight = FontWeight.SemiBold)
+                Text("Valeur estimée : ${euros(value)}", color = Gold, fontWeight = FontWeight.SemiBold)
+                Text(
+                    when {
+                        data != null -> "Cotes Cardmarket (prix tendance) du ${fmtIsoDate(data!!.priceDate)}"
+                        loading -> "Récupération des cotes Cardmarket…"
+                        else -> "Cotes Cardmarket pas encore récupérées"
+                    },
+                    color = Muted, style = MaterialTheme.typography.labelSmall,
+                )
+                error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelSmall) }
+            }
+            OutlinedTextField(
+                value = query, onValueChange = { query = it }, singleLine = true,
+                placeholder = { Text("Rechercher une carte (nom ou numéro)") },
+                leadingIcon = { Icon(Icons.Default.Search, null) },
+                trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Default.Clear, "Effacer") } },
+                shape = RoundedCornerShape(16.dp),
+                colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Orange, unfocusedContainerColor = Panel, focusedContainerColor = Panel),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+            Row(
+                Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 2.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Show.entries.forEach { s -> Chip(s.label, show == s) { show = s } }
+                Sort.entries.forEach { s -> Chip(s.label, sort == s) { sort = s } }
+            }
+            Row(
+                Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 2.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Chip("Toutes les extensions", set == null) { set = null }
+                sets.forEach { s -> Chip(s, set == s) { set = if (set == s) null else s } }
+            }
+            when {
+                cards == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = Orange) }
+                shown.isEmpty() -> Empty("Aucune carte ne correspond")
+                else -> {
+                    val uri = LocalUriHandler.current
+                    LazyColumn(contentPadding = PaddingValues(12.dp, 6.dp, 12.dp, 32.dp)) {
+                        items(shown, key = { it.uid }) { k ->
+                            CardRow(
+                                k, priceOf[k.uid], owned[k.number] ?: 0,
+                                onOpen = { onCard(k.uid) },
+                                onMarket = { uri.openUri(CardMarket.searchUrl(CardMarket.baseNumber(k))) },
+                                onQty = { c.user.setOwned(k.number, it) },
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Chip(label: String, selected: Boolean, onClick: () -> Unit) {
+    FilterChip(
+        selected = selected, onClick = onClick, label = { Text(label) },
+        colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Orange, selectedLabelColor = Night),
+    )
+}
+
+@Composable
+private fun CardRow(k: Card, price: CmPrice?, qty: Int, onOpen: () -> Unit, onMarket: () -> Unit, onQty: (Int) -> Unit) {
+    val col = GameColors.of(k.color)
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(14.dp)).background(Panel)
+            .border(1.dp, if (qty > 0) Gold.copy(alpha = 0.7f) else col.copy(alpha = 0.3f), RoundedCornerShape(14.dp))
+            .clickable(onClick = onOpen).padding(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        CardImage(k.imageUrl, Modifier.width(52.dp).height(72.dp), corner = 6.dp, contentDescription = k.name)
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f)) {
+            Text(k.name, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                CardMarket.baseNumber(k) + (k.rarity?.let { " · $it" } ?: "") + (if (k.variantOf != null) " · version alternative" else ""),
+                color = Muted, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(euros(price?.trend), color = Gold, fontWeight = FontWeight.Bold)
+                price?.avg30?.let { Text("  moy. 30 j : ${euros(it)}", color = Muted, style = MaterialTheme.typography.labelSmall) }
+            }
+            Text(
+                "Voir sur Cardmarket ›", color = Orange, style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier.clickable(onClick = onMarket).padding(vertical = 2.dp),
+            )
+        }
+        // Exemplaires possédés.
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(if (qty > 0) "J'en ai" else "Je ne l'ai pas", color = if (qty > 0) Gold else Muted, style = MaterialTheme.typography.labelSmall)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                QtyButton("−", enabled = qty > 0) { onQty(qty - 1) }
+                Text("$qty", Modifier.width(28.dp), fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                QtyButton("+", enabled = true) { onQty(qty + 1) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun QtyButton(text: String, enabled: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier.size(32.dp).clip(CircleShape).background(if (enabled) Orange.copy(alpha = 0.2f) else Night)
+            .clickable(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Text(text, color = if (enabled) Orange else Muted, fontSize = 18.sp, fontWeight = FontWeight.Bold) }
+}

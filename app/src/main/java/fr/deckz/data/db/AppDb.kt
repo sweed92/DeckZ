@@ -95,6 +95,9 @@ interface DeckZDao {
     @Query("SELECT * FROM decks WHERE hasList = 0 ORDER BY date IS NULL, date DESC, placement LIMIT :n")
     suspend fun decksWithoutList(n: Int): List<Deck>
 
+    @Query("SELECT * FROM cards ORDER BY number, variantOf IS NOT NULL, uid")
+    suspend fun allCardsNow(): List<Card>
+
     @Query("SELECT COUNT(*) FROM cards")
     suspend fun cardCount(): Int
 

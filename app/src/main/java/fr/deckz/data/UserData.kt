@@ -52,6 +52,8 @@ data class UserBackup(
     val favorites: Set<String> = emptySet(),
     /** Numéro du leader -> illustration choisie. */
     val art: Map<String, LeaderArt> = emptyMap(),
+    /** Ma collection : numéro de la version (ex. FB09-001, FB09-001_PR) -> exemplaires possédés. */
+    val collection: Map<String, Int> = emptyMap(),
 )
 
 /**
@@ -71,6 +73,9 @@ class UserData(context: Context) {
     private val _decks = MutableStateFlow(read(K_DECKS, ListSerializer(MyDeck.serializer())).orEmpty())
     private val _favorites = MutableStateFlow(prefs.getStringSet(K_FAVORITES, emptySet())!!.toSet())
     private val _art = MutableStateFlow(read(K_ART, MapSerializer(String.serializer(), LeaderArt.serializer())).orEmpty())
+    private val _collection = MutableStateFlow(read(K_COLLECTION, MapSerializer(String.serializer(), Int.serializer())).orEmpty())
+    /** Ma collection : numéro de version -> exemplaires possédés (absent = 0). */
+    val collection: StateFlow<Map<String, Int>> = _collection.asStateFlow()
 
     /** Notes par affrontement, clé « monLeader|sonLeader ». */
     val notes: StateFlow<Map<String, String>> = _notes.asStateFlow()
@@ -135,10 +140,23 @@ class UserData(context: Context) {
         write(K_ART, MapSerializer(String.serializer(), LeaderArt.serializer()), map)
     }
 
+    // --- collection ---
+    fun setOwned(number: String, qty: Int) {
+        val map = if (qty <= 0) _collection.value - number else _collection.value + (number to qty.coerceAtMost(99))
+        saveCollection(map)
+    }
+
+    private fun saveCollection(map: Map<String, Int>) {
+        if (map == _collection.value) return
+        _collection.value = map
+        write(K_COLLECTION, MapSerializer(String.serializer(), Int.serializer()), map)
+    }
+
     // --- sauvegarde ---
     fun exportJson(): String = json.encodeToString(
         UserBackup.serializer(),
-        UserBackup(notes = _notes.value, games = _games.value, decks = _decks.value, favorites = _favorites.value, art = _art.value),
+        UserBackup(notes = _notes.value, games = _games.value, decks = _decks.value, favorites = _favorites.value, art = _art.value,
+            collection = _collection.value),
     )
 
     /** Lit une sauvegarde (lève une exception si le fichier n'en est pas une) sans rien modifier. */
@@ -155,6 +173,7 @@ class UserData(context: Context) {
         _favorites.value = b.favorites
         prefs.edit().putStringSet(K_FAVORITES, b.favorites).apply()
         saveArt(b.art)
+        saveCollection(b.collection)
     }
 
     private fun readNotes(): Map<String, String> =
@@ -172,6 +191,7 @@ class UserData(context: Context) {
         private const val K_DECKS = "decks"
         private const val K_FAVORITES = "favorites"
         private const val K_ART = "art"
+        private const val K_COLLECTION = "collection"
 
         fun key(me: String, opp: String) = "$me|$opp"
         fun splitKey(k: String): Pair<String, String>? = k.split('|').takeIf { it.size == 2 }?.let { it[0] to it[1] }

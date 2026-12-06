@@ -62,7 +62,8 @@ fun DeckZRoot(c: AppContainer) {
     ) {
         composable("leaders") {
             LeaderListScreen(c, onLeader = { nav.navigate("leader/$it") }, onSettings = { nav.navigate("settings") },
-                onNotebook = { nav.navigate("notebook") }, onMyDecks = { nav.navigate("mydecks") })
+                onNotebook = { nav.navigate("notebook") }, onMyDecks = { nav.navigate("mydecks") },
+                onCardMarket = { nav.navigate("cardmarket") })
         }
         composable("leader/{uid}", listOf(navArgument("uid") { type = NavType.IntType })) { e ->
             LeaderScreen(c, e.arguments!!.getInt("uid"), onBack = { nav.popBackStack() },
@@ -87,6 +88,7 @@ fun DeckZRoot(c: AppContainer) {
             MatchupScreen(c, e.arguments!!.getInt("me"), e.arguments!!.getInt("opp"), onBack = { nav.popBackStack() },
                 onCard = { nav.navigate("card/$it") })
         }
+        composable("cardmarket") { CardMarketScreen(c, onBack = { nav.popBackStack() }, onCard = { nav.navigate("card/$it") }) }
         composable("settings") { SettingsScreen(c, onBack = { nav.popBackStack() }) }
         composable("notebook") {
             NotebookScreen(c, onBack = { nav.popBackStack() }, onMatchup = { me, opp -> nav.navigate("matchup/$me/$opp") })

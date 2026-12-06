@@ -27,6 +27,7 @@ class AppContainer(context: Context) {
     val repository = Repository(context, db, scraper)
     val strategy = fr.deckz.strategy.StrategyRepo(context, db)
     val user = fr.deckz.data.UserData(context)
+    val cardmarket = fr.deckz.data.CardMarket(context)
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 }
 

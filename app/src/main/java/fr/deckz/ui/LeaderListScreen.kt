@@ -70,7 +70,8 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LeaderListScreen(c: AppContainer, onLeader: (Int) -> Unit, onSettings: () -> Unit, onNotebook: () -> Unit, onMyDecks: () -> Unit) {
+fun LeaderListScreen(c: AppContainer, onLeader: (Int) -> Unit, onSettings: () -> Unit, onNotebook: () -> Unit, onMyDecks: () -> Unit,
+                     onCardMarket: () -> Unit) {
     val leaders by c.repository.leaders().collectAsStateWithLifecycle(initialValue = emptyList())
     val sync by c.repository.state.collectAsStateWithLifecycle()
     var query by rememberSaveable { mutableStateOf("") }
@@ -106,6 +107,7 @@ fun LeaderListScreen(c: AppContainer, onLeader: (Int) -> Unit, onSettings: () ->
     ) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
             StaleBanner(sync.lastSuccess, sync.lastFailed && !sync.running)
+            CardMarketButton(onCardMarket)
             OutlinedTextField(
                 value = query, onValueChange = { query = it }, singleLine = true,
                 placeholder = { Text("Rechercher un leader") },
