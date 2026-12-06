@@ -220,6 +220,10 @@
           "pourquoi": "The Zero Mortal Project : KO d'une carte coût 5 ou moins pour 1 Ki."
         },
         {
+          "carte": "FB11-053",
+          "pourquoi": "Goku Black coût 3 qui arrive avec 2 Ki : il s'éveille presque tout de suite, et ce Goku Black revient souvent depuis son énergie."
+        },
+        {
           "carte": "FB11-057",
           "pourquoi": "Rejoue des Goku Black depuis l'énergie et booste tous ses Goku Black."
         }
@@ -1810,15 +1814,15 @@
       "plan": {
         "express": [
           "Joue la vitesse : en partie longue, il pioche plus que toi.",
-          "Ne gâche pas ton KO de leader sur un Goku Black protégé par Zamasu (FB11-063) : attaque-le ou ignore-le.",
+          "Ne gâche pas l'effet KO de ton leader éveillé sur un Goku Black protégé par Zamasu (FB11-063) : bats-le en combat ou ignore-le.",
           "Préfère ton SCR coût 6 à Gogeta 25000 : The Zero Mortal Project (FB11-072) KO une carte coût 5 ou moins pour 1 Ki."
         ],
         "early": [
-          "Avant le tour 3, vise ses Goku Black et Zamasu : sans eux, pas d'éveil.",
-          "Attaque à chaque tour avec ton leader, qui pioche en attaquant : tu suis son rythme de pioche."
+          "Avant le tour 3, attaque ou KO ses Goku Black et Zamasu : sans eux en jeu, il ne peut pas s'éveiller.",
+          "Attaque à chaque tour avec ton leader : il pioche en attaquant, tu gardes autant de cartes que lui."
         ],
         "mid": [
-          "Fusionne et attaque dans le même tour : la valeur est prise même si ta Gogeta tombe ensuite.",
+          "Fusionne et attaque dans le même tour : même si sa réponse KO ta Gogeta ensuite, elle a déjà frappé.",
           "Joue Gogeta 25000 (FB09-006) puis le KO du leader éveillé (15000 au total) : nettoie ses Goku Black coût 1-3."
         ],
         "end": [

@@ -307,14 +307,18 @@ object MatchupEngine {
     private fun oppPhase(b: DeckAnalysis, costs: IntRange): List<String> {
         val picks = b.side.cards
             .filter { !it.card.isLeader && it.inclusion >= 0.5 && (it.card.cost ?: -1) in costs }
-            .map { it to roleOf(it.card) }
-            .sortedWith(compareByDescending<Pair<WeightedCard, String?>> { it.second != null }.thenByDescending { it.first.weight })
+            .map { w -> w to (written(b, w.card) ?: roleOf(w.card) ?: w.card.power?.let { "carte à $it de puissance" }) }
+            .sortedWith(compareByDescending<Pair<WeightedCard, String?>> { when { written(b, it.first.card) != null -> 2; roleOf(it.first.card) != null -> 1; else -> 0 } }.thenByDescending { it.first.weight })
             .take(3)
         if (picks.isEmpty()) return emptyList()
         return listOf("Ses cartes les plus jouées à ce moment-là :") + picks.map { (w, r) ->
             "↳ ${w.card.name} (${w.card.number}, coût ${w.card.cost})" + (r?.let { " : $it" } ?: "")
         }
     }
+
+    /** Explication écrite à la main dans le profil adverse (menaces), plus précise que la détection automatique. */
+    private fun written(b: DeckAnalysis, c: Card): String? =
+        b.side.profile?.menaces?.firstOrNull { it.carte == c.number }?.pourquoi?.trimEnd('.')
 
     private fun roleOf(c: Card): String? {
         val t = CardTraits.of(c)
@@ -323,7 +327,7 @@ object MatchupEngine {
             Trait.REMOVAL in t -> "retire une de tes cartes du terrain"
             Trait.BOUNCE in t -> "renvoie une de tes cartes dans ta main"
             Trait.FREEZE in t || Trait.ATTACK_LOCK in t -> "empêche tes cartes d'attaquer"
-            Trait.PROTECTION in t || Trait.BARRIER in t -> "protégée de tes effets, difficile à retirer"
+            Trait.PROTECTION in t || Trait.BARRIER in t -> "se protège de tes effets : difficile à retirer"
             Trait.REST in t -> "met tes cartes en repos (elles ne peuvent plus attaquer ce tour)"
             Trait.POWER_DOWN in t -> "baisse la puissance de tes cartes"
             Trait.BLOCKER in t -> "peut bloquer tes attaques (Blocker)"
