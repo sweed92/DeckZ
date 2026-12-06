@@ -20,7 +20,7 @@ class StrategyRepo(context: Context, db: AppDb) {
     private fun weighted(rows: List<UsageRow>) = rows.map { WeightedCard(it.card, it.usage.inclusion * it.usage.avgCopies, it.usage.inclusion) }
 
     /** Adversaires affichés en premier dans les plans de bataille, dans cet ordre. */
-    private val PINNED = listOf("FS11-01", "FB11-001", "FB09-049", "FB09-001")
+    private val PINNED = listOf("FS11-01", "FB11-001", "FB09-049", "FB09-001", "FB11-025", "FB10-025", "ST01-053")
 
     /** Adversaires possibles : leaders de la méta (ou tous), avec verdict rapide. */
     suspend fun opponents(meUid: Int, all: Boolean): List<OpponentRow> = withContext(Dispatchers.Default) {
