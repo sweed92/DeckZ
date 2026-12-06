@@ -132,7 +132,7 @@ fun MatchupScreen(c: AppContainer, meUid: Int, oppUid: Int, onBack: () -> Unit, 
             if (variants.isNotEmpty()) item {
                 VariantChips(variants, variantIdx) { variantIdx = it }
             }
-            item { Section("⚡", "Plan express", Orange, listOf(p.role) + p.express.drop(1), expanded = true) }
+            item { Section("⚡", "Plan express", Orange, p.express, expanded = true) }
             item(key = "player_notes") { PlayerNotesCard(c, m.leader.number, o.leader.number) }
             item { Section("🌅", "Early game · tours 1-2", Color(0xFF6FA8FF), p.early) }
             item { Section("🔥", "Mid game · tours 3-4", Orange, p.mid) }

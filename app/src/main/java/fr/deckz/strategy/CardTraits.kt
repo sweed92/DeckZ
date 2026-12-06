@@ -45,7 +45,8 @@ object CardTraits {
             if (opp && "rest mode" in s && "switch" in s) out += Trait.REST
             if ("can't switch to active mode" in s) out += Trait.FREEZE
             if (opp && "can't attack" in s) out += Trait.ATTACK_LOCK
-            if (powerDown.containsMatchIn(s)) out += Trait.POWER_DOWN
+            // Seulement une baisse visant TES cartes (pas un coût payé avec les siennes).
+            if (opp && powerDown.containsMatchIn(s)) out += Trait.POWER_DOWN
             if ("can't be ko'd" in s || "can't be removed" in s) out += Trait.PROTECTION
             if (opp && Regex("""deal \d""").containsMatchIn(s)) out += Trait.BURN
         }

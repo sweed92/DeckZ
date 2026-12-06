@@ -310,14 +310,14 @@ object MatchupEngine {
             .take(3)
         if (picks.isEmpty()) return emptyList()
         return listOf("Ses cartes les plus jouées à ce moment-là :") + picks.map { (w, r) ->
-            "↳ ${w.card.name} (coût ${w.card.cost})" + (r?.let { " : $it" } ?: "")
+            "↳ ${w.card.name} (${w.card.number}, coût ${w.card.cost})" + (r?.let { " : $it" } ?: "")
         }
     }
 
     private fun roleOf(c: Card): String? {
         val t = CardTraits.of(c)
         return when {
-            Trait.TRIPLE_STRIKE in t || Trait.DOUBLE_STRIKE in t || Trait.CRITICAL in t -> "retire plusieurs de tes vies d'un coup"
+            Trait.TRIPLE_STRIKE in t || Trait.DOUBLE_STRIKE in t || Trait.CRITICAL in t -> "Double Strike ou Critical : peut te retirer plusieurs vies d'un coup"
             Trait.REMOVAL in t -> "retire une de tes cartes du terrain"
             Trait.BOUNCE in t -> "renvoie une de tes cartes dans ta main"
             Trait.FREEZE in t || Trait.ATTACK_LOCK in t -> "empêche tes cartes d'attaquer"
