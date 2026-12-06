@@ -130,6 +130,9 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
     val sets = remember(cards) { cards.orEmpty().map(::cardSet).distinct().sortedWith(compareBy({ setRank(it) }, { it })) }
     val shown = remember(cards, priceOf, owned, query, set, show, sort) {
         cards.orEmpty().filter { k ->
+            // Rééditions au même dessin (promo, autre set) : en double avec la carte normale, on les cache,
+            // sauf si j'en ai déjà noté dans ma collection.
+            (k.variantOf == null || CardMarket.isAlternate(k) || (owned[k.number] ?: 0) > 0) &&
             (set == null || cardSet(k) == set) &&
                 (query.isBlank() || k.name.contains(query, true) || k.number.contains(query, true)) &&
                 when (show) {
