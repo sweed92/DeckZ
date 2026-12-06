@@ -10,6 +10,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
 
 data class SyncState(
     val running: Boolean = false,
@@ -40,6 +42,34 @@ class Repository(context: Context, private val db: AppDb, private val scraper: S
     fun deck(id: String) = dao.deck(id)
     fun deckCards(id: String) = dao.deckCards(id)
     fun leaderDeckCards(uid: Int) = dao.leaderDeckCards(uid)
+
+    // --- méta qui bouge : rang de chaque leader, jour après jour ---
+    private val rankJson = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+    private val rankSer = MapSerializer(String.serializer(), MapSerializer(String.serializer(), Int.serializer()))
+
+    private fun rankHistory(): Map<String, Map<String, Int>> =
+        prefs.getString(K_RANKS, null)?.let { runCatching { rankJson.decodeFromString(rankSer, it) }.getOrNull() }.orEmpty()
+
+    private fun saveRanks(ranks: Map<Int, Int>) {
+        val day = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).format(java.util.Date())
+        val all = (rankHistory() + (day to ranks.mapKeys { it.key.toString() })).toSortedMap().entries.toList().takeLast(60)
+        prefs.edit().putString(K_RANKS, rankJson.encodeToString(rankSer, all.associate { it.key to it.value })).apply()
+    }
+
+    /**
+     * Places gagnées (+) ou perdues (−) par leader (uid) depuis environ une semaine :
+     * on compare le dernier relevé au plus récent relevé vieux d'au moins 7 jours (sinon le plus ancien).
+     */
+    fun rankMoves(): Map<Int, Int> {
+        val h = rankHistory().toSortedMap()
+        if (h.size < 2) return emptyMap()
+        val (lastDay, now) = h.entries.last()
+        val fmt = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT)
+        val limit = runCatching { fmt.parse(lastDay)!!.time - 7 * 86_400_000L }.getOrNull() ?: return emptyMap()
+        val ref = h.entries.lastOrNull { e -> e.key != lastDay && runCatching { fmt.parse(e.key)!!.time <= limit }.getOrDefault(false) }
+            ?: h.entries.first().takeIf { it.key != lastDay } ?: return emptyMap()
+        return now.mapNotNull { (uid, r) -> ref.value[uid]?.let { old -> uid.toInt() to (old - r) } }.toMap()
+    }
 
     private fun progress(p: Float, step: String) = _state.value.let { _state.value = it.copy(progress = p, step = step) }
 
@@ -97,6 +127,7 @@ class Repository(context: Context, private val db: AppDb, private val scraper: S
                         topCuts = cuts[e.uid]?.size ?: 0, wins = cuts[e.uid]?.count { it.placement == 1 } ?: 0,
                     )
                 })
+                saveRanks(ml.leaders.associate { it.uid to it.rank })
                 // Leaders absents de la base (nouveau set) : on les récupère.
                 val known = dao.cardUids().toHashSet()
                 ml.leaders.map { it.uid }.filterNot { it in known }.takeIf { it.isNotEmpty() }
@@ -186,6 +217,7 @@ class Repository(context: Context, private val db: AppDb, private val scraper: S
 
     private companion object {
         const val K_SUCCESS = "last_success"
+        const val K_RANKS = "rank_history"
         const val K_FAILED = "last_failed"
     }
 }

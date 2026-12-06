@@ -83,7 +83,10 @@ fun VerdictPill(v: Verdict, modifier: Modifier = Modifier, mirror: Boolean = fal
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MatchupPickerScreen(c: AppContainer, meUid: Int, onBack: () -> Unit, onOpponent: (Int) -> Unit) {
+fun MatchupPickerScreen(
+    c: AppContainer, meUid: Int, onBack: () -> Unit, onOpponent: (Int) -> Unit,
+    onQuiz: () -> Unit = {}, onChecklist: () -> Unit = {},
+) {
     val me by c.repository.card(meUid).collectAsStateWithLifecycle(null)
     var all by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -114,6 +117,10 @@ fun MatchupPickerScreen(c: AppContainer, meUid: Int, onBack: () -> Unit, onOppon
                     }
                 },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour") } },
+                actions = {
+                    androidx.compose.material3.TextButton(onClick = onQuiz) { Text("Quiz", color = Orange) }
+                    androidx.compose.material3.TextButton(onClick = onChecklist) { Text("Checklist", color = Orange) }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Night),
             )
         },

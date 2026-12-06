@@ -79,6 +79,8 @@ fun LeaderListScreen(c: AppContainer, onLeader: (Int) -> Unit, onSettings: () ->
     var color by rememberSaveable { mutableStateOf<String?>(null) }
     var metaOnly by rememberSaveable { mutableStateOf(true) }
     val favs by c.user.favorites.collectAsStateWithLifecycle()
+    // Méta qui bouge : places gagnées / perdues en une semaine environ.
+    val moves = remember(sync.lastSuccess) { c.repository.rankMoves() }
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val version = remember {
         runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "?"
@@ -178,7 +180,7 @@ fun LeaderListScreen(c: AppContainer, onLeader: (Int) -> Unit, onSettings: () ->
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     itemsIndexed(shown, key = { _, r -> r.card.uid }) { i, r ->
-                        LeaderTile(r, r.card.number in favs, Modifier.appear(i).animateItem()) { onLeader(r.card.uid) }
+                        LeaderTile(r, r.card.number in favs, moves[r.card.uid], Modifier.appear(i).animateItem()) { onLeader(r.card.uid) }
                     }
                 }
             }
@@ -187,7 +189,7 @@ fun LeaderListScreen(c: AppContainer, onLeader: (Int) -> Unit, onSettings: () ->
 }
 
 @Composable
-private fun LeaderTile(r: LeaderRow, favorite: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun LeaderTile(r: LeaderRow, favorite: Boolean, move: Int?, modifier: Modifier, onClick: () -> Unit) {
     val col = GameColors.of(r.card.color)
     Column(
         modifier.shadow(8.dp, RoundedCornerShape(14.dp), ambientColor = col, spotColor = col)
@@ -205,7 +207,11 @@ private fun LeaderTile(r: LeaderRow, favorite: Boolean, modifier: Modifier, onCl
             )
             r.stats?.let {
                 Text(
-                    "#${it.rank}", Modifier.align(Alignment.TopEnd).padding(6.dp).clip(RoundedCornerShape(6.dp))
+                    "#${it.rank}" + when {
+                        move == null || move == 0 -> ""
+                        move > 0 -> " ▲$move"
+                        else -> " ▼${-move}"
+                    }, Modifier.align(Alignment.TopEnd).padding(6.dp).clip(RoundedCornerShape(6.dp))
                         .background(Night.copy(alpha = 0.75f)).padding(horizontal = 6.dp, vertical = 1.dp),
                     style = MaterialTheme.typography.labelSmall, color = Gold,
                 )

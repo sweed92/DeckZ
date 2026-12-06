@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -104,6 +105,7 @@ fun NotebookScreen(c: AppContainer, onBack: () -> Unit, onMatchup: (Int, Int) ->
                     Text("Bilan global", style = MaterialTheme.typography.labelMedium, color = Muted)
                     Text(total.label, style = MaterialTheme.typography.titleLarge, color = if (total.pct >= 50) WinGreen else LossRed)
                     Text("${total.total} partie(s) enregistrée(s)", style = MaterialTheme.typography.labelSmall, color = Muted)
+                    WinrateChart(games)
                 }
                 Spacer(Modifier.padding(4.dp))
             }
@@ -206,6 +208,40 @@ private fun EntryRow(e: NotebookEntry, me: Card?, opp: Card?, modifier: Modifier
         if (e.note.isNotBlank()) {
             Box(Modifier.padding(top = 8.dp)) {
                 Text("🧠 " + e.note, style = MaterialTheme.typography.bodySmall, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
+}
+
+/** Évolution du taux de victoire, semaine par semaine (8 dernières semaines jouées). */
+@Composable
+private fun WinrateChart(games: List<fr.deckz.data.GameResult>) {
+    val cal = java.util.Calendar.getInstance(java.util.Locale.FRANCE)
+    val weeks = games.groupBy { g ->
+        cal.timeInMillis = g.time
+        cal.set(java.util.Calendar.DAY_OF_WEEK, cal.firstDayOfWeek)
+        cal.set(java.util.Calendar.HOUR_OF_DAY, 0); cal.set(java.util.Calendar.MINUTE, 0)
+        cal.set(java.util.Calendar.SECOND, 0); cal.set(java.util.Calendar.MILLISECOND, 0)
+        cal.timeInMillis
+    }.toSortedMap().entries.toList().takeLast(8)
+    if (weeks.size < 2) return
+    Text("Évolution par semaine", style = MaterialTheme.typography.labelMedium, color = Muted,
+        modifier = Modifier.padding(top = 10.dp))
+    androidx.compose.foundation.layout.Row(
+        Modifier.fillMaxWidth().padding(top = 4.dp),
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp),
+        verticalAlignment = androidx.compose.ui.Alignment.Bottom,
+    ) {
+        weeks.forEach { (start, list) ->
+            val r = Record.of(list)
+            Column(Modifier.weight(1f), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+                Text("${r.pct} %", style = MaterialTheme.typography.labelSmall, color = if (r.pct >= 50) WinGreen else LossRed)
+                androidx.compose.foundation.layout.Box(
+                    Modifier.fillMaxWidth().height((8 + r.pct * 0.7).dp).clip(RoundedCornerShape(4.dp))
+                        .background(if (r.pct >= 50) WinGreen else LossRed),
+                )
+                Text(fmtDay(start), style = MaterialTheme.typography.labelSmall, color = Muted)
+                Text("${r.total} p.", style = MaterialTheme.typography.labelSmall, color = Muted)
             }
         }
     }

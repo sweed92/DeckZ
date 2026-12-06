@@ -79,7 +79,8 @@ fun DeckZRoot(c: AppContainer) {
         }
         composable("matchups/{uid}", listOf(navArgument("uid") { type = NavType.IntType })) { e ->
             val me = e.arguments!!.getInt("uid")
-            MatchupPickerScreen(c, me, onBack = { nav.popBackStack() }, onOpponent = { nav.navigate("matchup/$me/$it") })
+            MatchupPickerScreen(c, me, onBack = { nav.popBackStack() }, onOpponent = { nav.navigate("matchup/$me/$it") },
+                onQuiz = { nav.navigate("quiz/$me") }, onChecklist = { nav.navigate("checklist/$me") })
         }
         composable(
             "matchup/{me}/{opp}",
@@ -87,6 +88,12 @@ fun DeckZRoot(c: AppContainer) {
         ) { e ->
             MatchupScreen(c, e.arguments!!.getInt("me"), e.arguments!!.getInt("opp"), onBack = { nav.popBackStack() },
                 onCard = { nav.navigate("card/$it") })
+        }
+        composable("quiz/{uid}", listOf(navArgument("uid") { type = NavType.IntType })) { e ->
+            QuizScreen(c, e.arguments!!.getInt("uid"), onBack = { nav.popBackStack() })
+        }
+        composable("checklist/{uid}", listOf(navArgument("uid") { type = NavType.IntType })) { e ->
+            ChecklistScreen(c, e.arguments!!.getInt("uid"), onBack = { nav.popBackStack() })
         }
         composable("cardmarket") { CardMarketScreen(c, onBack = { nav.popBackStack() }, onCard = { nav.navigate("card/$it") }) }
         composable("settings") { SettingsScreen(c, onBack = { nav.popBackStack() }) }
