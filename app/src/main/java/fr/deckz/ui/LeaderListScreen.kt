@@ -93,7 +93,16 @@ fun LeaderListScreen(c: AppContainer, onLeader: (Int) -> Unit, onSettings: () ->
         containerColor = Night,
         topBar = {
             TopAppBar(
-                title = { Text("DeckZ", color = Orange, style = MaterialTheme.typography.headlineMedium) },
+                title = {
+                    val ctx = androidx.compose.ui.platform.LocalContext.current
+                    val version = remember {
+                        runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "?"
+                    }
+                    Column {
+                        Text("DeckZ", color = Orange, style = MaterialTheme.typography.headlineMedium)
+                        Text("version $version", color = Muted, style = MaterialTheme.typography.labelSmall)
+                    }
+                },
                 actions = {
                     if (sync.running) CircularProgressIndicator(Modifier.size(22.dp).padding(2.dp), color = Gold, strokeWidth = 2.dp)
                     else IconButton(onClick = { c.scope.launch { c.repository.refresh() } }) { Icon(Icons.Default.Refresh, "Rafraîchir") }
