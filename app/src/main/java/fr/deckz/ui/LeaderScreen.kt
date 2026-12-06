@@ -263,7 +263,7 @@ private fun LeaderHeader(card: Card, stats: LeaderStats?) {
             StatBox(stats?.wins?.toString() ?: "0", "Victoires", Modifier.weight(1f), color = Gold)
         }
         stats?.let {
-            Text("Rang #${it.rank} · ${"%.1f".format(it.share * 100)} % de la méta", color = Muted,
+            Text("${"%.1f".format(it.share * 100)} % de la méta", color = Muted,
                 style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 6.dp))
         }
         card.awakenCondition?.let { cond ->

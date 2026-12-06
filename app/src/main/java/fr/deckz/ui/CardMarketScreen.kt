@@ -389,10 +389,8 @@ private fun CardRow(
         }
         // Exemplaires possédés.
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                if (wished) "♥ souhait" else "♡ souhait", color = if (wished) LossRed else Muted,
-                style = MaterialTheme.typography.labelSmall, modifier = Modifier.clickable(onClick = onWish).padding(2.dp),
-            )
+            WishButton(wished, onWish)
+            Spacer(Modifier.height(4.dp))
             Text(if (qty > 0) "J'en ai" else "Je ne l'ai pas", color = if (qty > 0) Gold else Muted, style = MaterialTheme.typography.labelSmall)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 QtyButton("−", enabled = qty > 0) { onQty(qty - 1) }
@@ -400,6 +398,22 @@ private fun CardRow(
                 QtyButton("+", enabled = true) { onQty(qty + 1) }
             }
         }
+    }
+}
+
+/** Gros bouton « souhait » : contour rouge vide, ou rempli en rouge quand la carte est dans mes souhaits. */
+@Composable
+private fun WishButton(wished: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier.clip(RoundedCornerShape(50)).background(if (wished) LossRed else LossRed.copy(alpha = 0.12f))
+            .border(1.5.dp, LossRed, RoundedCornerShape(50))
+            .clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(if (wished) "♥" else "♡", color = if (wished) Night else LossRed, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.width(6.dp))
+        Text(if (wished) "Souhaitée" else "Souhait", color = if (wished) Night else LossRed,
+            style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
     }
 }
 
