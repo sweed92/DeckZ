@@ -134,13 +134,16 @@ object MatchupEngine {
         book.curated(me, opp)?.avantage?.let { s += it * 1.5; sourced = true; reasons += "Verdict tiré de l'analyse DeckZ de cet affrontement (méta ${book.meta})." }
             ?: book.curatedReverse(me, opp)?.avantage?.let { s -= it * 1.5; sourced = true; reasons += "Verdict tiré de l'analyse DeckZ écrite du point de vue de ton adversaire." }
 
+        // Une analyse DeckZ écrite pour cet affrontement fait foi : les avis communautaires
+        // restent affichés mais ne changent plus le verdict.
+        val written = sourced
         for (g in guides) {
             val good = g.good.split(',').filter { it.isNotBlank() }
             val bad = g.bad.split(',').filter { it.isNotBlank() }
-            if (g.leaderNumber == me && opp in good) { s += 1; sourced = true; reasons += "La communauté le classe en bon matchup pour toi." }
-            if (g.leaderNumber == me && opp in bad) { s -= 1; sourced = true; reasons += "La communauté le classe en mauvais matchup pour toi." }
-            if (g.leaderNumber == opp && me in good && me != opp) { s -= 1; sourced = true; reasons += "Les joueurs de ce leader te considèrent comme une cible facile." }
-            if (g.leaderNumber == opp && me in bad && me != opp) { s += 1; sourced = true; reasons += "Les joueurs de ce leader te considèrent comme un matchup difficile pour eux." }
+            if (g.leaderNumber == me && opp in good) { if (!written) s += 1; sourced = true; reasons += "La communauté le classe en bon matchup pour toi." }
+            if (g.leaderNumber == me && opp in bad) { if (!written) s -= 1; sourced = true; reasons += "La communauté le classe en mauvais matchup pour toi." }
+            if (g.leaderNumber == opp && me in good && me != opp) { if (!written) s -= 1; sourced = true; reasons += "Les joueurs de ce leader te considèrent comme une cible facile." }
+            if (g.leaderNumber == opp && me in bad && me != opp) { if (!written) s += 1; sourced = true; reasons += "Les joueurs de ce leader te considèrent comme un matchup difficile pour eux." }
         }
 
         // Petites tendances déduites des cartes (poids faible, pour départager).
