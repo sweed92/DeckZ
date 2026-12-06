@@ -1550,16 +1550,16 @@
           "Ton SCR −25000 met Gogeta: GT à 15000, et le KO du leader éveillé l'achève."
         ],
         "early": [
-          "Pan: GT (FB09-112) et Bulla: GT (FB09-114) lui donnent Ki et énergie : vise-les en priorité.",
-          "Son Goku: GT (FB09-100) KO toutes tes cartes de faible coût d'un coup : ne pose pas trois petites cartes en même temps."
+          "Vise en priorité Pan: GT (FB09-112) et Bulla: GT (FB09-114) : ils lui donnent Ki et énergie.",
+          "Ne pose pas trois petites cartes en même temps : Son Goku: GT (FB09-100) les KO toutes d'un coup."
         ],
         "mid": [
           "Attaque son Vegeta: GT (FB09-117) pendant TON tour : ses bonus de Ki (+5000 par Ki) ne comptent que pendant le sien.",
           "Fusionne dès le tour 3-4 : il garde ses vies hautes et défend jusqu'au tour 5."
         ],
         "end": [
-          "Garde ton SCR pour son tour 5 : Gogeta: GT 40000 tombe à 15000 puis est KO.",
-          "Sa version SCR peut lui donner un tour supplémentaire : garde une deuxième Gogeta pour répondre."
+          "Garde ton SCR pour son tour 5 : il met Gogeta: GT 40000 à 15000, puis ton leader éveillé le KO.",
+          "Garde une deuxième Gogeta en main : sa version SCR peut lui donner un tour supplémentaire."
         ],
         "mulligan": "Garde FB09-011 et une Gogeta coût 5 : la pression avant le tour 5 décide la partie."
       }
@@ -1575,15 +1575,15 @@
         ],
         "early": [
           "Tours 1-2 : mets la pression pour qu'il défende avec ses cartes au lieu de préparer son combo.",
-          "Special Beam Cannon (FB09-072) lui donne pioche et Ki pour 1 énergie : il accumule vite."
+          "Attaque vite : Special Beam Cannon (FB09-072) lui donne pioche et Ki pour 1 énergie, il accumule vite."
         ],
         "mid": [
-          "Piccolo: SH (FB09-067) devient un Blocker à 30000 pendant son tour avec 3 Ki, et Golden Frieza: BR (FB06-051) est un Blocker à 30000 : ton SCR puis le KO du leader éveillé les font tomber.",
-          "Fusionne tes moitiés dans le même tour : Gamma 2 n'aura rien à KO."
+          "Pose ton SCR puis utilise le KO du leader éveillé contre ses Blockers à 30000 : Piccolo: SH (FB09-067, avec 3 Ki) et Golden Frieza: BR (FB06-051).",
+          "Fusionne tes moitiés dans le même tour : Gamma 2: SH n'aura rien à KO."
         ],
         "end": [
-          "Son Gohan: SH 50000 (FB09-060) a Double Strike : ton SCR le met à 25000, bats-le ensuite en combat.",
-          "Si son leader a beaucoup de Ki, attends-toi à une attaque énorme avec Special Beam Cannon (+10000 par Ki)."
+          "Pose ton SCR contre Son Gohan: SH 50000 (FB09-060, Double Strike) : il tombe à 25000, puis bats-le en combat.",
+          "Garde des combos si son leader a beaucoup de Ki : Special Beam Cannon donne +10000 par Ki à son attaque finale."
         ],
         "mulligan": "Garde FB09-011, Cheelai (FB09-012) et une Gogeta : la pression tôt est ton meilleur plan."
       }
@@ -1598,15 +1598,15 @@
           "Garde 2 vies de marge contre Cell 40000 (FB10-123, Double Strike)."
         ],
         "early": [
-          "Android 17/Android 18 (FB10-102) sert de combo même en repos et pioche : attaque-le dès que possible.",
-          "Il s'éveille à 5 vies, comme toi : ne te presse pas de frapper son leader."
+          "Attaque Android 17/Android 18 (FB10-102) dès que possible : il sert de combo même en repos et le fait piocher.",
+          "Ne te presse pas de frapper son leader : il s'éveille à 5 vies, comme toi."
         ],
         "mid": [
-          "Contre Cell 35000 (impossible à KO), attaque son leader ou bats-le en combat avec une Gogeta plus forte.",
-          "Cell's Kamehameha (FB10-118) peut retirer ta Gogeta : garde une deuxième fusion en main."
+          "Attaque son leader plutôt que Cell 35000 (impossible à KO), ou bats Cell en combat avec une Gogeta plus forte.",
+          "Garde une deuxième fusion en main : Cell's Kamehameha (FB10-118) peut retirer ta Gogeta."
         ],
         "end": [
-          "S'il joue Meta-Rilldo (FB04-123), c'est un Blocker à 30000 : il résiste à −5000, pas au SCR.",
+          "Garde ton SCR pour Meta-Rilldo (FB04-123), s'il le joue : ce Blocker à 30000 résiste à −5000, pas à −25000.",
           "Vise 1 vie et terrain vide pour la victoire du SCR : c'est souvent plus réaliste que de battre Cell 40000."
         ],
         "mulligan": "Garde FB09-011 et ta Gogeta SCR : tu dois nettoyer ses Androïdes tôt."
@@ -1622,16 +1622,16 @@
           "Garde un maximum de combos pour son tour 5."
         ],
         "early": [
-          "Il attaque sans utiliser ses combos : tu devras défendre tôt. Prends quelques dégâts sur ton leader plutôt que de perdre tes moitiés.",
-          "Zangya (FP-089) au tour 2 est sa pioche : retire-la si tu peux."
+          "Défends tôt en prenant quelques dégâts sur ton leader plutôt qu'en perdant tes moitiés : il attaque sans utiliser ses combos.",
+          "Retire Zangya (FP-089) si tu peux : c'est sa pioche du tour 2."
         ],
         "mid": [
-          "Fusionne même tard : une Gogeta 35000-40000 bloque bien ses attaques.",
-          "Gogeta 25000 (FB09-006) −5000 + KO du leader éveillé : retire ses Slug et ses petites cartes avant son tour 5."
+          "Fusionne même tard : une Gogeta à 35000-40000 bloque bien ses attaques.",
+          "Joue Gogeta 25000 (FB09-006) puis le KO du leader éveillé : retire ses Slug et ses petites cartes avant son tour 5."
         ],
         "end": [
           "Avant son tour 5, garde au moins 4-5 combos en main.",
-          "Ton SCR −25000 sur son tour suivant vide son terrain : il n'aura plus de ressources après sa grosse séquence."
+          "Pose ton SCR au tour qui suit sa grosse séquence : −25000 vide son terrain, et il n'a plus de ressources."
         ],
         "mulligan": "Garde des cartes à 10000 de combo et FB09-011 : survivre à son tour 5 est la priorité."
       }
@@ -1744,16 +1744,16 @@
           "Garde 2 vies de marge dès le tour 4 : Trunks: Youth (FB11-017) donne Double Strike à son gros Son Goku."
         ],
         "early": [
-          "Tour 2 : Son Goku: BR/Vegeta: BR (FB09-011) prend une vie en main : tu approches de ton éveil (5 vies) sans subir ses attaques.",
+          "Tour 2 : joue Son Goku: BR/Vegeta: BR (FB09-011) pour prendre une vie en main : tu approches de ton éveil (5 vies) sans subir ses attaques.",
           "Attaque ses bases Evolve coût 1-2 quand elles sont en repos : sans base, pas de Son Goku 30000 (FB11-011)."
         ],
         "mid": [
-          "Son Goku 35000 (FB11-121) retire 20000 à une de tes cartes en arrivant : pose tes moitiés et fusionne dans le même tour pour ne rien lui laisser à cibler.",
-          "Gogeta 35000 (FB09-007) attaque deux fois : vise son leader pour l'obliger à défendre avec ses grosses cartes."
+          "Pose tes moitiés et fusionne dans le même tour : son Son Goku 35000 (FB11-121) retire 20000 à une de tes cartes en arrivant, ne lui laisse rien à cibler.",
+          "Attaque son leader avec Gogeta 35000 (FB09-007), qui attaque deux fois : il doit défendre avec ses grosses cartes."
         ],
         "end": [
-          "Pendant son tour, FP-097 gagne +20000 : retire-le pendant TON tour.",
-          "Victoire alternative : à la fin de ton tour, s'il est à 1 vie sans carte de combat et que ton SCR est en jeu, tu gagnes. Nettoie d'abord, attaque ensuite."
+          "Retire FP-097 pendant TON tour : pendant le sien, il gagne +20000.",
+          "Nettoie son terrain, puis attaque : s'il finit ton tour à 1 vie sans carte de combat, ton SCR en jeu te fait gagner."
         ],
         "mulligan": "Garde FB09-011 et une Gogeta : tu dois fusionner au tour 3-4, en même temps que ses gros Evolve."
       }
@@ -1767,15 +1767,15 @@
         ],
         "early": [
           "Tours 1-2 : mets la pression avec ton leader et FB09-011 : il s'éveille sans prendre de dégâts (2 Ki), inutile de retenir tes coups.",
-          "Gogeta 25000 (FB09-006) met −5000 à tout son terrain : ses petits Trunks: Future tombent avec leur Ki."
+          "Joue Gogeta 25000 (FB09-006) : son −5000 sur tout son terrain fait tomber ses petits Trunks: Future et leur Ki."
         ],
         "mid": [
-          "Tour 4 : Cheelai: BR (FB09-012) pose ta deuxième moitié pour fusionner dans le même tour : plus rien à renvoyer en main.",
-          "Après chaque fusion, le KO du leader éveillé (15000 au total) vise ses cartes chargées en Ki : c'est son carburant."
+          "Tour 4 : joue Cheelai: BR (FB09-012) pour poser ta deuxième moitié et fusionner dans le même tour : plus rien à renvoyer en main.",
+          "Après chaque fusion, vise avec le KO du leader éveillé (15000 au total) ses cartes chargées en Ki : c'est son carburant."
         ],
         "end": [
-          "Il pioche beaucoup : finis vite avec Gogeta 35000 (FB09-007), qui attaque deux fois.",
-          "Trunks: Future coût 5 (FB11-037) gagne beaucoup de puissance avec son Ki : ton SCR −25000 le fait retomber."
+          "Finis vite avec Gogeta 35000 (FB09-007), qui attaque deux fois : il pioche beaucoup en partie longue.",
+          "Garde ton SCR pour Trunks: Future coût 5 (FB11-037) : son −25000 annule la puissance qu'il gagne avec son Ki."
         ],
         "mulligan": "Garde FB09-011, Cheelai (FB09-012) et une Gogeta : poser et fusionner dans le même tour est vital ici."
       }
@@ -1789,15 +1789,15 @@
         ],
         "early": [
           "Tours 1-2 : attaque avec ton leader avant qu'il atteigne 2-3 Ki.",
-          "Chaque attaque de son Équipage lui donne 1 Ki : attaque ses cartes quand elles sont en repos."
+          "Attaque ses cartes de l'Équipage quand elles sont en repos : chacune de leurs attaques lui donne 1 Ki."
         ],
         "mid": [
-          "Gogeta SCR (FB09-121) −25000 fait tomber son Bardock 25000 directement.",
-          "Gogeta 25000 (FB09-006) −5000 puis KO du leader éveillé (15000 au total) : de quoi nettoyer ses petites cartes coût 1-2."
+          "Pose ton SCR (FB09-121) : son −25000 fait tomber son Bardock 25000 directement.",
+          "Joue Gogeta 25000 (FB09-006) puis le KO du leader éveillé (15000 au total) pour nettoyer ses petites cartes coût 1-2."
         ],
         "end": [
-          "Beaucoup de ses cartes ont « When KO'd » : ne les KO que si ça t'ouvre la voie, sinon attaque son leader.",
-          "FP-101 KO une carte coût 5 ou moins quand il attaque à 3 Ki : ton SCR coût 6 y échappe."
+          "Ne KO ses cartes que si ça t'ouvre la voie, sinon attaque son leader : beaucoup ont « When KO'd » et lui rapportent.",
+          "Compte sur ton SCR coût 6 : FP-101 KO une carte coût 5 ou moins quand il attaque à 3 Ki, pas lui."
         ],
         "mulligan": "Garde de quoi attaquer tôt (FB09-011) et deux Gogeta si possible : il en retirera une."
       }
@@ -1811,15 +1811,15 @@
         ],
         "early": [
           "Avant le tour 3, vise ses Goku Black et Zamasu : sans eux, pas d'éveil.",
-          "Ton leader pioche quand il attaque : attaque à chaque tour pour suivre son rythme de pioche."
+          "Attaque à chaque tour avec ton leader, qui pioche en attaquant : tu suis son rythme de pioche."
         ],
         "mid": [
           "Fusionne et attaque dans le même tour : la valeur est prise même si ta Gogeta tombe ensuite.",
-          "Gogeta 25000 (FB09-006) −5000 + KO du leader éveillé (15000 au total) : nettoie ses Goku Black coût 1-3."
+          "Joue Gogeta 25000 (FB09-006) puis le KO du leader éveillé (15000 au total) : nettoie ses Goku Black coût 1-3."
         ],
         "end": [
-          "Gogeta 35000 (FB09-007) attaque deux fois : force-le à défendre avec sa main au lieu de piocher.",
-          "Pour la victoire du SCR, il doit être à 1 vie sans carte de combat : ses Goku Black qui reviennent de l'énergie compliquent ça, vise surtout les dégâts."
+          "Attaque deux fois avec Gogeta 35000 (FB09-007) : il doit défendre avec sa main au lieu de piocher.",
+          "Vise surtout les dégâts : ses Goku Black qui reviennent de l'énergie rendent difficile la victoire du SCR (1 vie, terrain vide)."
         ],
         "mulligan": "Garde FB09-011 et une Gogeta : il faut attaquer dès le tour 2."
       }
@@ -1832,16 +1832,16 @@
           "Il descend vite en vie tout seul : la course aux dégâts est jouable."
         ],
         "early": [
-          "Tour 2 : ses Shallot coût 2 (FB11-086 / FB11-087) mettent une carte en repos. N'expose pas tes moitiés la veille d'une fusion.",
-          "Warrior Who Defeats the Evil Demon (FB09-096) envoie une carte en repos coût 4 ou moins dans ta défausse : tes moitiés qui ont attaqué sont des cibles."
+          "N'expose pas tes moitiés la veille d'une fusion : au tour 2, ses Shallot coût 2 (FB11-086 / FB11-087) mettent une carte en repos.",
+          "N'attaque pas avec une moitié dont tu as besoin : Warrior Who Defeats the Evil Demon (FB09-096) envoie une carte en repos coût 4 ou moins dans ta défausse."
         ],
         "mid": [
           "Pose tes moitiés et fusionne dans le même tour (Cheelai: BR FB09-012) : il n'a pas le temps de les mettre en repos.",
-          "Shallot 25000 (FB11-088) et Giblet 25000 (FB11-084) tombent à 0 sous ton SCR −25000."
+          "Pose ton SCR : son −25000 fait tomber Shallot 25000 (FB11-088) et Giblet 25000 (FB11-084)."
         ],
         "end": [
-          "Shallet 35000 (FB11-122) : SCR −25000 (il reste 10000) puis KO du leader éveillé, et il disparaît.",
-          "Il a souvent des vies dans sa main : compte ses cartes avant ton attaque finale."
+          "Contre Shallet 35000 (FB11-122) : pose ton SCR (il reste 10000), puis KO-le avec ton leader éveillé.",
+          "Compte ses cartes en main avant ton attaque finale : il y garde souvent des vies."
         ],
         "mulligan": "Garde Cheelai (FB09-012) et FB09-011 : fusionner le tour même où tu poses tes moitiés."
       }
@@ -1854,15 +1854,15 @@
           "Son Goku: BR (FB10-012) qui attaque rend ses Extras 2 plus chers ce tour-là : Results of Training (FS08-15) devient hors de prix."
         ],
         "early": [
-          "Tour 2 : Son Gohan: Adolescence (FS11-09) ou Son Goku (FB09-080) met 2 cartes en repos. Fusion Evolve se pose sur des moitiés en mode actif : ne compte pas fusionner sur des moitiés posées la veille.",
+          "Ne fusionne pas sur des moitiés posées la veille : au tour 2, Son Gohan: Adolescence (FS11-09) ou Son Goku (FB09-080) met 2 de tes cartes en repos, et la fusion demande des moitiés en mode actif.",
           "Ne prends pas de dégâts exprès pour t'éveiller, sauf pour gérer son terrain (guide DeckPlanet)."
         ],
         "mid": [
           "Évite Cheelai: BR (FB09-012) ici : elle te fait perdre des attaques (guide DeckPlanet).",
-          "Gogeta 35000 (FB09-007) attaque deux fois : force-le à dépenser les 2 énergies que son leader éveillé lui rend."
+          "Attaque deux fois avec Gogeta 35000 (FB09-007) : il doit dépenser les 2 énergies que son leader éveillé lui rend."
         ],
         "end": [
-          "La Gogeta promo coût 6 te met souvent à l'abri d'un coup fatal au tour suivant : il ne peut engager que peu de cartes.",
+          "Pose la Gogeta promo coût 6 : elle te met souvent à l'abri d'un coup fatal au tour suivant, car il ne peut engager que peu de cartes.",
           "Ne descends jamais à 2 vies avant ton tour de victoire, et tiens jusqu'au tour 6 : il manque alors de cartes pour finir."
         ],
         "mulligan": "Garde FB10-012 si tu l'as, plus FB09-011 et une Gogeta coût 5 : ses défenses Extras sont la clé du match."
@@ -1877,15 +1877,15 @@
         ],
         "early": [
           "Tours 1-2 : attaque avant qu'il atteigne 3 Ki : son terrain Wicked Soul lui en donne 1 par tour.",
-          "ST01-056 empêche une carte coût 4 ou moins d'attaquer au tour suivant : tes moitiés y sont sensibles, pas tes Gogeta."
+          "Attaque avec tes Gogeta plutôt qu'avec tes moitiés : ST01-056 empêche une carte coût 4 ou moins d'attaquer au tour suivant."
         ],
         "mid": [
-          "Ses cartes sont petites : une Gogeta à 35000-40000 le gêne beaucoup.",
-          "Vegeta ST01-063 ne peut pas être retiré par tes effets : bats-le en combat ou ignore-le."
+          "Pose une Gogeta à 35000-40000 : ses cartes sont petites, elle le gêne beaucoup.",
+          "Bats Vegeta ST01-063 en combat ou ignore-le : tes effets ne peuvent pas le retirer."
         ],
         "end": [
-          "Fais-lui dépenser son Ki (en attaquant pour qu'il défende) avant de poser ton SCR : Legendary Warrior est sa meilleure réponse.",
-          "Vegeta ST01-071 gagne +10000 par Ki retiré : à 3 Ki ou plus, garde de quoi défendre ce coup final."
+          "Fais-lui dépenser son Ki (attaque pour qu'il défende) avant de poser ton SCR : Legendary Warrior (FS12-17) est sa meilleure réponse.",
+          "Garde de quoi défendre à partir de 3 Ki : Vegeta ST01-071 gagne +10000 par Ki retiré pour son coup final."
         ],
         "mulligan": "Garde FB09-011 et ta Gogeta SCR si tu l'as : c'est ta meilleure carte ici."
       }
@@ -1899,15 +1899,15 @@
         ],
         "early": [
           "Tant qu'il est à 5 vies ou plus, attaque ses cartes plutôt que son leader : chaque dégât le rapproche de l'éveil.",
-          "Fusionne tes moitiés le tour où tu les poses : Vegito FB05-040 ne peut pas renvoyer une Gogeta."
+          "Fusionne tes moitiés le tour où tu les poses : Vegito (FB05-040) peut renvoyer une moitié, pas une Gogeta."
         ],
         "mid": [
-          "Vegito 40000 (ST01-070) : ton SCR −25000 le met à 15000, puis le KO du leader éveillé l'élimine.",
+          "Pose ton SCR contre Vegito 40000 (ST01-070) : il tombe à 15000, puis ton leader éveillé le KO.",
           "Compte sa défausse : à 20 cartes, son leader passe à 40000 pendant son tour."
         ],
         "end": [
           "Garde 2 vies de marge : I Call This Version… Super Vegito! (ST01-026) donne Double Strike à ses Vegito à 40000.",
-          "En partie longue, son deck s'épuise : si tu tiens, il peut perdre faute de cartes."
+          "Tiens en partie longue si tu peux : son deck s'épuise, il peut perdre faute de cartes."
         ],
         "mulligan": "Garde FB09-011, Cheelai (FB09-012) et ta Gogeta SCR : elle seule gère ses Vegito 40000."
       }
@@ -1921,15 +1921,15 @@
         ],
         "early": [
           "Tours 1-2 : attaque son leader : il lui faut 6 vies ou moins et 7 cartes « Universe » en défausse pour s'éveiller.",
-          "Vise ses Vegeta coût 2 (FB09-044) qui prennent des vies et cherchent."
+          "Vise ses Vegeta coût 2 (FB09-044) : ils prennent des vies et cherchent."
         ],
         "mid": [
           "Fusionne tôt (tour 3) : chaque tour gagné avant son éveil compte.",
-          "Divine Domain (+15000 pour 0 énergie) épuise tes combos : attaque avec plusieurs cartes moyennes plutôt qu'une seule énorme."
+          "Attaque avec plusieurs cartes moyennes plutôt qu'une énorme : Divine Domain (+15000 pour 0 énergie) épuise tes combos."
         ],
         "end": [
           "Garde 2 vies de marge contre Kefla (FB08-034, Double Strike).",
-          "Son Goku 40000 peut détourner une attaque en recyclant sa défausse : attaque d'abord avec une carte secondaire."
+          "Attaque d'abord avec une carte secondaire : Son Goku 40000 (FB09-037) peut détourner une attaque en recyclant sa défausse."
         ],
         "mulligan": "Garde de quoi frapper tôt : FB09-011 et une Gogeta coût 5."
       }
@@ -1943,15 +1943,15 @@
         ],
         "early": [
           "Tours 1-2 : attaque ses Krillin (FB10-005 / FB10-006) et Upa : chaque carte porte 1 Ki.",
-          "Everyone on Earth (FB10-014) pioche et génère du Ki chaque tour : la pression tôt l'empêche d'en profiter."
+          "Mets la pression tôt : Everyone on Earth (FB10-014) le fait piocher et générer du Ki chaque tour."
         ],
         "mid": [
-          "Gogeta 25000 (FB09-006) −5000 puis KO du leader éveillé (15000 au total) : nettoie deux Terriens d'un coup.",
+          "Joue Gogeta 25000 (FB09-006) puis le KO du leader éveillé (15000 au total) : deux Terriens tombent d'un coup.",
           "Compte son Ki à chaque tour : à 5-6, accélère pour finir avant 7."
         ],
         "end": [
           "Garde au moins 4 vies quand il approche les 7 Ki.",
-          "Il a peu de grosses cartes : 1 vie et terrain vide, c'est la victoire du SCR."
+          "Vise 1 vie et terrain vide pour la victoire du SCR : il a peu de grosses cartes."
         ],
         "mulligan": "Garde FB09-011 et Gogeta 25000 (FB09-006) : nettoyer ses Terriens tôt coupe son Ki."
       }
@@ -1964,16 +1964,16 @@
           "Il prend ses propres vies : la course aux dégâts est possible."
         ],
         "early": [
-          "Hyperbolic Time Chamber (SB02-016) réduit le coût de ses Evolve : mets la pression avant qu'il en profite.",
-          "Videl (FB08-019) et Trunks: Future (SB02-010) prennent des vies : il s'éveille vite à 4 vies."
+          "Mets la pression tôt : Hyperbolic Time Chamber (SB02-016) réduit le coût de ses Evolve.",
+          "Attends-toi à un éveil rapide (4 vies) : Videl (FB08-019) et Trunks: Future (SB02-010) prennent ses propres vies."
         ],
         "mid": [
-          "La Chambre ne sauve qu'une carte par tour : enchaîne ton −25000 du SCR et le KO du leader éveillé.",
-          "Son Goku 30000 (FB11-011) tombe à 5000 sous le SCR : le KO du leader le finit."
+          "Enchaîne ton SCR (−25000) et le KO du leader éveillé : la Chambre ne sauve qu'une carte par tour.",
+          "Pose ton SCR contre Son Goku 30000 (FB11-011) : il tombe à 5000, puis ton leader éveillé le KO."
         ],
         "end": [
-          "Vegeta (FB11-022) a Critical : tes vies touchées partent en défausse, garde de la marge.",
-          "Gogeta 35000 (FB09-007) qui attaque deux fois le force à dépenser ses vies en main pour défendre."
+          "Garde de la marge en vies : Vegeta (FB11-022) a Critical, tes vies touchées partent en défausse.",
+          "Attaque deux fois avec Gogeta 35000 (FB09-007) : il doit dépenser ses vies en main pour défendre."
         ],
         "mulligan": "Garde FB09-011, Cheelai (FB09-012) et une Gogeta."
       }
@@ -1986,16 +1986,16 @@
           "S'il vide sa main pour attaquer, contre-attaque fort au tour suivant."
         ],
         "early": [
-          "Fasha (FS05-04) et Bardock coût 1 (FB11-110) piochent : la pression tôt lui coûte ces cartes.",
-          "Il prend des dégâts pour s'éveiller vers le tour 3 : ne l'aide pas en frappant son leader sans raison."
+          "Mets la pression tôt : Fasha (FS05-04) et Bardock coût 1 (FB11-110) le font piocher.",
+          "Ne frappe pas son leader sans raison : il prend des dégâts exprès pour s'éveiller vers le tour 3."
         ],
         "mid": [
-          "Bardock 20000 (FB03-121) tombe sous ton −5000 + KO du leader éveillé (15000 au total).",
-          "New Legend (FB03-135) sort un Bardock coût 5 tôt : garde ta Gogeta 25000 (FB09-006) pour lui répondre."
+          "Joue Gogeta 25000 (FB09-006) puis le KO du leader éveillé : Bardock 20000 (FB03-121) tombe.",
+          "Garde ta Gogeta 25000 (FB09-006) pour le Bardock coût 5 que New Legend (FB03-135) sort tôt."
         ],
         "end": [
-          "Bardock 35000 (FS05-11) tombe à 10000 sous le SCR, puis le KO du leader l'achève.",
-          "Bardock Critical (FB05-106) envoie tes vies en défausse : défends ce coup-là en priorité."
+          "Pose ton SCR contre Bardock 35000 (FS05-11) : il tombe à 10000, puis ton leader éveillé le KO.",
+          "Défends en priorité Bardock Critical (FB05-106) : tes vies touchées partent en défausse."
         ],
         "mulligan": "Garde des cartes à 10000 de combo pour défendre ses premières attaques, plus FB09-011."
       }
@@ -2008,15 +2008,15 @@
           "Son Goku 45000 Critical (FS12-07) est sa menace de fin de partie."
         ],
         "early": [
-          "Krillin (FS12-03) et Son Gohan: Youth (FS12-09) lui donnent 1 Ki en attaquant : vise-les.",
-          "Ses défenses viennent du Ki : attaque souvent pour qu'il le dépense."
+          "Vise Krillin (FS12-03) et Son Gohan: Youth (FS12-09) : ils lui donnent 1 Ki en attaquant.",
+          "Attaque souvent : ses défenses viennent du Ki, il doit le dépenser."
         ],
         "mid": [
-          "Kaio-ken x20 (FS12-18) donne +5000 par Ki : compte son Ki avant chaque attaque importante.",
-          "Gogeta 35000 (FB09-007) attaque deux fois : chaque attaque lui coûte du Ki ou des cartes."
+          "Compte son Ki avant chaque attaque importante : Kaio-ken x20 (FS12-18) donne +5000 par Ki.",
+          "Attaque deux fois avec Gogeta 35000 (FB09-007) : chaque attaque lui coûte du Ki ou des cartes."
         ],
         "end": [
-          "Son Goku 45000 tombe à 20000 sous ton SCR : il survit au KO du leader (15000), bats-le en combat.",
+          "Contre Son Goku 45000 (FS12-07) : pose ton SCR (il tombe à 20000), puis bats-le en combat, car le KO du leader ne suffit pas.",
           "Garde 2 vies de marge à partir de 4 Ki : Son Gohan: Youth peut donner Double Strike à son Son Goku."
         ],
         "mulligan": "Garde FB09-011 et deux Gogeta si possible : Legendary Warrior en retirera une."
@@ -2030,16 +2030,16 @@
           "Ses Babidi et Majin Buu ont Barrier : tes balayages et le KO du leader ne les touchent pas, bats-les en combat."
         ],
         "early": [
-          "Vegeta (FS11-13) met une carte en repos, et Son Goku (FB02-119) l'empêche de se relever. Fusion Evolve se pose sur des moitiés en mode actif : garde tes moitiés en actif.",
-          "Attaque d'abord avec FB10-012 pour renchérir ses Extras, puis avec tes autres cartes."
+          "Garde tes moitiés en mode actif : Vegeta (FS11-13) met une carte en repos et Son Goku (FB02-119) l'empêche de se relever, or la fusion demande des moitiés actives.",
+          "Attaque d'abord avec Son Goku: BR (FB10-012) pour renchérir ses Extras, puis avec tes autres cartes."
         ],
         "mid": [
-          "Blue Power Awakening (FB02-136) KO une carte en repos coût 6 ou plus : après avoir attaqué, ton SCR est une cible.",
+          "N'attaque avec ton SCR que si c'est décisif : une fois en repos, Blue Power Awakening (FB02-136) peut le KO (coût 6 ou plus).",
           "Fais plusieurs attaques moyennes plutôt qu'une énorme : il a beaucoup de défenses ponctuelles (+20000, +25000)."
         ],
         "end": [
-          "Son leader éveillé relève 2 énergies en fin de tour : attends-toi à défendre souvent.",
-          "Contrôle lent : prends ton temps, la partie longue ne lui est pas forcément favorable si tu gardes de la main."
+          "Garde des combos pour défendre souvent : son leader éveillé relève 2 énergies à la fin de son tour.",
+          "Prends ton temps : c'est un contrôle lent, et la partie longue ne lui est pas forcément favorable si tu gardes de la main."
         ],
         "mulligan": "Garde FB10-012 en priorité, plus FB09-011 : renchérir ses Extras change tout."
       }
@@ -2052,16 +2052,16 @@
           "Il s'éveille tard (3 vies) : presse-le avant qu'il pose Broly 40000."
         ],
         "early": [
-          "Broly coût 2 (ST01-049) prend une vie et met une carte en repos : n'attaque pas avec une moitié dont tu as besoin pour fusionner.",
-          "Ton leader peut attaquer librement au début : il veut garder ses vies hautes."
+          "N'attaque pas avec une moitié dont tu as besoin pour fusionner : Broly coût 2 (ST01-049) met une carte en repos.",
+          "Attaque librement avec ton leader au début : il veut garder ses vies hautes."
         ],
         "mid": [
           "Pose tes moitiés et fusionne dans le même tour (Cheelai: BR FB09-012) : ses mises en repos arrivent trop tard.",
-          "Broly 30000 (ST01-051) tombe à 5000 sous le SCR, puis est KO par ton leader éveillé."
+          "Pose ton SCR contre Broly 30000 (ST01-051) : il tombe à 5000, puis ton leader éveillé le KO."
         ],
         "end": [
-          "Broly 40000 : SCR −25000 (il reste 15000) puis KO du leader éveillé. Attention, Paragus (FB08-084) le protège de tes effets pendant un tour.",
-          "Une fois éveillé (25000), chaque attaque te coûte une carte en repos : prévois assez de cartes."
+          "Contre Broly 40000 (FB08-122) : pose ton SCR (il reste 15000), puis KO-le avec ton leader éveillé, sauf si Paragus (FB08-084) le protège ce tour-là.",
+          "Prévois assez de cartes pour attaquer : une fois éveillé (25000), chaque attaque te coûte une carte en repos."
         ],
         "mulligan": "Garde Cheelai (FB09-012) et FB09-011 : fusionner le tour où tu poses est la clé."
       }
@@ -2074,16 +2074,16 @@
           "Il descend vite en vie : la course aux dégâts est jouable."
         ],
         "early": [
-          "Janemba coût 2 (FB09-077) prend une vie et pioche : il s'éveille vite à 4 vies.",
+          "Attends-toi à un éveil rapide (4 vies) : Janemba coût 2 (FB09-077) prend une de ses vies et pioche.",
           "Attaque ses Saike Demon et petits Janemba pour le priver de pioche."
         ],
         "mid": [
-          "Janemba Critical (FB06-078) gagne +15000 avec 5 énergies actives : attaque quand il a dépensé son énergie.",
-          "Gogeta 25000 (FB09-006) −5000 + KO du leader éveillé (15000 au total) nettoie ses Janemba coût 2-3."
+          "Attaque quand il a dépensé son énergie : Janemba Critical (FB06-078) gagne +15000 avec 5 énergies actives.",
+          "Joue Gogeta 25000 (FB09-006) puis le KO du leader éveillé (15000 au total) : ses Janemba coût 2-3 tombent."
         ],
         "end": [
-          "Certaines listes jouent Gogeta 40000 (FB09-122) en Evolve : ton SCR −25000 + KO du leader le gère.",
-          "Son leader éveillé relève 2 énergies par attaque : garde des combos pour son tour."
+          "Garde ton SCR pour Gogeta 40000 (FB09-122), si sa liste en joue : −25000 puis le KO du leader le gèrent.",
+          "Garde des combos pour son tour : son leader éveillé relève 2 énergies par attaque."
         ],
         "mulligan": "Garde FB09-011 et Cheelai (FB09-012)."
       }
@@ -2096,16 +2096,16 @@
           "Majin Buu: Kid 30000 (SB01-039) ne peut pas être KO par tes effets : bats-le en combat."
         ],
         "early": [
-          "Evil Itself (SB01-044) KO 2 cartes en repos coût 4 ou moins : tes moitiés qui ont attaqué sont exposées.",
+          "N'attaque pas avec tes moitiés : Evil Itself (SB01-044) KO 2 cartes en repos coût 4 ou moins.",
           "Garde moins de 6 cartes en main face à Majin Buu: Evil (FB04-093), sinon tu en défausses."
         ],
         "mid": [
           "Fusionne avec des moitiés restées en actif : une moitié qui attaque puis reste en repos se fait geler.",
-          "Majin Buu: Pure Evil (SB01-040) met une carte en repos : il prépare ses gels."
+          "Garde tes cartes importantes en actif : Majin Buu: Pure Evil (SB01-040) met une carte en repos pour préparer ses gels."
         ],
         "end": [
-          "Majin Buu: Kid 35000 (FB04-094) a Double Strike : garde 2 vies de marge.",
-          "Gogeta 35000 (FB09-007) se relève quand elle attaque : elle échappe à ses gels de cartes en repos."
+          "Garde 2 vies de marge : Majin Buu: Kid 35000 (FB04-094) a Double Strike.",
+          "Attaque avec Gogeta 35000 (FB09-007) : elle se relève quand elle attaque et échappe à ses gels."
         ],
         "mulligan": "Garde Cheelai (FB09-012) et FB09-011 : fusionne sans attaquer avec tes moitiés."
       }
@@ -2118,16 +2118,16 @@
           "Défends quand il a peu de cartes en main : ses attaques boostées viennent de sa main."
         ],
         "early": [
-          "Son Goten coût 1 (ST01-006) cherche ses Kamehameha : attaque tôt pour lui faire utiliser ses cartes en défense.",
-          "Son terrain Fate Transcending Generations charge du Ki : garde un œil sur son leader."
+          "Attaque tôt pour qu'il utilise ses Kamehameha en défense : Son Goten coût 1 (ST01-006) va les chercher.",
+          "Surveille le Ki de son leader : son terrain Fate Transcending Generations en charge chaque tour."
         ],
         "mid": [
-          "Ses cartes coût 2-3 tombent sous ton −5000 + KO du leader éveillé (15000 au total).",
-          "Son Gohan: Adolescence (ST01-011) se relève quand il utilise un Kamehameha : attaque-le pendant ton tour."
+          "Joue Gogeta 25000 (FB09-006) puis le KO du leader éveillé : ses cartes coût 2-3 tombent.",
+          "Attaque Son Gohan: Adolescence (ST01-011) pendant ton tour : il se relève quand il utilise un Kamehameha."
         ],
         "end": [
-          "Family Kamehameha (ST01-015) retire 5 Ki ou plus pour une attaque énorme : garde des combos.",
-          "Une fois ta Gogeta SCR posée, il a peu de moyens de la retirer : 1 vie et terrain vide = victoire."
+          "Garde des combos : Family Kamehameha (ST01-015) retire 5 Ki ou plus pour une attaque énorme.",
+          "Pose ton SCR et vise 1 vie, terrain vide : il a peu de moyens de retirer ta Gogeta."
         ],
         "mulligan": "Garde FB10-012 si tu l'as, plus FB09-011 et une Gogeta."
       }
@@ -2140,15 +2140,15 @@
           "Ne descends jamais à 2 vies face à Vegito (FB10-121) : chaque dégât te ferait défausser 15 cartes de ton deck."
         ],
         "early": [
-          "Tours 1-2 : il glisse Vegeta et Potara sous sa base. Attaque cette base avant qu'il fasse Evolve dessus.",
+          "Attaque sa base avant qu'il fasse Evolve dessus : aux tours 1-2, il glisse Vegeta et Potara dessous.",
           "Prends les petits dégâts tôt et garde tes combos pour ses grosses attaques."
         ],
         "mid": [
-          "Vegito 35000 (FB10-040) : ton SCR −25000 le met à 10000, puis le KO du leader éveillé l'achève.",
-          "Final Kamehameha (FB10-045) peut retirer ta Gogeta : garde une deuxième fusion en main."
+          "Pose ton SCR contre Vegito 35000 (FB10-040) : il tombe à 10000, puis ton leader éveillé le KO.",
+          "Garde une deuxième fusion en main : Final Kamehameha (FB10-045) peut retirer ta Gogeta."
         ],
         "end": [
-          "Vegito 40000 (FB10-121) coûte seulement 2 énergies grâce à Potara : garde ton SCR pour y répondre.",
+          "Garde ton SCR pour Vegito 40000 (FB10-121) : grâce à Potara, il ne lui coûte que 2 énergies.",
           "Reste à 3 vies ou plus jusqu'à ton tour de victoire."
         ],
         "mulligan": "Garde FB09-011 et ta Gogeta SCR : elle seule gère ses Vegito."
@@ -2162,16 +2162,16 @@
           "Son Goku 30000 (FB04-011) gagne +10000 pendant son tour : attaque-le pendant le tien."
         ],
         "early": [
-          "Vegeta coût 2 Critical (FS01-14) met la pression : défends ce coup-là, il envoie tes vies en défausse.",
-          "Shin (FB04-007) cherche : la pression tôt l'empêche de préparer Beerus."
+          "Défends le coup de Vegeta coût 2 Critical (FS01-14) : il envoie tes vies en défausse.",
+          "Mets la pression tôt pour l'empêcher de préparer Beerus : Shin (FB04-007) le fait chercher."
         ],
         "mid": [
-          "Son Goku 30000 tombe à 5000 sous ton SCR pendant ton tour, puis le KO du leader éveillé le finit.",
-          "Frieza (FB04-018) ne peut pas être retiré pendant un tour : ignore-le ce tour-là."
+          "Pose ton SCR pendant ton tour contre Son Goku 30000 (FB04-011) : il tombe à 5000, puis ton leader éveillé le KO.",
+          "Ignore Frieza (FB04-018) le tour où il ne peut pas être retiré."
         ],
         "end": [
-          "Son leader éveillé (à 3 vies) copie la puissance de sa plus grosse carte : nettoie son terrain avant ton attaque finale.",
-          "1 vie et terrain vide = victoire du SCR."
+          "Nettoie son terrain avant ton attaque finale : son leader éveillé (à 3 vies) copie la puissance de sa plus grosse carte.",
+          "Vise 1 vie et terrain vide pour la victoire du SCR."
         ],
         "mulligan": "Garde FB09-011 plutôt que des cartes à 15000 : Beerus punit les petites cartes."
       }
@@ -2184,15 +2184,15 @@
           "Prévois une défense pour son tour 4."
         ],
         "early": [
-          "Son Gohan: Adolescence/Piccolo (FB10-057) KO une carte coût 1 ou moins à chaque attaque : tes cartes coût 1 sont exposées, pas tes moitiés.",
-          "Il s'éveille à 3 Ki ou 3 vies : la pression tôt le force à défendre."
+          "Ne joue pas trop de cartes coût 1 : Son Gohan: Adolescence/Piccolo (FB10-057) en KO une à chaque attaque (tes moitiés coût 2 ne craignent rien).",
+          "Mets la pression tôt pour qu'il défende : il s'éveille à 3 Ki ou 3 vies."
         ],
         "mid": [
-          "Gogeta 25000 (FB09-006) −5000 + KO du leader éveillé (15000 au total) : nettoie ses Son Gohan avant qu'ils prennent du Ki.",
-          "Les decks verts jouent parfois Grueling Training (FB10-071, +15000 en défense) : attaque avec une carte secondaire d'abord."
+          "Joue Gogeta 25000 (FB09-006) puis le KO du leader éveillé : nettoie ses Son Gohan avant qu'ils prennent du Ki.",
+          "Attaque d'abord avec une carte secondaire : les decks verts jouent parfois Grueling Training (FB10-071, +15000 en défense)."
         ],
         "end": [
-          "Son Gohan: Childhood (FP-088) se relève avec +20000 : ton SCR le fait retomber pendant ton tour.",
+          "Pose ton SCR pendant ton tour contre Son Gohan: Childhood (FP-088) : il annule son +20000.",
           "Garde 2 vies de marge pour son Double Strike final."
         ],
         "mulligan": "Garde FB09-011 et une Gogeta coût 5."
@@ -2206,16 +2206,16 @@
           "Il se fragilise tout seul en prenant ses vies : contre-attaque."
         ],
         "early": [
-          "Son Goku coût 2 (FB08-007) cherche 2 cartes « Son » : vise ses petites cartes, ce sont ses ressources pour le +30000.",
-          "Videl et Son Gohan: Adolescence coût 3 prennent des vies : il s'éveille vite à 4 vies."
+          "Vise ses petites cartes « Son » : Son Goku coût 2 (FB08-007) les cherche, et elles servent à son +30000.",
+          "Attends-toi à un éveil rapide (4 vies) : Videl et Son Gohan: Adolescence coût 3 prennent ses propres vies."
         ],
         "mid": [
-          "Moins il a de cartes « Son » sur le terrain, moins son +30000 est possible : ton −5000 + KO du leader (15000 au total) les retire.",
-          "Gogeta 35000 (FB09-007) attaque deux fois : il doit défendre au lieu de préparer ses attaques."
+          "Retire ses cartes « Son » avec ton −5000 et le KO du leader (15000 au total) : moins il en a, moins son +30000 est possible.",
+          "Attaque deux fois avec Gogeta 35000 (FB09-007) : il doit défendre au lieu de préparer ses attaques."
         ],
         "end": [
-          "Son Goten 25000 tombe à 0 sous ton SCR.",
-          "La course aux dégâts t'est souvent favorable : vise 1 vie et terrain vide."
+          "Pose ton SCR : Son Goten 25000 (FB08-121) tombe à 0.",
+          "Fais la course aux dégâts, elle t'est souvent favorable : vise 1 vie et terrain vide."
         ],
         "mulligan": "Garde FB09-011 et une Gogeta, plus une carte à 10000 de combo."
       }
@@ -2228,16 +2228,16 @@
           "Fusion Evolve se pose sur des moitiés en mode actif : ne laisse pas tes moitiés en repos face à ses gels."
         ],
         "early": [
-          "Bio-Broly (FB05-084) relance 2 énergies : il joue beaucoup par tour.",
-          "La pression tôt l'oblige à utiliser ses cartes relevées en défense."
+          "Attends-toi à beaucoup de jeu par tour : Bio-Broly (FB05-084) lui relance 2 énergies.",
+          "Mets la pression tôt pour qu'il utilise ses cartes relevées en défense."
         ],
         "mid": [
-          "Ses cartes relevées défendent : ton SCR −25000 pendant ton tour les vide avant tes attaques.",
+          "Pose ton SCR pendant ton tour avant d'attaquer : ses cartes relevées pour défendre tombent sous −25000.",
           "Fusionne dans le même tour que tes moitiés (Cheelai: BR FB09-012)."
         ],
         "end": [
-          "Golden Frieza tombe sous le SCR + KO du leader éveillé si sa puissance restante est de 15000 ou moins.",
-          "1 vie et terrain vide = victoire du SCR : ses relances rendent ça plus dur, compte bien ses cartes."
+          "Contre Golden Frieza (FS04-03) : pose ton SCR, puis KO-le avec ton leader éveillé s'il lui reste 15000 ou moins.",
+          "Compte bien ses cartes avant de viser 1 vie et terrain vide : ses relances rendent la victoire du SCR plus dure."
         ],
         "mulligan": "Garde Cheelai (FB09-012) et FB09-011."
       }
@@ -2250,15 +2250,15 @@
           "Majin Buu: Kid 35000 (FB04-094) a Double Strike : garde 2 vies de marge."
         ],
         "early": [
-          "Bibidi (FB04-086) cherche et Babidi (FB04-085) pose un Majin : vise-les tôt.",
-          "Ton leader pioche en attaquant : attention à ne pas dépasser 5 cartes en main."
+          "Vise tôt Bibidi (FB04-086) et Babidi (FB04-085) : ils cherchent et posent ses Majin.",
+          "Ne dépasse pas 5 cartes en main : ton leader pioche en attaquant, et Majin Buu: Evil (FB04-093) te ferait défausser."
         ],
         "mid": [
-          "Chaque KO de Majin lui rapporte : préfère des attaques sur le leader aux KO inutiles.",
-          "Le KO du leader éveillé (15000 au total) reste utile sur ses petits Majin qui menacent."
+          "Attaque son leader plutôt que de KO ses Majin sans raison : chaque KO lui rapporte.",
+          "Garde le KO du leader éveillé (15000 au total) pour ses petits Majin qui menacent."
         ],
         "end": [
-          "Majin Buu: Kid 35000 tombe à 10000 sous ton SCR, puis le KO du leader l'achève.",
+          "Pose ton SCR contre Majin Buu: Kid 35000 (FB04-094) : il tombe à 10000, puis ton leader éveillé le KO.",
           "Vise 1 vie et terrain vide pour la victoire du SCR."
         ],
         "mulligan": "Garde FB09-011 et une Gogeta, sans garder trop de cartes inutiles."
@@ -2272,16 +2272,16 @@
           "Garde 2 vies de marge contre Double Strike."
         ],
         "early": [
-          "Nappa (FB04-064) met une vie dans l'énergie : attaque son leader, il est plus bas qu'il n'y paraît.",
-          "Cheelai: BR (FB07-060) pose un Broly: BR coût 4 avec 4 énergies : attaque-le dès qu'il arrive."
+          "Attaque son leader : Nappa (FB04-064) place ses vies dans l'énergie, il est plus bas qu'il n'y paraît.",
+          "Attaque son Broly: BR coût 4 dès qu'il arrive : Cheelai: BR (FB07-060) le pose avec 4 énergies."
         ],
         "mid": [
-          "Broly: BR 45000 (FS03-10) KO une carte en arrivant : garde une deuxième fusion en main.",
-          "Ton SCR met Broly: BR 45000 à 20000 : bats-le ensuite en combat."
+          "Garde une deuxième fusion en main : Broly: BR 45000 (FS03-10) KO une carte en arrivant.",
+          "Pose ton SCR contre Broly: BR 45000 : il tombe à 20000, puis bats-le en combat."
         ],
         "end": [
-          "Broly: BR 55000 tombe à 30000 sous le SCR : ta Gogeta 40000 le bat en combat.",
-          "Son leader éveillé sacrifie un Broly pour poser le suivant : chaque Broly retiré tôt ralentit toute sa chaîne."
+          "Contre Broly: BR 55000 (FB06-120) : pose ton SCR (il tombe à 30000), puis bats-le avec ta Gogeta 40000.",
+          "Retire chaque Broly tôt : son leader éveillé en sacrifie un pour poser le suivant, toute sa chaîne ralentit."
         ],
         "mulligan": "Garde FB09-011 et une Gogeta coût 5 : il faut frapper avant sa rampe."
       }
@@ -2294,15 +2294,15 @@
           "Celui qui commence a l'initiative : en second, défends tôt et vise un tour fort plus tardif."
         ],
         "early": [
-          "Veku: BR est très utile ici : tes cartes ne resteront de toute façon pas longtemps sur le terrain (guide DeckPlanet).",
-          "Sphere of Destruction (FB03-026), si tu la joues, nettoie presque toutes ses menaces du début de partie."
+          "Joue Veku: BR : tes cartes ne resteront de toute façon pas longtemps sur le terrain (guide DeckPlanet).",
+          "Joue Sphere of Destruction (FB03-026) si tu l'as : elle nettoie presque toutes ses menaces du début."
         ],
         "mid": [
           "Fusionne pour nettoyer, pas pour garder une carte : son SCR −25000 videra ton terrain aussi.",
           "Ne reste jamais à 1 vie avec un terrain vide : son SCR gagnerait à la fin de son tour."
         ],
         "end": [
-          "Fin de partie : attaque le plus possible en perdant le moins de cartes de ta main (guide DeckPlanet).",
+          "Attaque le plus possible en perdant le moins de cartes de ta main (guide DeckPlanet).",
           "Garde ton SCR pour répondre au sien."
         ],
         "mulligan": "Garde FB09-011 et deux Gogeta si possible : le miroir se gagne à la valeur."
