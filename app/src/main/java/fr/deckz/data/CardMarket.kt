@@ -132,7 +132,11 @@ class CardMarket(context: Context) {
         fun baseNumber(c: Card) = c.number.substringBefore('_')
 
         /** Vraie version alternative (illustration différente) : rareté marquée ★ (L★, SR★, SPR, SCR★…). */
-        fun isAlternate(c: Card) = c.variantOf != null && c.rarity?.contains('★') == true
+        fun isAlternate(c: Card, marked: Set<String> = emptySet()) =
+            c.variantOf != null && (c.rarity?.contains('★') == true || c.number in ALT_EXTRA || c.number in marked)
+
+        /** Vraies alternatives sans ★ chez DeckPlanet (promos à illustration différente), repérées à la main. */
+        val ALT_EXTRA = setOf<String>()
 
         /** Page de recherche Cardmarket qui liste toutes les versions de la carte. */
         fun searchUrl(base: String) = "https://www.cardmarket.com/fr/DragonBallSuper/Products/Search?searchString=$base"
@@ -142,13 +146,13 @@ class CardMarket(context: Context) {
          * n'ont pas d'étiquette, elles sont dans l'ordre de sortie (normale d'abord). On range les versions de
          * l'appli de la même façon (normale, puis alternatives par ordre d'ajout).
          */
-        fun match(cards: List<Card>, prices: List<CmPrice>): Map<Int, CmPrice> {
+        fun match(cards: List<Card>, prices: List<CmPrice>, marked: Set<String> = emptySet()): Map<Int, CmPrice> {
             val cm = prices.groupBy { it.number }.mapValues { (_, v) -> v.sortedBy { it.id } }
             val out = HashMap<Int, CmPrice>()
             cards.groupBy { baseNumber(it) }.forEach { (base, versions) ->
                 val list = cm[base] ?: return@forEach
                 // Ordre Cardmarket : version normale, puis alternatives (★, vendues en foil), puis rééditions.
-                versions.sortedWith(compareBy({ it.variantOf != null }, { !isAlternate(it) }, { it.uid }))
+                versions.sortedWith(compareBy({ it.variantOf != null }, { !isAlternate(it, marked) }, { it.uid }))
                     .forEachIndexed { i, c -> list.getOrNull(i)?.let { out[c.uid] = it } }
             }
             return out

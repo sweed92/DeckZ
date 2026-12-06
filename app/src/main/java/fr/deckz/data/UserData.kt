@@ -54,6 +54,8 @@ data class UserBackup(
     val art: Map<String, LeaderArt> = emptyMap(),
     /** Ma collection : numéro de la version (ex. FB09-001, FB09-001_PR) -> exemplaires possédés. */
     val collection: Map<String, Int> = emptyMap(),
+    /** Versions sans ★ que j'ai marquées moi-même comme vraies alternatives (autre dessin). */
+    val altCards: Set<String> = emptySet(),
 )
 
 /**
@@ -76,6 +78,9 @@ class UserData(context: Context) {
     private val _collection = MutableStateFlow(read(K_COLLECTION, MapSerializer(String.serializer(), Int.serializer())).orEmpty())
     /** Ma collection : numéro de version -> exemplaires possédés (absent = 0). */
     val collection: StateFlow<Map<String, Int>> = _collection.asStateFlow()
+    private val _altCards = MutableStateFlow(prefs.getStringSet(K_ALT, emptySet())!!.toSet())
+    /** Versions marquées « alternative » à la main (numéro de version, ex. FB09-008_PR). */
+    val altCards: StateFlow<Set<String>> = _altCards.asStateFlow()
 
     /** Notes par affrontement, clé « monLeader|sonLeader ». */
     val notes: StateFlow<Map<String, String>> = _notes.asStateFlow()
@@ -152,11 +157,19 @@ class UserData(context: Context) {
         write(K_COLLECTION, MapSerializer(String.serializer(), Int.serializer()), map)
     }
 
+    fun setAlternate(number: String, alt: Boolean) = saveAlt(if (alt) _altCards.value + number else _altCards.value - number)
+
+    private fun saveAlt(set: Set<String>) {
+        if (set == _altCards.value) return
+        _altCards.value = set
+        prefs.edit().putStringSet(K_ALT, set).apply()
+    }
+
     // --- sauvegarde ---
     fun exportJson(): String = json.encodeToString(
         UserBackup.serializer(),
         UserBackup(notes = _notes.value, games = _games.value, decks = _decks.value, favorites = _favorites.value, art = _art.value,
-            collection = _collection.value),
+            collection = _collection.value, altCards = _altCards.value),
     )
 
     /** Lit une sauvegarde (lève une exception si le fichier n'en est pas une) sans rien modifier. */
@@ -174,6 +187,7 @@ class UserData(context: Context) {
         prefs.edit().putStringSet(K_FAVORITES, b.favorites).apply()
         saveArt(b.art)
         saveCollection(b.collection)
+        saveAlt(b.altCards)
     }
 
     private fun readNotes(): Map<String, String> =
@@ -192,6 +206,7 @@ class UserData(context: Context) {
         private const val K_FAVORITES = "favorites"
         private const val K_ART = "art"
         private const val K_COLLECTION = "collection"
+        private const val K_ALT = "alt_cards"
 
         fun key(me: String, opp: String) = "$me|$opp"
         fun splitKey(k: String): Pair<String, String>? = k.split('|').takeIf { it.size == 2 }?.let { it[0] to it[1] }

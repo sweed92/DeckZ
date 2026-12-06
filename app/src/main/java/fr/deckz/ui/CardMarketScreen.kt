@@ -118,6 +118,7 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
     val loading by cm.loading.collectAsStateWithLifecycle()
     val error by cm.error.collectAsStateWithLifecycle()
     val owned by c.user.collection.collectAsStateWithLifecycle()
+    val marked by c.user.altCards.collectAsStateWithLifecycle()
     val cards by produceState<List<Card>?>(null) { value = c.db.dao().allCardsNow() }
     LaunchedEffect(Unit) { if (cm.isStale) cm.refresh() }
 
@@ -125,14 +126,15 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
     var set by rememberSaveable { mutableStateOf<String?>(null) }
     var show by rememberSaveable { mutableStateOf(Show.ALL) }
     var sort by rememberSaveable { mutableStateOf(Sort.NUMBER) }
+    var allVersions by rememberSaveable { mutableStateOf(false) }
 
-    val priceOf: Map<Int, CmPrice> = remember(cards, data) { if (cards == null || data == null) emptyMap() else CardMarket.match(cards!!, data!!.prices) }
+    val priceOf: Map<Int, CmPrice> = remember(cards, data, marked) { if (cards == null || data == null) emptyMap() else CardMarket.match(cards!!, data!!.prices, marked) }
     val sets = remember(cards) { cards.orEmpty().map(::cardSet).distinct().sortedWith(compareBy({ setRank(it) }, { it })) }
-    val shown = remember(cards, priceOf, owned, query, set, show, sort) {
+    val shown = remember(cards, priceOf, owned, marked, query, set, show, sort, allVersions) {
         cards.orEmpty().filter { k ->
             // Rééditions au même dessin (promo, autre set) : en double avec la carte normale, on les cache,
             // sauf si j'en ai déjà noté dans ma collection.
-            (k.variantOf == null || CardMarket.isAlternate(k) || (owned[k.number] ?: 0) > 0) &&
+            (allVersions || k.variantOf == null || CardMarket.isAlternate(k, marked) || (owned[k.number] ?: 0) > 0) &&
             (set == null || cardSet(k) == set) &&
                 (query.isBlank() || k.name.contains(query, true) || k.number.contains(query, true)) &&
                 when (show) {
@@ -198,6 +200,7 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
             ) {
                 Show.entries.forEach { s -> Chip(s.label, show == s) { show = s } }
                 Sort.entries.forEach { s -> Chip(s.label, sort == s) { sort = s } }
+                Chip("Toutes les versions", allVersions) { allVersions = !allVersions }
             }
             Row(
                 Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 2.dp),
@@ -214,7 +217,8 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
                     LazyColumn(contentPadding = PaddingValues(12.dp, 6.dp, 12.dp, 32.dp)) {
                         items(shown, key = { it.uid }) { k ->
                             CardRow(
-                                k, priceOf[k.uid], owned[k.number] ?: 0,
+                                k, priceOf[k.uid], owned[k.number] ?: 0, CardMarket.isAlternate(k, marked), k.number in marked,
+                                onMark = { c.user.setAlternate(k.number, it) },
                                 onOpen = { onCard(k.uid) },
                                 onMarket = { uri.openUri(CardMarket.searchUrl(CardMarket.baseNumber(k))) },
                                 onQty = { c.user.setOwned(k.number, it) },
@@ -236,7 +240,10 @@ private fun Chip(label: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun CardRow(k: Card, price: CmPrice?, qty: Int, onOpen: () -> Unit, onMarket: () -> Unit, onQty: (Int) -> Unit) {
+private fun CardRow(
+    k: Card, price: CmPrice?, qty: Int, alt: Boolean, markedByMe: Boolean, onMark: (Boolean) -> Unit,
+    onOpen: () -> Unit, onMarket: () -> Unit, onQty: (Int) -> Unit,
+) {
     val col = GameColors.of(k.color)
     Row(
         Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(14.dp)).background(Panel)
@@ -252,7 +259,7 @@ private fun CardRow(k: Card, price: CmPrice?, qty: Int, onOpen: () -> Unit, onMa
             Text(k.name, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
                 CardMarket.baseNumber(k) + (k.rarity?.let { " · $it" } ?: "") + when {
-                    CardMarket.isAlternate(k) -> " · version alternative"
+                    alt -> " · version alternative"
                     k.variantOf != null -> " · réédition (même dessin)"
                     else -> ""
                 },
@@ -266,6 +273,14 @@ private fun CardRow(k: Card, price: CmPrice?, qty: Int, onOpen: () -> Unit, onMa
                 "Voir sur Cardmarket ›", color = Orange, style = MaterialTheme.typography.labelMedium,
                 modifier = Modifier.clickable(onClick = onMarket).padding(vertical = 2.dp),
             )
+            // Version sans ★ : je peux dire moi-même si c'est une vraie alternative (autre dessin).
+            if (k.variantOf != null && k.rarity?.contains('★') != true && k.number !in CardMarket.ALT_EXTRA) {
+                Text(
+                    if (markedByMe) "✓ Marquée alternative (annuler)" else "C'est une alternative ? Marquer",
+                    color = if (markedByMe) Gold else Muted, style = MaterialTheme.typography.labelSmall,
+                    modifier = Modifier.clickable { onMark(!markedByMe) }.padding(vertical = 2.dp),
+                )
+            }
         }
         // Exemplaires possédés.
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
