@@ -164,7 +164,9 @@ object MatchupEngine {
             s <= -0.9 -> Verdict.DIFFICILE
             else -> Verdict.EQUILIBRE
         }
-        if (reasons.isEmpty()) reasons += "Pas de données directes sur ce matchup : estimation à partir des cartes jouées."
+        if (reasons.isEmpty()) reasons +=
+            if (book.script(me, opp) != null) "Verdict estimé à partir des cartes jouées. Le plan ci-dessous, lui, est écrit pour cet affrontement."
+            else "Pas de données directes sur ce matchup : estimation à partir des cartes jouées."
         return Triple(verdict, sourced, reasons.distinct())
     }
 
