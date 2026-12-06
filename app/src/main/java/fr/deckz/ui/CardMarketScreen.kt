@@ -138,14 +138,14 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
                     Show.MISSING -> (owned[k.number] ?: 0) == 0
                 }
         }.let { l ->
-            if (sort == Sort.PRICE) l.sortedByDescending { priceOf[it.uid]?.trend ?: -1.0 }
+            if (sort == Sort.PRICE) l.sortedByDescending { priceOf[it.uid]?.value ?: -1.0 }
             else l.sortedWith(compareBy({ setRank(cardSet(it)) }, { it.number }, { it.variantOf != null }, { it.uid }))
         }
     }
-    // Valeur de la collection : cote tendance x exemplaires.
+    // Valeur de la collection : cote (moyenne 30 jours) x exemplaires.
     val byNumber = remember(cards) { cards.orEmpty().associateBy { it.number } }
     val total = owned.values.sum()
-    val value = owned.entries.sumOf { (n, q) -> (byNumber[n]?.let { priceOf[it.uid]?.trend } ?: 0.0) * q }
+    val value = owned.entries.sumOf { (n, q) -> (byNumber[n]?.let { priceOf[it.uid]?.value } ?: 0.0) * q }
 
     Scaffold(
         containerColor = Night,
@@ -172,7 +172,7 @@ fun CardMarketScreen(c: AppContainer, onBack: () -> Unit, onCard: (Int) -> Unit)
                 Text("Valeur estimée : ${euros(value)}", color = Gold, fontWeight = FontWeight.SemiBold)
                 Text(
                     when {
-                        data != null -> "Cotes Cardmarket (prix tendance) du ${fmtIsoDate(data!!.priceDate)}"
+                        data != null -> "Cotes Cardmarket (moyenne des ventes sur 30 jours) du ${fmtIsoDate(data!!.priceDate)}"
                         loading -> "Récupération des cotes Cardmarket…"
                         else -> "Cotes Cardmarket pas encore récupérées"
                     },
@@ -250,8 +250,8 @@ private fun CardRow(k: Card, price: CmPrice?, qty: Int, onOpen: () -> Unit, onMa
                 color = Muted, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(euros(price?.trend), color = Gold, fontWeight = FontWeight.Bold)
-                price?.avg30?.let { Text("  moy. 30 j : ${euros(it)}", color = Muted, style = MaterialTheme.typography.labelSmall) }
+                Text(euros(price?.value), color = Gold, fontWeight = FontWeight.Bold)
+                price?.trend?.let { Text("  tendance : ${euros(it)}", color = Muted, style = MaterialTheme.typography.labelSmall) }
             }
             Text(
                 "Voir sur Cardmarket ›", color = Orange, style = MaterialTheme.typography.labelMedium,

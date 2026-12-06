@@ -32,7 +32,10 @@ data class CmPrice(
     val avg30: Double? = null,
     val avg7: Double? = null,
     val low: Double? = null,
-)
+) {
+    /** Cote affichée : moyenne des ventes sur 30 jours (stable), sinon 7 jours, sinon tendance. */
+    val value: Double? get() = avg30 ?: avg7 ?: trend
+}
 
 @Serializable
 data class CmData(val fetchedAt: Long, val priceDate: String, val prices: List<CmPrice>)
